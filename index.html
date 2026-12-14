@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stick War: Saga — Месть Яромечников</title>
+<title>Stick War: Saga — Месть Яромечников (Fan Game)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
   body {
-    background: #0d0d10;
+    background: #0a090c;
     color: #e6dfd3;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     overflow: hidden;
@@ -22,16 +22,16 @@
     height: 100vh;
     max-width: 1280px;
     max-height: 720px;
-    background: #1a181d;
-    border: 2px solid #3a322d;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+    background: #161418;
+    border: 2px solid #4a3c31;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.95);
     overflow: hidden;
   }
-  canvas { display: block; width: 100%; height: 100%; }
+  canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
   .overlay {
     position: absolute;
     inset: 0;
-    background: rgba(10, 9, 12, 0.92);
+    background: radial-gradient(circle at center, rgba(24, 18, 20, 0.94), rgba(8, 7, 10, 0.98));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -44,36 +44,38 @@
   h1 {
     font-size: 42px;
     letter-spacing: 3px;
-    color: #d93829;
-    text-shadow: 0 4px 15px rgba(217, 56, 41, 0.5);
-    margin-bottom: 10px;
+    color: #e03c2d;
+    text-shadow: 0 4px 18px rgba(224, 60, 45, 0.6);
+    margin-bottom: 8px;
     text-transform: uppercase;
   }
-  h2 {
-    font-size: 26px;
-    color: #d4af37;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
+  h2 { font-size: 24px; color: #e5be53; margin-bottom: 14px; letter-spacing: 1px; }
+  .fan-tag {
+    font-size: 12px;
+    color: #9e9589;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
   }
   .note-box {
-    background: linear-gradient(145deg, #241e18, #191511);
-    border: 1px solid #6e5638;
-    border-left: 5px solid #b83227;
-    padding: 20px 26px;
-    max-width: 720px;
-    margin: 15px 0 25px;
+    background: linear-gradient(145deg, #261f19, #171310);
+    border: 1px solid #755b3c;
+    border-left: 5px solid #c9382b;
+    padding: 18px 24px;
+    max-width: 740px;
+    margin: 12px 0 22px;
     font-style: italic;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #dfd3c3;
-    box-shadow: inset 0 0 20px rgba(0,0,0,0.7);
+    font-size: 15px;
+    line-height: 1.55;
+    color: #e6dac8;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.75);
   }
   .btn {
-    background: linear-gradient(180deg, #8c2318, #59120b);
-    color: #f5ebd6;
-    border: 1px solid #c94a38;
-    padding: 12px 32px;
-    font-size: 18px;
+    background: linear-gradient(180deg, #96261b, #5c130c);
+    color: #f7eedc;
+    border: 1px solid #d4513f;
+    padding: 11px 30px;
+    font-size: 17px;
     font-weight: bold;
     letter-spacing: 1px;
     cursor: pointer;
@@ -82,11 +84,11 @@
     text-transform: uppercase;
     margin: 6px;
   }
-  .btn:hover { background: linear-gradient(180deg, #b32d1e, #73170e); transform: scale(1.03); }
+  .btn:hover { background: linear-gradient(180deg, #bd3122, #7a1910); transform: scale(1.03); }
   #hud {
     position: absolute;
     top: 0; left: 0; right: 0;
-    padding: 10px 16px;
+    padding: 10px 14px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -94,45 +96,52 @@
     z-index: 10;
   }
   .hud-panel {
-    background: rgba(18, 16, 20, 0.85);
-    border: 1px solid #4a3f35;
-    padding: 8px 14px;
-    border-radius: 4px;
+    background: rgba(16, 14, 18, 0.88);
+    border: 1px solid #52453a;
+    padding: 8px 12px;
+    border-radius: 5px;
     pointer-events: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   }
-  #gold-display { font-size: 20px; font-weight: bold; color: #f2c94c; }
-  #level-title { font-size: 16px; color: #d93829; font-weight: bold; }
-  #timer-display { font-size: 15px; color: #aaa; margin-top: 4px; }
+  #gold-display { font-size: 19px; font-weight: bold; color: #f5cd56; }
+  #level-title { font-size: 15px; color: #e03c2d; font-weight: bold; }
+  #timer-display { font-size: 14px; color: #bbb; margin-top: 3px; }
+  #control-hint {
+    font-size: 12px;
+    color: #8ce99a;
+    margin-top: 5px;
+  }
   #spawn-bar {
     position: absolute;
-    bottom: 12px; left: 12px; right: 12px;
+    bottom: 10px; left: 10px; right: 10px;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     justify-content: center;
     z-index: 10;
   }
   .unit-btn {
-    background: rgba(25, 22, 28, 0.92);
-    border: 1px solid #6b5844;
-    color: #f0e6d6;
-    padding: 6px 10px;
+    background: linear-gradient(180deg, rgba(34, 30, 38, 0.95), rgba(18, 16, 22, 0.95));
+    border: 1px solid #735f49;
+    color: #f2e8d8;
+    padding: 5px 9px;
     border-radius: 4px;
     cursor: pointer;
-    min-width: 92px;
+    min-width: 88px;
     text-align: center;
-    font-size: 12px;
+    font-size: 11px;
     transition: 0.15s;
   }
-  .unit-btn:hover:not(:disabled) { border-color: #d93829; background: #331e1e; }
-  .unit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .unit-cost { color: #f2c94c; font-weight: bold; display: block; margin-top: 2px; }
-  .stance-bar { display: flex; gap: 6px; margin-top: 6px; }
+  .unit-btn:hover:not(:disabled) { border-color: #e03c2d; background: #3b2020; transform: translateY(-2px); }
+  .unit-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .unit-cost { color: #f5cd56; font-weight: bold; display: block; margin-top: 2px; }
+  .stance-bar { display: flex; gap: 5px; margin-top: 6px; }
   .stance-btn {
-    background: #262229; border: 1px solid #554c44; color: #ddd;
-    padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 3px;
+    background: #242028; border: 1px solid #5c5249; color: #e0d8cc;
+    padding: 5px 9px; font-size: 12px; font-weight: bold; cursor: pointer; border-radius: 3px;
   }
-  .stance-btn.active { border-color: #d93829; background: #5c1914; color: #fff; }
+  .stance-btn.active { border-color: #e03c2d; background: #6b1d17; color: #fff; }
+  .stance-btn.garrison-active { border-color: #4dabf7; background: #184e77; color: #fff; }
 </style>
 </head>
 <body>
@@ -143,20 +152,24 @@
     <div class="hud-panel">
       <div id="gold-display">Золото: 300</div>
       <div class="stance-bar">
-        <button class="stance-btn" id="btn-defend" onclick="setStance('defend')">Оборона</button>
-        <button class="stance-btn active" id="btn-attack" onclick="setStance('attack')">В атаку!</button>
+        <button class="stance-btn" id="btn-garrison" onclick="setStance('garrison')">🏰 Гарнизон</button>
+        <button class="stance-btn" id="btn-defend" onclick="setStance('defend')">🛡️ Оборона</button>
+        <button class="stance-btn active" id="btn-attack" onclick="setStance('attack')">⚔️ В атаку!</button>
+        <button class="stance-btn hidden" id="btn-release" onclick="releaseControl()" style="border-color:#51cf66;color:#b2f2bb;">✖ Отпустить бойца (Esc)</button>
       </div>
+      <div id="control-hint">Кликни по своему воину, чтобы взять его под контроль (WASD + Пробел)</div>
     </div>
     <div class="hud-panel" style="text-align:right;">
       <div id="level-title">Уровень 1</div>
       <div id="timer-display"></div>
-      <div id="statue-hp-display" style="font-size:13px; color:#ccc; margin-top:4px;"></div>
+      <div id="statue-hp-display" style="font-size:13px; color:#ddd; margin-top:4px;"></div>
     </div>
   </div>
 
   <div id="spawn-bar" class="hidden"></div>
 
   <div id="menu-screen" class="overlay">
+    <div class="fan-tag">Неофициальная фан-версия (Fan Game)</div>
     <h1>Stick War: Saga</h1>
     <h2>Месть Яромечников</h2>
     <div class="note-box">
@@ -166,6 +179,7 @@
   </div>
 
   <div id="note-screen" class="overlay hidden">
+    <div class="fan-tag">Неофициальная фан-версия (Fan Game)</div>
     <h2 id="note-title">Глава 1</h2>
     <div class="note-box" id="note-text"></div>
     <button class="btn" id="note-btn" onclick="launchCurrentLevel()">В бой</button>
@@ -177,9 +191,10 @@
   </div>
 
   <div id="end-screen" class="overlay hidden">
+    <div class="fan-tag">Неофициальная фан-версия (Fan Game)</div>
     <h1 id="end-title">Победа</h1>
     <div class="note-box" id="end-text"></div>
-    <button class="btn" id="end-btn" onclick="handleEndButton()">Продолжить</button>
+    <button class="btn" id="end-btn">Продолжить</button>
   </div>
 </div>
 
@@ -192,157 +207,61 @@ let currentLevel = 1;
 let gold = 300;
 let aiGold = 300;
 let playerStance = 'attack';
+let controlledUnit = null;
 let levelTimer = 0;
 let lastTime = 0;
+let garrisonShootTimer = 0;
 let units = [];
 let projectiles = [];
 let particles = [];
 let goldNodes = [];
-let playerStatue = { x: 110, hp: 1500, maxHp: 1500 };
-let enemyStatue = { x: 1170, hp: 1500, maxHp: 1500 };
+let playerStatue = { x: 130, y: 540, hp: 1600, maxHp: 1600 };
+let enemyStatue = { x: 1150, y: 540, hp: 1600, maxHp: 1600 };
+
+const ARENA_TOP = 445;
+const ARENA_BOTTOM = 635;
 
 const LEVEL_NOTES = {
-  1: {
-    title: "Уровень 1: Пепел Старой Крепости",
-    text: "«Из пятидесяти яромечников выжили единицы. Рядом с нами остались лишь верные стрелки из старого союза и один шахтер. Впереди — авангард Ордена под командованием Атрейоса. Они думают, что мы сломлены. Докажем обратное»."
-  },
-  2: {
-    title: "Уровень 2: Грохот Пороха",
-    text: "«Разведка доносит: Орден бросил в бой фанатиков-подрывников. Они несут бочки с черным порохом, готовые разорвать наши ряды. Держите стрелков на дистанции и не давайте бомберам подойти к статуе»."
-  },
-  3: {
-    title: "Уровень 3: Стена Щитов и Стрел",
-    text: "«На горизонте сверкают копья Спиртонов, а с холмов бьет сама Кайтчу. Но и к нам пришло подкрепление: из руин вышел наш уцелевший Лидер Яромечников. Его клинок жаждет крови Ордена»."
-  },
-  4: {
-    title: "Уровень 4: Зеркало Войны",
-    text: "«Орден выставил против нас наших же бывших братьев — перебежчиков-яромечников, предавших клятву. Для них нет пощады. Пусть наш Лидер покажет, кто истинный мастер клинка»."
-  },
-  5: {
-    title: "Уровень 5: Контракт с Тьмой",
-    text: "«Живых слишком мало, чтобы одолеть империю. В катакомбах под полем боя мы сорвали печати с древних склепов и заключили договор с Нежитью. Орден вывел зверей Рипрайдеров, но теперь на нашей стороне сама смерть»."
-  },
-  6: {
-    title: "Уровень 6: Тень Ксифоса",
-    text: "«Кровь вампиров течет в наших жилах, исцеляя раны в бою, а зомби рвут врагов на части. Орден в ярости: они послали Убимагов и безжалостного Ксифоса. Нам нужно быть быстрее их заклинаний»."
-  },
-  7: {
-    title: "Уровень 7: Титаны Инаморта",
-    text: "«Земля дрожит под тяжелыми шагами Гигантов Ордена. К нам примкнули Сумеречные Рейнджеры, владеющие и луком, и мечом. Если мы сокрушим этих великанов, нам откроется путь к элитным мастерам»."
-  },
-  8: {
-    title: "Уровень 8: Сталь и Ярость",
-    text: "«Бронированные Джаггернауты и звероподобный Яротень преградили дорогу к сердцу Ордена. Но теперь в наших рядах сражаются Свордмастеры — их метательные клинки пробивают даже самую толстую броню»."
-  },
-  9: {
-    title: "Уровень 9: Последний Бастион Империи",
-    text: "«Мы у ворот столицы. Орден бросил против нас всех своих генералов, кроме самого Короля. Наши всадники на Рипторах готовы растоптать их строй. Еще один шаг — и империя падет»."
-  },
-  10: {
-    title: "Уровень 10: Роковой Рассвет",
-    text: "«Пять минут отделяют нас от триумфа... Но воздух стал слишком тяжелым. Слишком тихим. Кай Рейдер рядом, армия готова к решающему штурму. Почему у меня такое чувство, что это ловушка?..»"
-  },
-  11: {
-    title: "Уровень 11: Последний Рубеж",
-    text: "«Лидер пал. Клятва нежити разорвана, проклятие вампиров развеялось, а союзники предали нас, вонзив копье в спину. Орден вернул себе все земли. У нас осталась лишь горстка верных воинов и последняя статуя. Мы не победим... но умрем стоя»."
-  }
+  1: { title: "Уровень 1: Пепел Старой Крепости", text: "«Из пятидесяти яромечников выжили единицы. Рядом с нами остались лишь верные стрелки из старого союза и один шахтер. Впереди — авангард Ордена под командованием Атрейоса. Они думают, что мы сломлены. Докажем обратное»." },
+  2: { title: "Уровень 2: Грохот Пороха", text: "«Разведка доносит: Орден бросил в бой фанатиков-подрывников. Они несут бочки с черным порохом, готовые разорвать наши ряды. Держите стрелков на дистанции и не давайте бомберам подойти к статуе»." },
+  3: { title: "Уровень 3: Стена Щитов и Стрел", text: "«На горизонте сверкают копья Спиртонов, а с холмов бьет сама Кайтчу. Но и к нам пришло подкрепление: из руин вышел наш уцелевший Лидер Яромечников. Его клинок жаждет крови Ордена»." },
+  4: { title: "Уровень 4: Зеркало Войны", text: "«Орден выставил против нас наших же бывших братьев — перебежчиков-яромечников, предавших клятву. Для них нет пощады. Пусть наш Лидер покажет, кто истинный мастер клинка»." },
+  5: { title: "Уровень 5: Контракт с Тьмой", text: "«Живых слишком мало, чтобы одолеть империю. В катакомбах под полем боя мы сорвали печати с древних склепов и заключили договор с Нежитью. Орден вывел зверей Рипрайдеров, но теперь на нашей стороне сама смерть»." },
+  6: { title: "Уровень 6: Тень Ксифоса", text: "«Кровь вампиров течет в наших жилах, исцеляя раны в бою, а зомби рвут врагов на части. Орден в ярости: они послали Убимагов и безжалостного Ксифоса. Нам нужно быть быстрее их заклинаний»." },
+  7: { title: "Уровень 7: Титаны Инаморта", text: "«Земля дрожит под тяжелыми шагами Гигантов Ордена. К нам примкнули Сумеречные Рейнджеры, владеющие и луком, и мечом. Если мы сокрушим этих великанов, нам откроется путь к элитным мастерам»." },
+  8: { title: "Уровень 8: Сталь и Ярость", text: "«Бронированные Джаггернауты и звероподобный Яротень преградили дорогу к сердцу Ордена. Но теперь в наших рядах сражаются Свордмастеры — их метательные клинки пробивают даже самую толстую броню»." },
+  9: { title: "Уровень 9: Последний Бастион Империи", text: "«Мы у ворот столицы. Орден бросил против нас всех своих генералов, кроме самого Короля. Наши всадники на Рипторах готовы растоптать их строй. Еще один шаг — и империя падет»." },
+  10: { title: "Уровень 10: Роковой Рассвет", text: "«Пять минут отделяют нас от триумфа... Но воздух стал слишком тяжелым. Слишком тихим. Кай Рейдер рядом, армия готова к решающему штурму. Почему у меня такое чувство, что это ловушка?..»" },
+  11: { title: "Уровень 11: Последний Рубеж", text: "«Лидер пал. Клятва нежити разорвана, проклятие вампиров развеялось, а союзники предали нас, вонзив копье в спину. Орден вернул себе все земли. У нас осталась лишь горстка верных воинов и последняя статуя. Мы не победим... но умрем стоя»." }
 };
+
 const UNIT_TYPES = {
   // Игрок
-  miner: {
-    name: 'Шахтер', cost: 100, hp: 90, maxHp: 90, dmg: 8, range: 28, speed: 65,
-    atkCd: 1.1, isMiner: true, color: '#c9a66b', weapon: 'pickaxe', size: 1
-  },
-  swordwrath: {
-    name: 'Яромечник', cost: 125, hp: 140, maxHp: 140, dmg: 22, range: 35, speed: 95,
-    atkCd: 0.75, color: '#d93829', weapon: 'sword', size: 1, canVampire: true
-  },
-  archidon: {
-    name: 'Лучнострел', cost: 180, hp: 95, maxHp: 95, dmg: 20, range: 340, speed: 75,
-    atkCd: 1.35, color: '#4ea8de', weapon: 'bow', size: 1, canVampire: true
-  },
-  sword_leader: {
-    name: 'Лидер Мечников', cost: 450, hp: 400, maxHp: 400, dmg: 40, range: 45, speed: 105,
-    atkCd: 0.65, color: '#ff4d4d', weapon: 'greatsword', size: 1.22, isHero: true, canVampire: true
-  },
-  zombie: {
-    name: 'Зомби', cost: 90, hp: 160, maxHp: 160, dmg: 16, range: 30, speed: 55,
-    atkCd: 1.0, color: '#52b788', weapon: 'claws', size: 1, isUndead: true
-  },
-  ranger: {
-    name: 'Сум. Рейнджер', cost: 260, hp: 120, maxHp: 120, dmg: 24, range: 310, meleeRange: 40,
-    speed: 90, atkCd: 1.0, color: '#9d4edd', weapon: 'hybrid', size: 1.05
-  },
-  swordmaster: {
-    name: 'Свордмастер', cost: 340, hp: 230, maxHp: 230, dmg: 34, range: 40, speed: 105,
-    atkCd: 0.6, color: '#ff9f1c', weapon: 'dualsword', size: 1.12, hasThrow: true
-  },
-  riprider_player: {
-    name: 'Мечник на Рипторе', cost: 420, hp: 360, maxHp: 360, dmg: 42, range: 50, speed: 130,
-    atkCd: 0.85, color: '#e63946', weapon: 'mount_sword', size: 1.35
-  },
-  kai_rider: {
-    name: 'Кай Рейдер', cost: 550, hp: 520, maxHp: 520, dmg: 55, range: 55, speed: 120,
-    atkCd: 0.8, color: '#7209b7', weapon: 'kai_mount', size: 1.45, isHero: true, isUndead: true
-  },
+  miner: { name: 'Шахтер', cost: 100, hp: 95, maxHp: 95, dmg: 9, range: 32, speed: 70, atkCd: 1.0, isMiner: true, color: '#d4a373', weapon: 'pickaxe', size: 1 },
+  swordwrath: { name: 'Яромечник', cost: 125, hp: 145, maxHp: 145, dmg: 23, range: 38, speed: 98, atkCd: 0.75, color: '#e03c2d', weapon: 'sword', size: 1, canVampire: true },
+  archidon: { name: 'Лучнострел', cost: 180, hp: 100, maxHp: 100, dmg: 21, range: 350, speed: 78, atkCd: 1.3, color: '#4ea8de', weapon: 'bow', size: 1, canVampire: true, isArcher: true },
+  sword_leader: { name: 'Лидер Мечников', cost: 450, hp: 400, maxHp: 400, dmg: 40, range: 48, speed: 108, atkCd: 0.65, color: '#ff4d4d', weapon: 'greatsword', size: 1.24, isHero: true, canVampire: true },
+  zombie: { name: 'Зомби', cost: 90, hp: 165, maxHp: 165, dmg: 17, range: 34, speed: 58, atkCd: 1.0, color: '#52b788', weapon: 'claws', size: 1, isUndead: true },
+  ranger: { name: 'Сум. Рейнджер', cost: 260, hp: 125, maxHp: 125, dmg: 25, range: 320, meleeRange: 44, speed: 94, atkCd: 0.95, color: '#9d4edd', weapon: 'hybrid', size: 1.06, isArcher: true },
+  swordmaster: { name: 'Свордмастер', cost: 340, hp: 235, maxHp: 235, dmg: 35, range: 44, speed: 108, atkCd: 0.6, color: '#ff9f1c', weapon: 'dualsword', size: 1.14, hasThrow: true },
+  riprider_player: { name: 'Мечник на Рипторе', cost: 420, hp: 365, maxHp: 365, dmg: 43, range: 54, speed: 132, atkCd: 0.85, color: '#e63946', weapon: 'mount_sword', size: 1.32 },
+  kai_rider: { name: 'Кай Рейдер', cost: 550, hp: 520, maxHp: 520, dmg: 55, range: 58, speed: 122, atkCd: 0.8, color: '#7209b7', weapon: 'kai_mount', size: 1.42, isHero: true, isUndead: true },
 
   // Орден
-  o_miner: {
-    name: 'Шахтер Ордена', cost: 100, hp: 90, maxHp: 90, dmg: 8, range: 28, speed: 65,
-    atkCd: 1.1, isMiner: true, color: '#d4af37', weapon: 'pickaxe', size: 1
-  },
-  sicklewrath: {
-    name: 'Яросерп', cost: 110, hp: 120, maxHp: 120, dmg: 18, range: 34, speed: 100,
-    atkCd: 0.7, color: '#e0a96d', weapon: 'sickle', size: 1
-  },
-  o_archidon: {
-    name: 'Лучник Ордена', cost: 180, hp: 95, maxHp: 95, dmg: 20, range: 340, speed: 75,
-    atkCd: 1.35, color: '#f4d35e', weapon: 'bow', size: 1
-  },
-  atreyos: {
-    name: 'Атрейос', cost: 420, hp: 380, maxHp: 380, dmg: 35, range: 48, speed: 85,
-    atkCd: 0.9, color: '#ffd166', weapon: 'spear_shield', size: 1.25, isHero: true
-  },
-  bomber: {
-    name: 'Бомбер', cost: 130, hp: 70, maxHp: 70, dmg: 110, range: 32, speed: 125,
-    atkCd: 0.5, color: '#f77f00', weapon: 'bomb', size: 0.95, isBomber: true
-  },
-  spearton: {
-    name: 'Копьетон', cost: 250, hp: 260, maxHp: 260, dmg: 26, range: 46, speed: 72,
-    atkCd: 1.0, color: '#fcbf49', weapon: 'spear_shield', size: 1.12
-  },
-  kytchu: {
-    name: 'Кайтчу', cost: 450, hp: 310, maxHp: 310, dmg: 45, range: 410, speed: 88,
-    atkCd: 1.1, color: '#06d6a0', weapon: 'hero_bow', size: 1.2, isHero: true
-  },
-  o_swordwrath: {
-    name: 'Мечник Ордена', cost: 130, hp: 145, maxHp: 145, dmg: 23, range: 35, speed: 95,
-    atkCd: 0.75, color: '#ef476f', weapon: 'sword', size: 1
-  },
-  o_riprider: {
-    name: 'Рипрайдер', cost: 400, hp: 350, maxHp: 350, dmg: 40, range: 50, speed: 128,
-    atkCd: 0.85, color: '#c77dff', weapon: 'mount_spear', size: 1.35
-  },
-  xiphos: {
-    name: 'Ксифос', cost: 480, hp: 410, maxHp: 410, dmg: 48, range: 45, speed: 115,
-    atkCd: 0.6, color: '#ff5400', weapon: 'xiphos_blade', size: 1.24, isHero: true
-  },
-  magikill: {
-    name: 'Убимаг', cost: 440, hp: 180, maxHp: 180, dmg: 52, range: 330, speed: 55,
-    atkCd: 2.1, color: '#7b2cbf', weapon: 'staff', size: 1.15, isMage: true
-  },
-  giant: {
-    name: 'Гигант', cost: 650, hp: 850, maxHp: 850, dmg: 75, range: 60, speed: 45,
-    atkCd: 1.7, color: '#adb5bd', weapon: 'club', size: 1.75
-  },
-  juggernaut: {
-    name: 'Джаггернаут', cost: 520, hp: 580, maxHp: 580, dmg: 52, range: 48, speed: 68,
-    atkCd: 1.1, color: '#6c757d', weapon: 'heavy_axe', size: 1.4
-  },
-  wrathnar: {
-    name: 'Яротень', cost: 540, hp: 490, maxHp: 490, dmg: 58, range: 46, speed: 110,
-    atkCd: 0.7, color: '#d00000', weapon: 'beast_claws', size: 1.3, isHero: true
-  }
+  o_miner: { name: 'Шахтер Ордена', cost: 100, hp: 95, maxHp: 95, dmg: 9, range: 32, speed: 70, atkCd: 1.0, isMiner: true, color: '#e5be53', weapon: 'pickaxe', size: 1 },
+  sicklewrath: { name: 'Яросерп', cost: 110, hp: 125, maxHp: 125, dmg: 19, range: 36, speed: 102, atkCd: 0.7, color: '#e0a96d', weapon: 'sickle', size: 1 },
+  o_archidon: { name: 'Лучник Ордена', cost: 180, hp: 100, maxHp: 100, dmg: 21, range: 350, speed: 78, atkCd: 1.3, color: '#f4d35e', weapon: 'bow', size: 1 },
+  atreyos: { name: 'Атрейос', cost: 420, hp: 380, maxHp: 380, dmg: 35, range: 50, speed: 88, atkCd: 0.9, color: '#ffd166', weapon: 'spear_shield', size: 1.25, isHero: true },
+  bomber: { name: 'Бомбер', cost: 130, hp: 75, maxHp: 75, dmg: 115, range: 36, speed: 128, atkCd: 0.5, color: '#f77f00', weapon: 'bomb', size: 0.96, isBomber: true },
+  spearton: { name: 'Копьетон', cost: 250, hp: 265, maxHp: 265, dmg: 27, range: 48, speed: 74, atkCd: 1.0, color: '#fcbf49', weapon: 'spear_shield', size: 1.14 },
+  kytchu: { name: 'Кайтчу', cost: 450, hp: 315, maxHp: 315, dmg: 45, range: 420, speed: 90, atkCd: 1.1, color: '#06d6a0', weapon: 'hero_bow', size: 1.2, isHero: true },
+  o_swordwrath: { name: 'Мечник Ордена', cost: 130, hp: 150, maxHp: 150, dmg: 24, range: 38, speed: 98, atkCd: 0.75, color: '#ef476f', weapon: 'sword', size: 1 },
+  o_riprider: { name: 'Рипрайдер', cost: 400, hp: 355, maxHp: 355, dmg: 41, range: 54, speed: 130, atkCd: 0.85, color: '#c77dff', weapon: 'mount_spear', size: 1.32 },
+  xiphos: { name: 'Ксифос', cost: 480, hp: 415, maxHp: 415, dmg: 48, range: 48, speed: 118, atkCd: 0.6, color: '#ff5400', weapon: 'xiphos_blade', size: 1.24, isHero: true },
+  magikill: { name: 'Убимаг', cost: 440, hp: 185, maxHp: 185, dmg: 52, range: 340, speed: 58, atkCd: 2.0, color: '#7b2cbf', weapon: 'staff', size: 1.16, isMage: true },
+  giant: { name: 'Гигант', cost: 650, hp: 860, maxHp: 860, dmg: 76, range: 64, speed: 48, atkCd: 1.7, color: '#adb5bd', weapon: 'club', size: 1.72 },
+  juggernaut: { name: 'Джаггернаут', cost: 520, hp: 590, maxHp: 590, dmg: 52, range: 50, speed: 70, atkCd: 1.1, color: '#6c757d', weapon: 'heavy_axe', size: 1.38 },
+  wrathnar: { name: 'Яротень', cost: 540, hp: 495, maxHp: 495, dmg: 58, range: 48, speed: 112, atkCd: 0.7, color: '#d00000', weapon: 'beast_claws', size: 1.28, isHero: true }
 };
 
 const LEVEL_CONFIG = {
@@ -358,6 +277,52 @@ const LEVEL_CONFIG = {
   10: { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 2.2, bossHp: 5000, timed5Min: true },
   11: { enemyPool: ['spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 0.85, bossHp: 99999, hopeless: true }
 };
+
+const keysPressed = {};
+window.addEventListener('keydown', e => {
+  keysPressed[e.code] = true;
+  if (e.code === 'Escape') releaseControl();
+  if (e.code === 'Space' && controlledUnit && gameState === 'playing') {
+    e.preventDefault();
+    triggerManualAttack(controlledUnit);
+  }
+});
+window.addEventListener('keyup', e => { keysPressed[e.code] = false; });
+
+canvas.addEventListener('mousedown', e => {
+  if (gameState !== 'playing') return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+  // Поиск своего юнита под курсором для взятия под контроль
+  let clickedPlayer = null;
+  let bestDist = 48;
+  units.forEach(u => {
+    if (u.team === 'player' && u.hp > 0 && !u.inGarrison) {
+      const d = Math.hypot(u.x - mx, (u.y - 25) - my);
+      if (d < bestDist) { bestDist = d; clickedPlayer = u; }
+    }
+  });
+
+  if (clickedPlayer) {
+    takeControl(clickedPlayer);
+  } else if (controlledUnit) {
+    triggerManualAttack(controlledUnit, mx, my);
+  }
+});
+
+function takeControl(unit) {
+  controlledUnit = unit;
+  document.getElementById('btn-release').classList.remove('hidden');
+  document.getElementById('control-hint').textContent = `Под контролем: ${unit.name} (+25% урона/скорости) | WASD — идти, Пробел/Клик — удар`;
+}
+
+function releaseControl() {
+  controlledUnit = null;
+  document.getElementById('btn-release').classList.add('hidden');
+  document.getElementById('control-hint').textContent = 'Кликни по своему воину, чтобы взять его под контроль (WASD + Пробел)';
+}
 
 function getPlayerRoster(lvl) {
   let roster = ['miner', 'swordwrath', 'archidon'];
@@ -401,8 +366,10 @@ function updateSpawnButtons() {
 
 function setStance(stance) {
   playerStance = stance;
+  document.getElementById('btn-garrison').classList.toggle('garrison-active', stance === 'garrison');
   document.getElementById('btn-defend').classList.toggle('active', stance === 'defend');
   document.getElementById('btn-attack').classList.toggle('active', stance === 'attack');
+  if (stance === 'garrison' && controlledUnit) releaseControl();
 }
 
 function spawnUnit(typeKey, team) {
@@ -418,6 +385,7 @@ function spawnUnit(typeKey, team) {
   }
 
   const isVamp = (team === 'player' && proto.canVampire && hasVampireCurse(currentLevel));
+  const laneY = ARENA_TOP + 25 + Math.random() * (ARENA_BOTTOM - ARENA_TOP - 50);
   units.push({
     id: Math.random(),
     typeKey,
@@ -432,16 +400,19 @@ function spawnUnit(typeKey, team) {
     atkCd: proto.atkCd,
     cdTimer: 0,
     throwTimer: 3.5,
-    x: team === 'player' ? playerStatue.x + 40 : enemyStatue.x - 40,
-    y: 515 + (Math.random() * 24 - 12),
-    color: isVamp ? '#8b0000' : proto.color,
+    x: team === 'player' ? playerStatue.x + 50 : enemyStatue.x - 50,
+    y: laneY,
+    facing: team === 'player' ? 1 : -1,
+    color: isVamp ? '#9b111e' : proto.color,
     weapon: proto.weapon,
     size: proto.size,
     isMiner: !!proto.isMiner,
     isBomber: !!proto.isBomber,
     isMage: !!proto.isMage,
+    isArcher: !!proto.isArcher,
     hasThrow: !!proto.hasThrow,
     isVamp,
+    inGarrison: false,
     carriedGold: 0,
     animPhase: Math.random() * 6,
     attackAnim: 0
@@ -454,26 +425,26 @@ function initLevel(lvl) {
   projectiles = [];
   particles = [];
   levelTimer = 0;
+  releaseControl();
   gold = lvl === 11 ? 350 : 300;
   aiGold = lvl === 11 ? 99999 : 300 + lvl * 60;
-  playerStatue = { x: 110, hp: lvl === 11 ? 1200 : 1600, maxHp: lvl === 11 ? 1200 : 1600 };
+  playerStatue = { x: 130, y: 540, hp: lvl === 11 ? 1200 : 1600, maxHp: lvl === 11 ? 1200 : 1600 };
   const cfg = LEVEL_CONFIG[lvl];
-  enemyStatue = { x: 1170, hp: cfg.bossHp, maxHp: cfg.bossHp };
+  enemyStatue = { x: 1150, y: 540, hp: cfg.bossHp, maxHp: cfg.bossHp };
 
   goldNodes = [
-    { x: 240, gold: 5000 },
-    { x: 310, gold: 5000 },
-    { x: 970, gold: 5000 },
-    { x: 1040, gold: 5000 }
+    { x: 250, y: 495, gold: 5000 },
+    { x: 320, y: 585, gold: 5000 },
+    { x: 960, y: 495, gold: 5000 },
+    { x: 1030, y: 585, gold: 5000 }
   ];
 
-  // Стартовый союзный отряд по сюжету: шахтер, яромечник, лучнострел
+  // Стартовый отряд по сюжету: шахтер, яромечник, лучнострел
   gold += 100 + 125 + 180;
   spawnUnit('miner', 'player');
   spawnUnit('swordwrath', 'player');
   spawnUnit('archidon', 'player');
 
-  // Стартовый шахтер Ордена
   aiGold += 100;
   spawnUnit('o_miner', 'enemy');
 
@@ -518,64 +489,134 @@ function addParticles(x, y, color, count) {
 function dealDamage(attacker, target, amount) {
   if (!target || target.hp <= 0) return;
   target.hp -= amount;
-  addParticles(target.x, target.y - 25, '#b81d13', 5);
+  addParticles(target.x, target.y - 28, '#b81d13', 5);
   if (attacker && attacker.isVamp && attacker.hp > 0) {
     attacker.hp = Math.min(attacker.maxHp, attacker.hp + amount * 0.28);
-    addParticles(attacker.x, attacker.y - 30, '#ff1e56', 3);
+    addParticles(attacker.x, attacker.y - 34, '#ff1e56', 3);
+  }
+}
+
+function updateGarrisonFire(dt) {
+  if (playerStance !== 'garrison') return;
+  const archersInGarrison = units.filter(u => u.team === 'player' && u.inGarrison && u.isArcher).length;
+  if (archersInGarrison <= 0) return;
+
+  garrisonShootTimer -= dt;
+  if (garrisonShootTimer <= 0) {
+    garrisonShootTimer = Math.max(0.35, 1.35 / Math.sqrt(archersInGarrison));
+    const enemies = units.filter(e => e.team === 'enemy' && e.hp > 0 && e.x < 560);
+    if (enemies.length > 0) {
+      const target = enemies[Math.floor(Math.random() * enemies.length)];
+      const dx = target.x - (playerStatue.x + 25);
+      const dy = (target.y - 25) - 385;
+      const dist = Math.hypot(dx, dy) || 1;
+      projectiles.push({
+        x: playerStatue.x + 25, y: 385,
+        vx: (dx / dist) * 560, vy: (dy / dist) * 560 - 30,
+        dmg: 24, team: 'player', type: 'arrow', life: 1.4
+      });
+    }
+  }
+}
+
+function updateControlledUnit(u, dt) {
+  let mx = 0, my = 0;
+  if (keysPressed['KeyA'] || keysPressed['ArrowLeft']) mx -= 1;
+  if (keysPressed['KeyD'] || keysPressed['ArrowRight']) mx += 1;
+  if (keysPressed['KeyW'] || keysPressed['ArrowUp']) my -= 1;
+  if (keysPressed['KeyS'] || keysPressed['ArrowDown']) my += 1;
+
+  if (mx !== 0 || my !== 0) {
+    const len = Math.hypot(mx, my);
+    const spd = u.speed * 1.25;
+    u.x = Math.max(85, Math.min(1195, u.x + (mx / len) * spd * dt));
+    u.y = Math.max(ARENA_TOP, Math.min(ARENA_BOTTOM, u.y + (my / len) * spd * 0.78 * dt));
+    if (mx !== 0) u.facing = mx > 0 ? 1 : -1;
+    u.animPhase += dt * 11;
   }
 }
 
 function updateUnits(dt) {
   gold += 6 * dt;
+  updateGarrisonFire(dt);
+
   for (let i = units.length - 1; i >= 0; i--) {
     const u = units[i];
     if (u.hp <= 0) {
-      addParticles(u.x, u.y - 20, u.color, 12);
+      if (controlledUnit && controlledUnit.id === u.id) releaseControl();
+      addParticles(u.x, u.y - 22, u.color, 12);
       units.splice(i, 1);
       continue;
     }
+
     u.cdTimer = Math.max(0, u.cdTimer - dt);
-    u.attackAnim = Math.max(0, u.attackAnim - dt * 3);
+    u.attackAnim = Math.max(0, u.attackAnim - dt * 3.2);
     if (u.hasThrow) u.throwTimer = Math.max(0, u.throwTimer - dt);
+
+    const isPlayer = u.team === 'player';
+
+    // Ручное управление игроком
+    if (isPlayer && controlledUnit && controlledUnit.id === u.id) {
+      u.inGarrison = false;
+      updateControlledUnit(u, dt);
+      continue;
+    }
+
+    // Режим Гарнизона: все бегут в крепость и прячутся за стеной
+    if (isPlayer && playerStance === 'garrison') {
+      const fortX = playerStatue.x + 10;
+      const fortY = playerStatue.y;
+      const dFort = Math.hypot(u.x - fortX, u.y - fortY);
+      if (dFort > 26) {
+        u.inGarrison = false;
+        u.facing = -1;
+        u.x += ((fortX - u.x) / dFort) * u.speed * 1.15 * dt;
+        u.y += ((fortY - u.y) / dFort) * u.speed * 1.15 * dt;
+        u.animPhase += dt * 10;
+      } else {
+        u.inGarrison = true;
+      }
+      continue;
+    } else {
+      u.inGarrison = false;
+    }
 
     if (u.isMiner) {
       updateMiner(u, dt);
       continue;
     }
 
-    const isPlayer = u.team === 'player';
     const dir = isPlayer ? 1 : -1;
+    u.facing = dir;
     const enemyBase = isPlayer ? enemyStatue : playerStatue;
-    const enemies = units.filter(e => e.team !== u.team && e.hp > 0);
+    const enemies = units.filter(e => e.team !== u.team && e.hp > 0 && !e.inGarrison);
 
     let closest = null;
     let minDist = Infinity;
     for (const e of enemies) {
-      const d = Math.abs(e.x - u.x);
+      const d = Math.hypot(e.x - u.x, (e.y - u.y) * 1.25);
       if (d < minDist) { minDist = d; closest = e; }
     }
 
     const distToBase = Math.abs(enemyBase.x - u.x);
 
     if (isPlayer && playerStance === 'defend') {
-      const guardX = playerStatue.x + 150;
-      if (!closest || minDist > u.range + 60) {
-        if (Math.abs(u.x - guardX) > 12) {
-          u.x += (u.x < guardX ? 1 : -1) * u.speed * dt;
+      const guardX = playerStatue.x + 170;
+      if (!closest || minDist > u.range + 65) {
+        if (Math.abs(u.x - guardX) > 14) {
+          u.facing = u.x < guardX ? 1 : -1;
+          u.x += u.facing * u.speed * dt;
           u.animPhase += dt * 9;
         }
         continue;
       }
     }
 
-    // Бросок второго меча Свордмастером с огромным уроном
-    if (u.hasThrow && u.throwTimer <= 0 && closest && minDist <= 320 && minDist > 55) {
+    // Автобросок клинка Свордмастера
+    if (u.hasThrow && u.throwTimer <= 0 && closest && minDist <= 340 && minDist > 55) {
       u.throwTimer = 5.5;
       u.attackAnim = 1;
-      projectiles.push({
-        x: u.x, y: u.y - 28, targetX: closest.x, targetY: closest.y - 25,
-        vx: dir * 480, vy: -30, dmg: 135, team: u.team, type: 'thrown_sword', life: 1.2
-      });
+      launchThrownSword(u, closest.x, closest.y - 25, 135);
     }
 
     let effectiveRange = u.range;
@@ -586,6 +627,7 @@ function updateUnits(dt) {
     }
 
     if (closest && minDist <= effectiveRange) {
+      u.facing = closest.x >= u.x ? 1 : -1;
       if (u.cdTimer <= 0) {
         u.cdTimer = u.atkCd;
         u.attackAnim = 1;
@@ -599,19 +641,86 @@ function updateUnits(dt) {
       }
     } else {
       u.x += dir * u.speed * dt;
+      if (closest) {
+        const dy = closest.y - u.y;
+        if (Math.abs(dy) > 8) u.y += Math.sign(dy) * u.speed * 0.45 * dt;
+      }
       u.animPhase += dt * 9;
+    }
+  }
+}
+
+function launchThrownSword(u, tx, ty, dmg) {
+  const dx = tx - u.x;
+  const dy = ty - (u.y - 28);
+  const dist = Math.hypot(dx, dy) || 1;
+  projectiles.push({
+    x: u.x, y: u.y - 28,
+    vx: (dx / dist) * 510, vy: (dy / dist) * 510,
+    dmg, team: u.team, type: 'thrown_sword', life: 1.2
+  });
+}
+
+function triggerManualAttack(u, targetX, targetY) {
+  if (!u || u.cdTimer > 0) return;
+  u.cdTimer = u.atkCd * 0.85;
+  u.attackAnim = 1;
+  const bonusDmg = Math.round(u.dmg * 1.25);
+
+  if (targetX !== undefined) {
+    u.facing = targetX >= u.x ? 1 : -1;
+  }
+
+  // Если Свордмастер и кликнули далеко — бросаем второй меч вручную!
+  if (u.hasThrow && u.throwTimer <= 0 && targetX !== undefined && Math.abs(targetX - u.x) > 70) {
+    u.throwTimer = 5.0;
+    launchThrownSword(u, targetX, targetY, 165);
+    return;
+  }
+
+  const enemies = units.filter(e => e.team !== u.team && e.hp > 0 && !e.inGarrison);
+  let nearest = null;
+  let minDist = Infinity;
+  enemies.forEach(e => {
+    const d = Math.hypot(e.x - u.x, (e.y - u.y) * 1.25);
+    if (d < minDist) { minDist = d; nearest = e; }
+  });
+
+  if (u.weapon === 'bow' || (u.weapon === 'hybrid' && (!nearest || minDist > u.meleeRange))) {
+    const tx = targetX !== undefined ? targetX : (nearest ? nearest.x : u.x + u.facing * 320);
+    const ty = targetY !== undefined ? targetY : (nearest ? nearest.y - 25 : u.y - 25);
+    const dx = tx - u.x;
+    const dy = ty - (u.y - 30);
+    const dist = Math.hypot(dx, dy) || 1;
+    projectiles.push({
+      x: u.x, y: u.y - 30,
+      vx: (dx / dist) * 550, vy: (dy / dist) * 550 - 20,
+      dmg: bonusDmg, team: 'player', type: 'arrow', life: 1.4
+    });
+  } else {
+    if (nearest && minDist <= Math.max(u.range, 55)) {
+      dealDamage(u, nearest, bonusDmg);
+    } else if (Math.abs(enemyStatue.x - u.x) <= 65) {
+      enemyStatue.hp -= bonusDmg;
+      addParticles(enemyStatue.x, enemyStatue.y - 40, '#f5cd56', 6);
+    } else {
+      addParticles(u.x + u.facing * 26, u.y - 28, '#ffffff', 3);
     }
   }
 }
 
 function updateMiner(u, dt) {
   const isPlayer = u.team === 'player';
-  const homeX = isPlayer ? playerStatue.x + 25 : enemyStatue.x - 25;
-  const mineX = isPlayer ? 275 : 1005;
+  const homeX = isPlayer ? playerStatue.x + 35 : enemyStatue.x - 35;
+  const homeY = isPlayer ? playerStatue.y : enemyStatue.y;
+  const node = isPlayer ? goldNodes[0] : goldNodes[2];
 
   if (u.carriedGold >= 35) {
-    if (Math.abs(u.x - homeX) > 10) {
-      u.x += (u.x < homeX ? 1 : -1) * u.speed * dt;
+    const d = Math.hypot(homeX - u.x, homeY - u.y);
+    if (d > 14) {
+      u.facing = homeX >= u.x ? 1 : -1;
+      u.x += ((homeX - u.x) / d) * u.speed * dt;
+      u.y += ((homeY - u.y) / d) * u.speed * dt;
       u.animPhase += dt * 9;
     } else {
       if (isPlayer) gold += u.carriedGold;
@@ -619,24 +728,26 @@ function updateMiner(u, dt) {
       u.carriedGold = 0;
     }
   } else {
-    if (Math.abs(u.x - mineX) > 14) {
-      u.x += (u.x < mineX ? 1 : -1) * u.speed * dt;
+    const d = Math.hypot(node.x - u.x, node.y - u.y);
+    if (d > 18) {
+      u.facing = node.x >= u.x ? 1 : -1;
+      u.x += ((node.x - u.x) / d) * u.speed * dt;
+      u.y += ((node.y - u.y) / d) * u.speed * dt;
       u.animPhase += dt * 9;
     } else if (u.cdTimer <= 0) {
       u.cdTimer = u.atkCd;
       u.attackAnim = 1;
       u.carriedGold += 12;
-      addParticles(mineX, u.y - 15, '#ffd700', 3);
+      addParticles(node.x, node.y - 15, '#ffd700', 4);
     }
   }
 }
 
 function performAttack(u, target, useMelee) {
-  const dir = u.team === 'player' ? 1 : -1;
   if (u.isBomber) {
-    addParticles(u.x, u.y - 20, '#ff6b00', 28);
+    addParticles(u.x, u.y - 20, '#ff6b00', 30);
     units.forEach(e => {
-      if (e.team !== u.team && Math.abs(e.x - u.x) <= 75) {
+      if (e.team !== u.team && !e.inGarrison && Math.hypot(e.x - u.x, e.y - u.y) <= 80) {
         dealDamage(u, e, u.dmg);
       }
     });
@@ -644,15 +755,19 @@ function performAttack(u, target, useMelee) {
     return;
   }
 
-  if ((u.weapon === 'bow' || u.weapon === 'hero_bow' || (u.weapon === 'hybrid' && !useMelee))) {
+  if (u.weapon === 'bow' || u.weapon === 'hero_bow' || (u.weapon === 'hybrid' && !useMelee)) {
+    const dx = target.x - u.x;
+    const dy = (target.y - 25) - (u.y - 30);
+    const dist = Math.hypot(dx, dy) || 1;
     projectiles.push({
-      x: u.x, y: u.y - 30, targetX: target.x, targetY: target.y - 25,
-      vx: dir * 520, vy: -45, dmg: u.dmg, team: u.team, type: 'arrow', life: 1.4
+      x: u.x, y: u.y - 30,
+      vx: (dx / dist) * 530, vy: (dy / dist) * 530 - 25,
+      dmg: u.dmg, team: u.team, type: 'arrow', life: 1.4
     });
   } else if (u.isMage) {
-    addParticles(target.x, target.y - 25, '#9d4edd', 18);
+    addParticles(target.x, target.y - 25, '#9d4edd', 20);
     units.forEach(e => {
-      if (e.team !== u.team && Math.abs(e.x - target.x) <= 65) {
+      if (e.team !== u.team && !e.inGarrison && Math.hypot(e.x - target.x, e.y - target.y) <= 70) {
         dealDamage(u, e, u.dmg);
       }
     });
@@ -663,13 +778,13 @@ function performAttack(u, target, useMelee) {
 
 function performBaseAttack(u, base) {
   if (u.isBomber) {
-    addParticles(u.x, u.y - 20, '#ff6b00', 28);
+    addParticles(u.x, u.y - 20, '#ff6b00', 30);
     base.hp -= u.dmg;
     u.hp = 0;
     return;
   }
   base.hp -= u.dmg;
-  addParticles(base.x, 480, '#d4af37', 5);
+  addParticles(base.x, base.y - 40, '#f5cd56', 5);
 }
 
 function updateProjectiles(dt) {
@@ -677,12 +792,12 @@ function updateProjectiles(dt) {
     const p = projectiles[i];
     p.x += p.vx * dt;
     p.y += p.vy * dt;
-    p.vy += 65 * dt;
+    if (p.type === 'arrow') p.vy += 45 * dt;
     p.life -= dt;
 
     let hit = false;
     for (const e of units) {
-      if (e.team !== p.team && e.hp > 0 && Math.abs(e.x - p.x) < 22 && Math.abs((e.y - 25) - p.y) < 35) {
+      if (e.team !== p.team && e.hp > 0 && !e.inGarrison && Math.abs(e.x - p.x) < 22 && Math.abs((e.y - 25) - p.y) < 35) {
         e.hp -= p.dmg;
         addParticles(p.x, p.y, p.type === 'thrown_sword' ? '#ff9f1c' : '#b81d13', 8);
         hit = true;
@@ -691,9 +806,9 @@ function updateProjectiles(dt) {
     }
 
     const enemyBase = p.team === 'player' ? enemyStatue : playerStatue;
-    if (!hit && Math.abs(enemyBase.x - p.x) < 30 && p.y > 410) {
+    if (!hit && Math.abs(enemyBase.x - p.x) < 35 && Math.abs(enemyBase.y - p.y) < 120) {
       enemyBase.hp -= p.dmg;
-      addParticles(p.x, p.y, '#d4af37', 6);
+      addParticles(p.x, p.y, '#f5cd56', 6);
       hit = true;
     }
 
@@ -712,7 +827,484 @@ function updateParticles(dt) {
   }
 }
 
-// Сюжетные кат-сцены (Пролог и 12 кадров 10-го уровня)
+function drawBackground() {
+  // Мрачное небо Stick War: Saga с градиентом и туманом
+  const sky = ctx.createLinearGradient(0, 0, 0, ARENA_TOP);
+  if (currentLevel === 11) {
+    sky.addColorStop(0, '#140404');
+    sky.addColorStop(0.65, '#420d0d');
+    sky.addColorStop(1, '#220b0b');
+  } else if (currentLevel >= 5 && currentLevel <= 10) {
+    sky.addColorStop(0, '#0d0a17');
+    sky.addColorStop(0.65, '#2b1a3d');
+    sky.addColorStop(1, '#1a1424');
+  } else {
+    sky.addColorStop(0, '#171310');
+    sky.addColorStop(0.65, '#422c1d');
+    sky.addColorStop(1, '#241c17');
+  }
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, canvas.width, ARENA_TOP);
+
+  // Дальние и ближние горы с многослойной глубиной
+  ctx.fillStyle = 'rgba(12, 10, 15, 0.55)';
+  ctx.beginPath();
+  ctx.moveTo(0, ARENA_TOP);
+  ctx.lineTo(0, 290); ctx.lineTo(220, 195); ctx.lineTo(460, 320);
+  ctx.lineTo(710, 175); ctx.lineTo(960, 310); ctx.lineTo(1280, 210);
+  ctx.lineTo(1280, ARENA_TOP);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(18, 15, 20, 0.85)';
+  ctx.beginPath();
+  ctx.moveTo(0, ARENA_TOP);
+  ctx.lineTo(0, 350); ctx.lineTo(160, 270); ctx.lineTo(380, 375);
+  ctx.lineTo(620, 255); ctx.lineTo(880, 365); ctx.lineTo(1140, 260);
+  ctx.lineTo(1280, 340); ctx.lineTo(1280, ARENA_TOP);
+  ctx.closePath();
+  ctx.fill();
+
+  // 2.5D Поле боя (земля с перспективой от горизонта вниз)
+  const ground = ctx.createLinearGradient(0, ARENA_TOP, 0, canvas.height);
+  ground.addColorStop(0, '#2e251e');
+  ground.addColorStop(0.45, '#3b2f26');
+  ground.addColorStop(1, '#1c1612');
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, ARENA_TOP, canvas.width, canvas.height - ARENA_TOP);
+
+  // Линии перспективы и тропа сражения
+  ctx.strokeStyle = 'rgba(255, 225, 180, 0.06)';
+  ctx.lineWidth = 2;
+  for (let ly = ARENA_TOP + 35; ly < ARENA_BOTTOM; ly += 42) {
+    ctx.beginPath();
+    ctx.moveTo(0, ly);
+    ctx.lineTo(canvas.width, ly);
+    ctx.stroke();
+  }
+
+  // Граница арены
+  ctx.strokeStyle = '#574636';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(0, ARENA_TOP);
+  ctx.lineTo(canvas.width, ARENA_TOP);
+  ctx.stroke();
+
+  // Пометка о фан-версии
+  ctx.fillStyle = 'rgba(230, 223, 211, 0.5)';
+  ctx.font = '12px Segoe UI, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('Неофициальная фан-версия (Fan Game) по мотивам Stick War: Saga', 14, 708);
+}
+
+function drawGoldNodes() {
+  goldNodes.forEach(node => {
+    // Тень под жилой
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(node.x, node.y + 4, 28, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Каменная порода
+    ctx.fillStyle = '#3d342b';
+    ctx.beginPath();
+    ctx.moveTo(node.x - 24, node.y + 2);
+    ctx.lineTo(node.x - 15, node.y - 24);
+    ctx.lineTo(node.x + 12, node.y - 26);
+    ctx.lineTo(node.x + 25, node.y + 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // Блестящие золотые жилы
+    ctx.fillStyle = '#f5cd56';
+    ctx.beginPath();
+    ctx.moveTo(node.x - 10, node.y - 4);
+    ctx.lineTo(node.x - 4, node.y - 20);
+    ctx.lineTo(node.x + 3, node.y - 4);
+    ctx.moveTo(node.x + 2, node.y);
+    ctx.lineTo(node.x + 10, node.y - 17);
+    ctx.lineTo(node.x + 16, node.y);
+    ctx.fill();
+  });
+}
+
+function drawFortressAndStatue(statue, isPlayer) {
+  const x = statue.x;
+  const y = statue.y;
+
+  // Крепостная башня/стена позади статуи
+  const wallX = isPlayer ? x - 75 : x - 25;
+  ctx.fillStyle = isPlayer ? '#2b2220' : '#332b20';
+  ctx.fillRect(wallX, y - 155, 100, 175);
+  ctx.strokeStyle = '#5c4d42';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(wallX, y - 155, 100, 175);
+
+  // Зубцы на стене замка
+  for (let bx = wallX; bx < wallX + 95; bx += 22) {
+    ctx.fillStyle = isPlayer ? '#382c29' : '#423829';
+    ctx.fillRect(bx, y - 170, 14, 15);
+  }
+
+  // Если включен Гарнизон — показываем лучников на стене замка игрока
+  if (isPlayer && playerStance === 'garrison') {
+    const archers = units.filter(u => u.team === 'player' && u.inGarrison && u.isArcher).length;
+    for (let a = 0; a < Math.min(archers, 4); a++) {
+      const ax = wallX + 20 + a * 20;
+      const ay = y - 155;
+      ctx.fillStyle = '#111';
+      ctx.beginPath(); ctx.arc(ax, ay - 14, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#4ea8de';
+      ctx.fillRect(ax - 5, ay - 17, 10, 3);
+      ctx.strokeStyle = '#d4a373'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(ax + 6, ay - 8, 8, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+    }
+  }
+
+  // Тень и постамент статуи
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.beginPath();
+  ctx.ellipse(x, y + 6, 46, 13, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#3d3734';
+  ctx.fillRect(x - 36, y - 32, 72, 34);
+  ctx.fillStyle = isPlayer ? '#96261b' : '#c49633';
+  ctx.beginPath();
+  ctx.moveTo(x - 20, y - 32);
+  ctx.lineTo(x - 13, y - 125);
+  ctx.lineTo(x + 13, y - 125);
+  ctx.lineTo(x + 20, y - 32);
+  ctx.closePath();
+  ctx.fill();
+
+  // Эмблема статуи
+  ctx.strokeStyle = isPlayer ? '#ff6b5b' : '#ffe680';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(x, y - 115); ctx.lineTo(x, y - 45);
+  if (isPlayer) { ctx.moveTo(x - 13, y - 65); ctx.lineTo(x + 13, y - 65); }
+  ctx.stroke();
+
+  // Полоса прочности статуи
+  if (statue.hp < 50000) {
+    const ratio = Math.max(0, statue.hp / statue.maxHp);
+    ctx.fillStyle = '#111';
+    ctx.fillRect(x - 44, y - 148, 88, 9);
+    ctx.fillStyle = isPlayer ? '#e03c2d' : '#f5cd56';
+    ctx.fillRect(x - 43, y - 147, 86 * ratio, 7);
+  }
+}
+
+function drawUnit(u) {
+  if (u.inGarrison) return;
+
+  const dir = u.facing || (u.team === 'player' ? 1 : -1);
+  // Легкое перспективное масштабирование по оси Y (кто ниже/ближе к экрану — чуть крупнее)
+  const depthScale = 0.88 + ((u.y - ARENA_TOP) / (ARENA_BOTTOM - ARENA_TOP)) * 0.22;
+  const s = u.size * depthScale;
+  const swing = Math.sin(u.animPhase) * 6;
+  const atk = u.attackAnim * 20;
+  const isControlled = controlledUnit && controlledUnit.id === u.id;
+
+  ctx.save();
+  ctx.translate(u.x, u.y);
+
+  // Объемная тень на земле
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+  ctx.beginPath();
+  ctx.ellipse(0, 2, 16 * s, 5.5 * s, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Золотой маркер под ногами выбранного игроком бойца
+  if (isControlled) {
+    ctx.strokeStyle = '#51cf66';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 22 * s, 8 * s, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Полоса здоровья
+  const hpRatio = Math.max(0, u.hp / u.maxHp);
+  ctx.fillStyle = 'rgba(0,0,0,0.75)';
+  ctx.fillRect(-16 * s, -65 * s, 32 * s, 5);
+  ctx.fillStyle = isControlled ? '#51cf66' : (u.team === 'player' ? '#e03c2d' : '#f5cd56');
+  ctx.fillRect(-15 * s, -64 * s, 30 * s * hpRatio, 3);
+
+  // Ездовой ящер-Риптор
+  if (u.weapon === 'mount_sword' || u.weapon === 'mount_spear' || u.weapon === 'kai_mount') {
+    const beastColor = u.weapon === 'kai_mount' ? '#3c096c' : '#582f0e';
+    ctx.fillStyle = beastColor;
+    // Хвост и тело ящера
+    ctx.beginPath();
+    ctx.moveTo(-dir * 34, -18);
+    ctx.quadraticCurveTo(0, -32, dir * 24, -22);
+    ctx.lineTo(dir * 38, -30);
+    ctx.lineTo(dir * 30, -14);
+    ctx.lineTo(-dir * 18, -10);
+    ctx.closePath();
+    ctx.fill();
+    // Шипы на спине зверя
+    ctx.fillStyle = u.weapon === 'kai_mount' ? '#9d4edd' : '#a47148';
+    for (let sp = -14; sp <= 10; sp += 8) {
+      ctx.beginPath();
+      ctx.moveTo(sp - 3, -24); ctx.lineTo(sp, -31); ctx.lineTo(sp + 3, -24);
+      ctx.fill();
+    }
+    // Лапы зверя
+    ctx.strokeStyle = '#2b1708';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-12, -12); ctx.lineTo(-15 + swing, 0);
+    ctx.moveTo(12, -12); ctx.lineTo(15 - swing, 0);
+    ctx.stroke();
+    ctx.translate(0, -17);
+  }
+
+  // Развевающийся плащ у героев и вампиров
+  if (u.isVamp || UNIT_TYPES[u.typeKey].isHero) {
+    ctx.fillStyle = u.isVamp ? '#590d22' : (u.team === 'player' ? '#780000' : '#9c6644');
+    ctx.beginPath();
+    ctx.moveTo(0, -37 * s);
+    ctx.quadraticCurveTo(-dir * 12 * s, -22 * s, -dir * (20 + swing * 0.6) * s, -5 * s);
+    ctx.lineTo(-dir * 6 * s, -7 * s);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Колчан со стрелами за спиной у лучников и рейнджеров
+  if (u.weapon === 'bow' || u.weapon === 'hero_bow' || u.weapon === 'hybrid') {
+    ctx.fillStyle = '#5c4033';
+    ctx.save();
+    ctx.translate(-dir * 5 * s, -30 * s);
+    ctx.rotate(-dir * 0.35);
+    ctx.fillRect(-3 * s, -9 * s, 6 * s, 16 * s);
+    ctx.fillStyle = '#e0e1dd';
+    ctx.fillRect(-2 * s, -13 * s, 4 * s, 4 * s);
+    ctx.restore();
+  }
+
+  // Тело стикмена (суставы ног, торс с легким боевым наклоном)
+  const bodyColor = u.isVamp ? '#24070b' : (u.typeKey === 'zombie' ? '#2d6a4f' : '#111115');
+  ctx.strokeStyle = bodyColor;
+  ctx.lineWidth = 4.2 * s;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Ноги с коленями
+  ctx.beginPath();
+  ctx.moveTo(0, -19 * s);
+  ctx.lineTo((-4 + swing * 0.5) * s, -9 * s);
+  ctx.lineTo((-7 + swing) * s, 0);
+  ctx.moveTo(0, -19 * s);
+  ctx.lineTo((4 - swing * 0.5) * s, -9 * s);
+  ctx.lineTo((7 - swing) * s, 0);
+  // Торс
+  ctx.moveTo(0, -19 * s);
+  ctx.lineTo(dir * 2 * s, -39 * s);
+  ctx.stroke();
+
+  // Наплечник для тяжелых бойцов и героев
+  if (UNIT_TYPES[u.typeKey].isHero || u.typeKey === 'spearton' || u.typeKey === 'juggernaut') {
+    ctx.fillStyle = u.color;
+    ctx.beginPath();
+    ctx.arc(dir * 2 * s, -37 * s, 5.5 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Голова
+  ctx.fillStyle = bodyColor;
+  ctx.beginPath();
+  ctx.arc(dir * 2 * s, -46 * s, 7.2 * s, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Детали головы: шлемы, гребни, шляпы, повязки
+  drawHeadgear(u, dir, s);
+
+  // Руки и оружие
+  drawWeaponAndArms(u, dir, s, atk, bodyColor);
+
+  ctx.restore();
+}
+function drawHeadgear(u, dir, s) {
+  const hx = dir * 2 * s;
+  const hy = -46 * s;
+
+  if (u.typeKey === 'spearton' || u.typeKey === 'atreyos') {
+    // Спартанский шлем с высоким гребнем
+    ctx.fillStyle = '#d4af37';
+    ctx.beginPath();
+    ctx.arc(hx, hy - 1 * s, 8 * s, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = u.typeKey === 'atreyos' ? '#e63946' : '#f77f00';
+    ctx.beginPath();
+    ctx.ellipse(hx - dir * 1 * s, hy - 10 * s, 9 * s, 4 * s, -dir * 0.2, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (u.typeKey === 'magikill') {
+    // Остроконечная шляпа мага
+    ctx.fillStyle = '#5a189a';
+    ctx.beginPath();
+    ctx.moveTo(hx - 11 * s, hy - 5 * s);
+    ctx.lineTo(hx + 11 * s, hy - 5 * s);
+    ctx.lineTo(hx - dir * 3 * s, hy - 22 * s);
+    ctx.closePath();
+    ctx.fill();
+  } else if (u.typeKey === 'juggernaut') {
+    // Рогатый тяжелый шлем
+    ctx.fillStyle = '#495057';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 8.5 * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#e9ecef';
+    ctx.lineWidth = 2.5 * s;
+    ctx.beginPath();
+    ctx.moveTo(hx - 5 * s, hy - 5 * s); ctx.lineTo(hx - 10 * s, hy - 13 * s);
+    ctx.moveTo(hx + 5 * s, hy - 5 * s); ctx.lineTo(hx + 10 * s, hy - 13 * s);
+    ctx.stroke();
+  } else {
+    // Боевая повязка с развевающимся хвостом
+    ctx.fillStyle = u.color;
+    ctx.fillRect(hx - 7.5 * s, hy - 3 * s, 15 * s, 3.5 * s);
+    ctx.beginPath();
+    ctx.moveTo(hx - dir * 7 * s, hy - 2 * s);
+    ctx.lineTo(hx - dir * 15 * s, hy + 2 * s);
+    ctx.lineTo(hx - dir * 13 * s, hy - 4 * s);
+    ctx.fill();
+  }
+
+  // Светящиеся глаза вампира или героя
+  if (u.isVamp) {
+    ctx.fillStyle = '#ff0a54';
+    ctx.fillRect(hx + dir * 2.5 * s, hy - 1 * s, 3 * s, 2 * s);
+  }
+}
+
+function drawWeaponAndArms(u, dir, s, atk, bodyColor) {
+  const shoulderX = dir * 2 * s;
+  const shoulderY = -35 * s;
+  const handX = dir * (13 + atk * 0.45) * s;
+  const handY = (-29 - atk * 0.35) * s;
+
+  // Рука
+  ctx.strokeStyle = bodyColor;
+  ctx.lineWidth = 3.2 * s;
+  ctx.beginPath();
+  ctx.moveTo(shoulderX, shoulderY);
+  ctx.lineTo(handX, handY);
+  ctx.stroke();
+
+  if (u.weapon.includes('sword') || u.weapon === 'xiphos_blade' || u.weapon === 'hybrid') {
+    // Клинок с перекрестием-гардой
+    ctx.strokeStyle = '#f8f9fa';
+    ctx.lineWidth = 3 * s;
+    ctx.beginPath();
+    ctx.moveTo(handX, handY);
+    ctx.lineTo(handX + dir * 24 * s, handY - (16 - atk * 1.1) * s);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#f5cd56';
+    ctx.lineWidth = 2.5 * s;
+    ctx.beginPath();
+    ctx.moveTo(handX + dir * 3 * s - 3, handY - 4);
+    ctx.lineTo(handX + dir * 3 * s + 3, handY + 4);
+    ctx.stroke();
+
+    if (u.weapon === 'dualsword') {
+      ctx.strokeStyle = '#ff9f1c';
+      ctx.beginPath();
+      ctx.moveTo(-handX * 0.4, handY + 3);
+      ctx.lineTo(-handX * 0.4 + dir * 21 * s, handY - 12 * s);
+      ctx.stroke();
+    }
+  } else if (u.weapon === 'bow' || u.weapon === 'hero_bow') {
+    // Лук с натянутой тетивой
+    ctx.strokeStyle = '#d4a373';
+    ctx.lineWidth = 2.5 * s;
+    ctx.beginPath();
+    ctx.arc(handX, handY, 13 * s, -Math.PI / 2, Math.PI / 2, dir < 0);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(handX, handY - 13 * s);
+    ctx.lineTo(handX - dir * 5 * s, handY);
+    ctx.lineTo(handX, handY + 13 * s);
+    ctx.stroke();
+  } else if (u.weapon === 'spear_shield' || u.weapon === 'mount_spear') {
+    // Щит и длинное копье
+    ctx.fillStyle = '#d4af37';
+    ctx.beginPath();
+    ctx.ellipse(handX - dir * 3 * s, handY + 2 * s, 5 * s, 12 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#e9ecef';
+    ctx.lineWidth = 2.5 * s;
+    ctx.beginPath();
+    ctx.moveTo(handX - dir * 14 * s, handY + 4);
+    ctx.lineTo(handX + dir * 34 * s, handY - 6);
+    ctx.stroke();
+  } else if (u.weapon === 'bomb') {
+    // Бочка-бомба с горящим фитилем
+    ctx.fillStyle = '#c1121f';
+    ctx.beginPath();
+    ctx.arc(handX, handY - 6, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffbe0b';
+    ctx.beginPath();
+    ctx.arc(handX, handY - 16, 3, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (u.weapon === 'staff') {
+    // Посох Убимага со светящимся кристаллом
+    ctx.strokeStyle = '#7b2cbf';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(handX, handY + 14);
+    ctx.lineTo(handX, handY - 26);
+    ctx.stroke();
+    ctx.fillStyle = '#e0aaff';
+    ctx.beginPath();
+    ctx.arc(handX, handY - 29, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (u.weapon === 'club' || u.weapon === 'heavy_axe') {
+    ctx.strokeStyle = '#6c757d';
+    ctx.lineWidth = 5.5 * s;
+    ctx.beginPath();
+    ctx.moveTo(handX, handY);
+    ctx.lineTo(handX + dir * 20 * s, handY - (20 - atk) * s);
+    ctx.stroke();
+  }
+}
+
+function drawProjectilesAndParticles() {
+  projectiles.forEach(p => {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(Math.atan2(p.vy, p.vx));
+    if (p.type === 'thrown_sword') {
+      ctx.fillStyle = '#ff9f1c';
+      ctx.fillRect(-15, -2.5, 30, 5);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(-4, -7, 3, 14);
+    } else {
+      ctx.strokeStyle = p.team === 'player' ? '#90e0ef' : '#ffe066';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-13, 0);
+      ctx.lineTo(13, 0);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  particles.forEach(pt => {
+    ctx.globalAlpha = Math.max(0, pt.life * 1.5);
+    ctx.fillStyle = pt.color;
+    ctx.fillRect(pt.x - 2.5, pt.y - 2.5, 5, 5);
+  });
+  ctx.globalAlpha = 1;
+}
+
 const PROLOGUE_FRAMES = [
   { id: 'p1', text: 'Кадр 1: Крепость Яромечников в огне. Войска Ордена окружают последние пятьдесят клинков.' },
   { id: 'p2', text: 'Кадр 2: В неравной сече падают почти все воины. Из пятидесяти выживают лишь единицы.' },
@@ -733,293 +1325,6 @@ const LEVEL10_FRAMES = [
   { id: 'f11', text: 'Кадр 11: Из последних сил ты поворачиваешь голову назад, к позициям своей армии.' },
   { id: 'f12', text: 'Кадр 12: Все твои воины мертвы. Орден отвоевал всю карту. У остатков вашего народа остался лишь последний рубеж...' }
 ];
-function drawBackground() {
-  // Мрачное небо в стиле Stick War: Saga
-  const sky = ctx.createLinearGradient(0, 0, 0, 520);
-  if (currentLevel === 11) {
-    sky.addColorStop(0, '#140505');
-    sky.addColorStop(0.6, '#3d0c0c');
-    sky.addColorStop(1, '#1a0a0a');
-  } else if (currentLevel >= 5 && currentLevel <= 10) {
-    sky.addColorStop(0, '#0f0c18');
-    sky.addColorStop(0.6, '#271936');
-    sky.addColorStop(1, '#18141c');
-  } else {
-    sky.addColorStop(0, '#181512');
-    sky.addColorStop(0.6, '#3b281c');
-    sky.addColorStop(1, '#1f1916');
-  }
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Силуэты гор и руин на фоне
-  ctx.fillStyle = 'rgba(10, 8, 12, 0.65)';
-  ctx.beginPath();
-  ctx.moveTo(0, 520);
-  ctx.lineTo(0, 360);
-  ctx.lineTo(180, 270);
-  ctx.lineTo(390, 390);
-  ctx.lineTo(640, 230);
-  ctx.lineTo(890, 380);
-  ctx.lineTo(1110, 260);
-  ctx.lineTo(1280, 350);
-  ctx.lineTo(1280, 520);
-  ctx.closePath();
-  ctx.fill();
-
-  // Земля и боевая арена
-  const ground = ctx.createLinearGradient(0, 515, 0, 720);
-  ground.addColorStop(0, '#29221c');
-  ground.addColorStop(1, '#0e0c0a');
-  ctx.fillStyle = ground;
-  ctx.fillRect(0, 515, canvas.width, 205);
-
-  ctx.strokeStyle = '#4a3b2c';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, 515);
-  ctx.lineTo(canvas.width, 515);
-  ctx.stroke();
-
-  // Пометка о фан-версии в углу
-  ctx.fillStyle = 'rgba(230, 223, 211, 0.45)';
-  ctx.font = '12px Segoe UI, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('Неофициальная фан-версия (Fan Game) по мотивам Stick War: Saga', 14, 708);
-}
-
-function drawGoldNodes() {
-  goldNodes.forEach(node => {
-    ctx.fillStyle = '#3b3228';
-    ctx.beginPath();
-    ctx.moveTo(node.x - 24, 518);
-    ctx.lineTo(node.x - 14, 488);
-    ctx.lineTo(node.x + 12, 485);
-    ctx.lineTo(node.x + 25, 518);
-    ctx.closePath();
-    ctx.fill();
-
-    // Золотые кристаллы
-    ctx.fillStyle = '#f2c94c';
-    ctx.beginPath();
-    ctx.moveTo(node.x - 8, 508);
-    ctx.lineTo(node.x - 3, 492);
-    ctx.lineTo(node.x + 4, 508);
-    ctx.moveTo(node.x + 2, 512);
-    ctx.lineTo(node.x + 10, 495);
-    ctx.lineTo(node.x + 15, 512);
-    ctx.fill();
-  });
-}
-
-function drawStatue(statue, isPlayer) {
-  const x = statue.x;
-  const y = 515;
-  // Постамент
-  ctx.fillStyle = '#363230';
-  ctx.fillRect(x - 38, y - 35, 76, 35);
-  ctx.strokeStyle = '#5c534c';
-  ctx.strokeRect(x - 38, y - 35, 76, 35);
-
-  // Монумент
-  ctx.fillStyle = isPlayer ? '#8c2318' : '#b5892e';
-  ctx.beginPath();
-  ctx.moveTo(x - 22, y - 35);
-  ctx.lineTo(x - 14, y - 135);
-  ctx.lineTo(x + 14, y - 135);
-  ctx.lineTo(x + 22, y - 35);
-  ctx.closePath();
-  ctx.fill();
-
-  // Символ на статуе (меч у игрока, корона/пика у Ордена)
-  ctx.strokeStyle = isPlayer ? '#ff5947' : '#ffe066';
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(x, y - 125);
-  ctx.lineTo(x, y - 50);
-  if (isPlayer) {
-    ctx.moveTo(x - 14, y - 70);
-    ctx.lineTo(x + 14, y - 70);
-  }
-  ctx.stroke();
-
-  // Полоса HP статуи
-  if (statue.hp < 50000) {
-    const ratio = Math.max(0, statue.hp / statue.maxHp);
-    ctx.fillStyle = '#111';
-    ctx.fillRect(x - 45, y - 158, 90, 10);
-    ctx.fillStyle = isPlayer ? '#d93829' : '#f2c94c';
-    ctx.fillRect(x - 44, y - 157, 88 * ratio, 8);
-  }
-}
-
-function drawUnit(u) {
-  const dir = u.team === 'player' ? 1 : -1;
-  const s = u.size;
-  const swing = Math.sin(u.animPhase) * 6;
-  const atk = u.attackAnim * 18;
-  const x = u.x;
-  const y = u.y;
-
-  ctx.save();
-  ctx.translate(x, y);
-
-  // Полоса здоровья над юнитом
-  const hpRatio = Math.max(0, u.hp / u.maxHp);
-  ctx.fillStyle = 'rgba(0,0,0,0.7)';
-  ctx.fillRect(-16 * s, -62 * s, 32 * s, 5);
-  ctx.fillStyle = u.team === 'player' ? '#e63946' : '#f4d35e';
-  ctx.fillRect(-15 * s, -61 * s, 30 * s * hpRatio, 3);
-
-  // Ездовой зверь (Риптор / зверь Кай Рейдера)
-  if (u.weapon === 'mount_sword' || u.weapon === 'mount_spear' || u.weapon === 'kai_mount') {
-    ctx.fillStyle = u.weapon === 'kai_mount' ? '#3c096c' : '#582f0e';
-    ctx.beginPath();
-    ctx.ellipse(0, -18, 26, 11, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Голова и лапы зверя
-    ctx.beginPath();
-    ctx.moveTo(dir * 20, -22);
-    ctx.lineTo(dir * 36, -28);
-    ctx.lineTo(dir * 30, -14);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#2b1708';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(-14, -10); ctx.lineTo(-16 + swing, 0);
-    ctx.moveTo(14, -10); ctx.lineTo(16 - swing, 0);
-    ctx.stroke();
-    ctx.translate(0, -16);
-  }
-
-  // Плащ для героев и вампиров
-  if (u.isVamp || UNIT_TYPES[u.typeKey].isHero) {
-    ctx.fillStyle = u.isVamp ? '#590d22' : (u.team === 'player' ? '#780000' : '#b5838d');
-    ctx.beginPath();
-    ctx.moveTo(0, -36 * s);
-    ctx.lineTo(-dir * (18 + swing * 0.5) * s, -6 * s);
-    ctx.lineTo(-dir * 6 * s, -8 * s);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  // Тело стикмена
-  ctx.strokeStyle = u.isVamp ? '#2b090d' : '#111114';
-  ctx.lineWidth = 4 * s;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  // Ноги
-  ctx.moveTo(0, -18 * s);
-  ctx.lineTo((-7 + swing) * s, 0);
-  ctx.moveTo(0, -18 * s);
-  ctx.lineTo((7 - swing) * s, 0);
-  // Торс
-  ctx.moveTo(0, -18 * s);
-  ctx.lineTo(0, -38 * s);
-  ctx.stroke();
-
-  // Голова и повязка/шлем
-  ctx.fillStyle = u.isVamp ? '#2b090d' : '#111114';
-  ctx.beginPath();
-  ctx.arc(0, -45 * s, 7 * s, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Цветная повязка / гребень / вампирские глаза
-  ctx.fillStyle = u.color;
-  ctx.fillRect(-7 * s, -48 * s, 14 * s, 3.5 * s);
-  if (u.isVamp) {
-    ctx.fillStyle = '#ff0a54';
-    ctx.fillRect(dir * 2 * s, -46 * s, 3 * s, 2 * s);
-  }
-
-  // Оружие в руке
-  ctx.strokeStyle = u.color;
-  ctx.lineWidth = 3 * s;
-  ctx.beginPath();
-  ctx.moveTo(0, -33 * s);
-  const handX = dir * (12 + atk * 0.4) * s;
-  const handY = (-28 - atk * 0.3) * s;
-  ctx.lineTo(handX, handY);
-  ctx.stroke();
-
-  if (u.weapon.includes('sword') || u.weapon === 'xiphos_blade' || u.weapon === 'hybrid') {
-    ctx.strokeStyle = '#e0e1dd';
-    ctx.lineWidth = 2.5 * s;
-    ctx.beginPath();
-    ctx.moveTo(handX, handY);
-    ctx.lineTo(handX + dir * 22 * s, handY - (14 - atk) * s);
-    ctx.stroke();
-    if (u.weapon === 'dualsword') {
-      ctx.beginPath();
-      ctx.moveTo(-handX * 0.5, handY + 4);
-      ctx.lineTo(-handX * 0.5 + dir * 18 * s, handY - 10 * s);
-      ctx.stroke();
-    }
-  } else if (u.weapon === 'bow' || u.weapon === 'hero_bow') {
-    ctx.strokeStyle = '#d4a373';
-    ctx.lineWidth = 2 * s;
-    ctx.beginPath();
-    ctx.arc(handX, handY, 12 * s, -Math.PI / 2, Math.PI / 2, dir < 0);
-    ctx.stroke();
-  } else if (u.weapon === 'spear_shield' || u.weapon === 'mount_spear') {
-    ctx.strokeStyle = '#adb5bd';
-    ctx.lineWidth = 2.5 * s;
-    ctx.beginPath();
-    ctx.moveTo(handX - dir * 12 * s, handY + 4);
-    ctx.lineTo(handX + dir * 32 * s, handY - 6);
-    ctx.stroke();
-  } else if (u.weapon === 'bomb') {
-    ctx.fillStyle = '#d00000';
-    ctx.beginPath();
-    ctx.arc(handX, handY - 6, 8, 0, Math.PI * 2);
-    ctx.fill();
-  } else if (u.weapon === 'staff') {
-    ctx.strokeStyle = '#9d4edd';
-    ctx.beginPath();
-    ctx.moveTo(handX, handY + 12);
-    ctx.lineTo(handX, handY - 26);
-    ctx.stroke();
-  } else if (u.weapon === 'club' || u.weapon === 'heavy_axe') {
-    ctx.strokeStyle = '#6c757d';
-    ctx.lineWidth = 5 * s;
-    ctx.beginPath();
-    ctx.moveTo(handX, handY);
-    ctx.lineTo(handX + dir * 18 * s, handY - 18 * s);
-    ctx.stroke();
-  }
-
-  ctx.restore();
-}
-
-function drawProjectilesAndParticles() {
-  projectiles.forEach(p => {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(Math.atan2(p.vy, p.vx));
-    if (p.type === 'thrown_sword') {
-      ctx.fillStyle = '#ff9f1c';
-      ctx.fillRect(-14, -2, 28, 4);
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(-4, -6, 3, 12);
-    } else {
-      ctx.strokeStyle = p.team === 'player' ? '#90e0ef' : '#ffe066';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-12, 0);
-      ctx.lineTo(12, 0);
-      ctx.stroke();
-    }
-    ctx.restore();
-  });
-
-  particles.forEach(pt => {
-    ctx.globalAlpha = Math.max(0, pt.life * 1.5);
-    ctx.fillStyle = pt.color;
-    ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
-  });
-  ctx.globalAlpha = 1;
-}
 
 let cutsceneType = 'prologue';
 let cutsceneIndex = 0;
@@ -1028,9 +1333,8 @@ let cutsceneAnimTime = 0;
 function drawStickFigureSimple(x, y, dir, color, weapon, pose) {
   ctx.save();
   ctx.translate(x, y);
-  if (pose === 'dead') {
-    ctx.rotate(dir * Math.PI / 2);
-  }
+  if (pose === 'dead') ctx.rotate(dir * Math.PI / 2);
+
   ctx.strokeStyle = '#111';
   ctx.lineWidth = 6;
   ctx.lineCap = 'round';
@@ -1049,7 +1353,7 @@ function drawStickFigureSimple(x, y, dir, color, weapon, pose) {
   ctx.fillRect(-10, -70, 20, 5);
 
   if (weapon === 'sword') {
-    ctx.strokeStyle = '#e0e1dd';
+    ctx.strokeStyle = '#f8f9fa';
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.moveTo(dir * 12, -45);
@@ -1071,7 +1375,6 @@ function drawCutscene(dt) {
   ctx.fillStyle = '#0c0a0e';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Мрачный фон сцены
   const grad = ctx.createRadialGradient(640, 320, 40, 640, 320, 620);
   grad.addColorStop(0, cutsceneType === 'prologue' ? '#4a1510' : '#2c1118');
   grad.addColorStop(1, '#09080a');
@@ -1083,24 +1386,21 @@ function drawCutscene(dt) {
 
   if (cutsceneType === 'prologue') {
     if (cutsceneIndex === 0) {
-      drawStickFigureSimple(420, 460, 1, '#d93829', 'sword', 'stand');
-      drawStickFigureSimple(480, 460, 1, '#d93829', 'sword', 'stand');
-      drawStickFigureSimple(820, 460, -1, '#f2c94c', 'sword', 'stand');
-      drawStickFigureSimple(890, 460, -1, '#f2c94c', 'bow', 'stand');
+      drawStickFigureSimple(420, 460, 1, '#e03c2d', 'sword', 'stand');
+      drawStickFigureSimple(480, 460, 1, '#e03c2d', 'sword', 'stand');
+      drawStickFigureSimple(820, 460, -1, '#f5cd56', 'sword', 'stand');
+      drawStickFigureSimple(890, 460, -1, '#f5cd56', 'bow', 'stand');
     } else if (cutsceneIndex === 1) {
-      for (let k = 0; k < 6; k++) {
-        drawStickFigureSimple(300 + k * 70, 460, 1, '#d93829', 'none', 'dead');
-      }
-      drawStickFigureSimple(850, 460, -1, '#f2c94c', 'sword', 'stand');
+      for (let k = 0; k < 6; k++) drawStickFigureSimple(300 + k * 70, 460, 1, '#e03c2d', 'none', 'dead');
+      drawStickFigureSimple(850, 460, -1, '#f5cd56', 'sword', 'stand');
     } else {
-      drawStickFigureSimple(440, 460, 1, '#c9a66b', 'none', 'stand');
-      drawStickFigureSimple(520, 460, 1, '#d93829', 'sword', 'stand');
+      drawStickFigureSimple(440, 460, 1, '#d4a373', 'none', 'stand');
+      drawStickFigureSimple(520, 460, 1, '#e03c2d', 'sword', 'stand');
       drawStickFigureSimple(600, 460, 1, '#4ea8de', 'bow', 'stand');
     }
     return;
   }
 
-  // 12 кадров 10-го уровня (от лица Лидера Мечников)
   const f = cutsceneIndex + 1;
   if (f === 1) {
     drawStickFigureSimple(340, 460, 1, '#ff4d4d', 'sword', 'stand');
@@ -1108,7 +1408,6 @@ function drawCutscene(dt) {
   } else if (f === 2) {
     drawStickFigureSimple(360, 460, 1, '#ff4d4d', 'sword', 'stand');
     drawStickFigureSimple(920, 460, -1, '#06d6a0', 'bow', 'stand');
-    // Разрубленная пополам стрела в полете
     ctx.strokeStyle = '#06d6a0'; ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(430, 395 - pulse); ctx.lineTo(455, 385 - pulse);
@@ -1132,13 +1431,11 @@ function drawCutscene(dt) {
   } else if (f >= 7 && f <= 9) {
     drawStickFigureSimple(420, 460, 1, '#ff4d4d', 'none', 'dead');
     const shift = (cutsceneAnimTime * 180) % 240;
-    // Летят мечи и стрелы вправо
     ctx.strokeStyle = '#90e0ef'; ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(480 + shift, 310); ctx.lineTo(520 + shift, 310);
     ctx.moveTo(540 + shift, 280); ctx.lineTo(585 + shift, 285);
     ctx.stroke();
-    // Незаметное предательское копье Спиртонов сзади
     ctx.strokeStyle = 'rgba(252, 191, 73, 0.55)'; ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(220 + shift * 0.8, 370); ctx.lineTo(275 + shift * 0.8, 375);
@@ -1148,10 +1445,7 @@ function drawCutscene(dt) {
   } else if (f === 11) {
     drawStickFigureSimple(420, 460, -1, '#ff4d4d', 'none', 'dead');
   } else if (f === 12) {
-    // Карта Инаморта, захваченная Орденом, и павшие воины
-    for (let m = 0; m < 5; m++) {
-      drawStickFigureSimple(160 + m * 65, 460, 1, '#8b0000', 'none', 'dead');
-    }
+    for (let m = 0; m < 5; m++) drawStickFigureSimple(160 + m * 65, 460, 1, '#8b0000', 'none', 'dead');
     ctx.fillStyle = '#2b2118';
     ctx.fillRect(680, 140, 480, 260);
     ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 3;
@@ -1159,7 +1453,7 @@ function drawCutscene(dt) {
     ctx.fillStyle = '#d4af37';
     ctx.font = 'bold 18px Segoe UI, sans-serif';
     ctx.fillText('КАРТА ИНАМОРТА: ОРДЕН ВЕРНУЛ ЗЕМЛИ', 725, 180);
-    ctx.fillStyle = '#d93829';
+    ctx.fillStyle = '#e03c2d';
     ctx.fillRect(720, 210, 400, 150);
     ctx.fillStyle = '#111';
     ctx.fillRect(735, 310, 75, 35);
@@ -1193,6 +1487,7 @@ function startLevel10Cutscene() {
   cutsceneIndex = 0;
   cutsceneAnimTime = 0;
   gameState = 'cutscene';
+  releaseControl();
   hideAllScreens();
   document.getElementById('cutscene-screen').classList.remove('hidden');
   updateCutsceneUI();
@@ -1253,6 +1548,7 @@ const REWARD_TEXTS = {
 
 function endBattle(victory) {
   gameState = 'ended';
+  releaseControl();
   hideAllScreens();
   const screen = document.getElementById('end-screen');
   const title = document.getElementById('end-title');
@@ -1312,9 +1608,12 @@ function gameLoop(timestamp) {
 
     drawBackground();
     drawGoldNodes();
-    drawStatue(playerStatue, true);
-    drawStatue(enemyStatue, false);
-    units.forEach(drawUnit);
+    drawFortressAndStatue(playerStatue, true);
+    drawFortressAndStatue(enemyStatue, false);
+
+    // Сортировка юнитов по оси Y для честной 2.5D перспективы
+    const sortedUnits = [...units].sort((a, b) => a.y - b.y);
+    sortedUnits.forEach(drawUnit);
     drawProjectilesAndParticles();
 
     if (playerStatue.hp <= 0) endBattle(false);
