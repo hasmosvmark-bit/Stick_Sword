@@ -64,6 +64,12 @@
   #level-title { font-size: 14px; color: #e03c2d; font-weight: bold; }
   #timer-display { font-size: 13px; color: #bbb; margin-top: 2px; }
   #control-hint { font-size: 11px; color: #8ce99a; margin-top: 4px; }
+  #train-queue-bar {
+    margin-top: 6px; font-size: 12px; color: #ffd166; background: rgba(35,28,22,0.9);
+    border: 1px solid #6b5335; padding: 4px 8px; border-radius: 3px; display: none;
+  }
+  .train-progress-bg { width: 100%; height: 5px; background: #1a1614; margin-top: 3px; border-radius: 2px; overflow: hidden; }
+  .train-progress-fill { height: 100%; background: linear-gradient(90deg, #e03c2d, #f5cd56); width: 0%; }
   .spell-bar { display: flex; gap: 5px; margin-top: 6px; }
   .spell-btn {
     background: linear-gradient(180deg, #2b2138, #191321); border: 1px solid #7b2cbf;
@@ -111,6 +117,10 @@
         <button class="spell-btn" id="spell-fire" onclick="castSpell('fire')">🏹 Archidons Fire (5)</button>
       </div>
       <div id="control-hint">Кликни по своему воину, чтобы взять его под контроль (WASD + Пробел)</div>
+      <div id="train-queue-bar">
+        <div id="train-queue-text">Тренировка...</div>
+        <div class="train-progress-bg"><div class="train-progress-fill" id="train-progress-fill"></div></div>
+      </div>
     </div>
     <div class="hud-panel" style="text-align:right;">
       <div id="level-title">Уровень 1</div>
@@ -130,8 +140,8 @@
     </div>
     <div id="raid-record-banner" style="color:#b197fc; font-size:14px; margin-bottom:10px;"></div>
     <div>
-      <button class="btn" onclick="startCampaign()">⚔️ Кампания (11 глав)</button>
-      <button class="btn" style="background:linear-gradient(180deg,#4a1975,#280c42);border-color:#b197fc;" onclick="startRaidMode()">🌑 Режим: Налёт</button>
+      <button class="btn" onclick="startCampaign()">⚔️ Кампания (11 глав + 4 Налёта)</button>
+      <button class="btn" style="background:linear-gradient(180deg,#4a1975,#280c42);border-color:#b197fc;" onclick="startRaidMode()">🌑 Режим: Бесконечный Налёт</button>
     </div>
   </div>
 
@@ -146,7 +156,7 @@
     <div class="fan-tag">Оружейная Яромечников</div>
     <h2 id="upg-points-title">Очки прокачки: 2</h2>
     <div id="upgrade-grid"></div>
-    <button class="btn" onclick="launchCurrentLevel()">В бой! ⚔️</button>
+    <button class="btn" onclick="launchCurrentStage()">В бой! ⚔️</button>
   </div>
 
   <div id="cutscene-screen" class="overlay hidden" style="background: rgba(0,0,0,0.82); justify-content: flex-end; padding-bottom: 36px;">
@@ -166,9 +176,19 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
+// Порядок этапов кампании: 11 уровней и 4 сюжетных налёта (после 3, 5, 7 и 9 уровней)
+const CAMPAIGN_STAGES = [
+  '1', '2', '3', 'raid1',
+  '4', '5', 'raid2',
+  '6', '7', 'raid3',
+  '8', '9', 'raid4',
+  '10', '11'
+];
+
 let gameState = 'menu';
-let gameMode = 'campaign';
-let currentLevel = 1;
+let gameMode = 'campaign'; // 'campaign' или 'endless_raid'
+let stageIndex = 0;
+let currentStageId = '1';
 let raidNight = 1;
 let bestRaidRecord = localStorage.getItem('sw_raid_best') || null;
 let gold = 300;
@@ -188,28 +208,32 @@ let units = [];
 let projectiles = [];
 let particles = [];
 let goldNodes = [];
+let playerTrainQueue = [];
+let enemyTrainQueue = [];
 let playerStatue = { x: 130, y: 540, hp: 1600, maxHp: 1600 };
 let enemyStatue = { x: 1150, y: 540, hp: 1600, maxHp: 1600 };
 
 const ARENA_TOP = 445;
 const ARENA_BOTTOM = 635;
 const RAID_BARRIER_X = 350;
-const LEVEL_NOTES = {
-  1: { title: "Уровень 1: Пепел Старой Крепости", text: "«Из пятидесяти яромечников выжили единицы. Рядом с нами остались лишь верные стрелки из старого союза и один шахтер. Впереди — авангард Ордена под командованием Атрейоса. Они думают, что мы сломлены. Докажем обратное»." },
-  2: { title: "Уровень 2: Грохот Пороха", text: "«Разведка доносит: Орден бросил в бой фанатиков-подрывников. Они несут бочки с черным порохом, готовые разорвать наши ряды. Держите стрелков на дистанции и не давайте бомберам подойти к статуе»." },
-  3: { title: "Уровень 3: Стена Щитов и Стрел", text: "«На горизонте сверкают копья Спиртонов, а с холмов бьет сама Кайтчу. Одолейте их отряд, чтобы наш уцелевший Лидер Яромечников смог присоединиться к армии!»." },
-  4: { title: "Уровень 4: Зеркало Войны", text: "«Лидер Яромечников в строю! Орден выставил против нас наших же бывших братьев — перебежчиков-яромечников, предавших клятву. Для них нет пощады. Пусть наш Лидер покажет, кто истинный мастер клинка»." },
-  5: { title: "Уровень 5: Контракт с Тьмой", text: "«Живых слишком мало, чтобы одолеть империю. В катакомбах под полем боя мы сорвали печати с древних склепов и заключили договор с Нежитью. Орден вывел зверей Рипрайдеров, но теперь на нашей стороне сама смерть»." },
-  6: { title: "Уровень 6: Тень Ксифоса", text: "«Кровь вампиров течет в наших жилах, исцеляя раны в бою, а зомби рвут врагов на части. Орден в ярости: они послали Убимагов и безжалостного Ксифоса. Нам нужно быть быстрее их заклинаний»." },
-  7: { title: "Уровень 7: Титаны Инаморта", text: "«Земля дрожит под тяжелыми шагами Гигантов Ордена. К нам примкнули Сумеречные Рейнджеры, владеющие и луком, и мечом. Если мы сокрушим этих великанов, нам откроется путь к элитным мастерам»." },
-  8: { title: "Уровень 8: Сталь и Ярость", text: "«Бронированные Джаггернауты и звероподобный Яротень преградили дорогу к сердцу Ордена. Но теперь в наших рядах сражаются Свордмастеры — их метательные клинки пробивают даже самую толстую броню»." },
-  9: { title: "Уровень 9: Последний Бастион Империи", text: "«Мы у ворот столицы. Орден бросил против нас всех своих генералов, кроме самого Короля. Наши всадники на Рипторах готовы растоптать их строй. Еще один шаг — и империя падет»." },
-  10: { title: "Уровень 10: Роковой Рассвет", text: "«Пять минут отделяют нас от триумфа... Но воздух стал слишком тяжелым. Слишком тихим. Кай Рейдер рядом, армия готова к решающему штурму. Почему у меня такое чувство, что это ловушка?..»" },
-  11: { title: "Уровень 11: Последний Рубеж", text: "«Лидер пал. Клятва нежити разорвана, проклятие вампиров развеялось, а союзники предали нас, вонзив копье в спину. Орден вернул себе все земли. У нас осталась лишь горстка верных воинов и последняя статуя. Мы не победим... но умрем стоя»." }
+const STAGE_NOTES = {
+  '1': { title: "Уровень 1: Пепел Старой Крепости", text: "«Из пятидесяти яромечников выжили единицы. Рядом с нами остались лишь верные стрелки из старого союза и один шахтер. Впереди — авангард Ордена под командованием Атрейоса. Они думают, что мы сломлены. Докажем обратное»." },
+  '2': { title: "Уровень 2: Грохот Пороха", text: "«Разведка доносит: Орден бросил в бой фанатиков-подрывников. Они несут бочки с черным порохом, готовые разорвать наши ряды. Держите стрелков на дистанции и не давайте бомберам подойти к статуе»." },
+  '3': { title: "Уровень 3: Стена Щитов и Стрел", text: "«На горизонте сверкают копья Спиртонов, а с холмов бьет сама Кайтчу. Одолейте их отряд, чтобы наш уцелевший Лидер Яромечников смог присоединиться к армии!»." },
+  'raid1': { title: "Налёт I: Ночная Засада Ордена", text: "«Лидер Яромечников с нами, но Орден решил застать нас врасплох под покровом темноты! У врага нет базы — они наступают бесконечными волнами из леса. Продержитесь 2 минуты 30 секунд до рассвета!»." },
+  '4': { title: "Уровень 4: Зеркало Войны", text: "«Рассвет принес новую беду: Орден выставил против нас наших же бывших братьев — перебежчиков-яромечников, предавших клятву. Для них нет пощады. Пусть наш Лидер покажет, кто истинный мастер клинка»." },
+  '5': { title: "Уровень 5: Контракт с Тьмой", text: "«Живых слишком мало, чтобы одолеть империю. В катакомбах под полем боя мы сорвали печати с древних склепов и заключили договор с Нежитью. Орден вывел зверей Рипрайдеров, но теперь на нашей стороне сама смерть»." },
+  'raid2': { title: "Налёт II: Охота в Сумерках", text: "«Свежее проклятие вампиров кипит в жилах, а мертвецы жаждут плоти. В ответ Орден бросил в ночной налёт всадников на Рипторах и фанатиков. Удержите статую 3 минуты до наступления ночи!»." },
+  '6': { title: "Уровень 6: Тень Ксифоса", text: "«Орден в ярости от нашего союза с тьмой: они послали Убимагов и безжалостного Ксифоса. Нам нужно быть быстрее их заклинаний и клинков»." },
+  '7': { title: "Уровень 7: Титаны Инаморта", text: "«Земля дрожит под тяжелыми шагами Гигантов Ордена. К нам примкнули Сумеречные Рейнджеры, владеющие и луком, и мечом. Если мы сокрушим этих великанов, нам откроется путь к элитным мастерам»." },
+  'raid3': { title: "Налёт III: Грохот Великанов во Тьме", text: "«Тяжелая поступь Гигантов и вспышки магии Убимагов сотрясают ночь! У Ордена нет лагеря — это карательный рейд. Продержитесь 3 минуты 30 секунд до темноты, используя клинки Свордмастеров!»." },
+  '8': { title: "Уровень 8: Сталь и Ярость", text: "«Бронированные Джаггернауты и звероподобный Яротень преградили дорогу к сердцу Ордена. Выдержите их натиск и сломите их твердыню»." },
+  '9': { title: "Уровень 9: Последний Бастион Империи", text: "«Мы у ворот столицы. Орден бросил против нас всех своих генералов, кроме самого Короля. Наши всадники на Рипторах готовы растоптать их строй. Еще один шаг — и империя падет»." },
+  'raid4': { title: "Налёт IV: Последний Шквал Империи", text: "«Перед решающим рассветом все выжившие генералы Ордена бросились в отчаянный ночной штурм нашей крепости! Продержитесь 4 минуты с Каем Рейдером во главе — и путь к финалу будет открыт»." },
+  '10': { title: "Уровень 10: Роковой Рассвет", text: "«Пять минут отделяют нас от триумфа... Но воздух стал слишком тяжелым. Слишком тихим. Кай Рейдер рядом, армия готова к решающему штурму. Почему у меня такое чувство, что это ловушка?..»" },
+  '11': { title: "Уровень 11: Последний Рубеж", text: "«Лидер пал. Клятва нежити разорвана, проклятие вампиров развеялось, а союзники предали нас, вонзив копье в спину. Орден вернул себе все земли. У нас осталась лишь горстка верных воинов и последняя статуя. Мы не победим... но умрем стоя»." }
 };
-
 const UNIT_TYPES = {
-  // Игрок
   miner: { name: 'Шахтер', cost: 100, hp: 95, maxHp: 95, dmg: 9, range: 32, speed: 70, atkCd: 1.0, isMiner: true, color: '#d4a373', weapon: 'pickaxe', size: 1 },
   swordwrath: { name: 'Яромечник', cost: 125, hp: 145, maxHp: 145, dmg: 23, range: 38, speed: 98, atkCd: 0.75, color: '#e03c2d', weapon: 'sword', size: 1, canVampire: true, isMelee: true },
   archidon: { name: 'Лучнострел', cost: 180, hp: 100, maxHp: 100, dmg: 21, range: 350, speed: 78, atkCd: 1.3, color: '#4ea8de', weapon: 'bow', size: 1, canVampire: true, isArcher: true },
@@ -220,7 +244,6 @@ const UNIT_TYPES = {
   riprider_player: { name: 'Мечник на Рипторе', cost: 420, hp: 365, maxHp: 365, dmg: 43, range: 54, speed: 132, atkCd: 0.85, color: '#e63946', weapon: 'mount_sword', size: 1.32, isMelee: true },
   kai_rider: { name: 'Кай Рейдер', cost: 550, hp: 520, maxHp: 520, dmg: 55, range: 58, speed: 122, atkCd: 0.8, color: '#7209b7', weapon: 'kai_mount', size: 1.42, isHero: true, isUndead: true, isMelee: true },
 
-  // Орден
   o_miner: { name: 'Шахтер Ордена', cost: 100, hp: 95, maxHp: 95, dmg: 9, range: 32, speed: 70, atkCd: 1.0, isMiner: true, color: '#e5be53', weapon: 'pickaxe', size: 1 },
   sicklewrath: { name: 'Яросерп', cost: 110, hp: 125, maxHp: 125, dmg: 19, range: 36, speed: 102, atkCd: 0.7, color: '#e0a96d', weapon: 'sickle', size: 1 },
   o_archidon: { name: 'Лучник Ордена', cost: 180, hp: 100, maxHp: 100, dmg: 21, range: 350, speed: 78, atkCd: 1.3, color: '#f4d35e', weapon: 'bow', size: 1 },
@@ -237,50 +260,59 @@ const UNIT_TYPES = {
   wrathnar: { name: 'Яротень', cost: 540, hp: 495, maxHp: 495, dmg: 58, range: 48, speed: 112, atkCd: 0.7, color: '#d00000', weapon: 'beast_claws', size: 1.28, isHero: true }
 };
 
-const LEVEL_CONFIG = {
-  1: { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'atreyos'], aiRate: 5.2, bossHp: 1300 },
-  2: { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'atreyos', 'bomber'], aiRate: 4.8, bossHp: 1500 },
-  3: { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'bomber', 'spearton', 'kytchu'], aiRate: 5.1, bossHp: 1600 },
-  4: { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'bomber', 'spearton', 'kytchu', 'o_swordwrath'], aiRate: 4.2, bossHp: 1900 },
-  5: { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'bomber', 'spearton', 'o_swordwrath', 'o_riprider'], aiRate: 3.9, bossHp: 2100 },
-  6: { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_swordwrath', 'o_riprider', 'xiphos', 'magikill'], aiRate: 3.6, bossHp: 2350 },
-  7: { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_swordwrath', 'xiphos', 'magikill', 'giant'], aiRate: 3.4, bossHp: 2650 },
-  8: { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'magikill', 'giant', 'juggernaut', 'wrathnar'], aiRate: 3.1, bossHp: 2950 },
-  9: { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 2.8, bossHp: 3300 },
-  10: { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 2.6, bossHp: 5000, timed5Min: true },
-  11: { enemyPool: ['spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 0.85, bossHp: 99999, hopeless: true }
+const STAGE_CONFIG = {
+  '1': { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'atreyos'], aiRate: 5.2, bossHp: 1300 },
+  '2': { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'atreyos', 'bomber'], aiRate: 4.8, bossHp: 1500 },
+  '3': { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'bomber', 'spearton', 'kytchu'], aiRate: 5.1, bossHp: 1600 },
+  'raid1': { enemyPool: ['sicklewrath', 'o_archidon', 'bomber', 'spearton', 'atreyos', 'kytchu'], aiRate: 3.3, isStoryRaid: true, surviveSec: 150 },
+  '4': { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'bomber', 'spearton', 'kytchu', 'o_swordwrath'], aiRate: 4.3, bossHp: 1900 },
+  '5': { enemyPool: ['o_miner', 'sicklewrath', 'o_archidon', 'bomber', 'spearton', 'o_swordwrath', 'o_riprider'], aiRate: 4.0, bossHp: 2100 },
+  'raid2': { enemyPool: ['sicklewrath', 'o_archidon', 'bomber', 'spearton', 'o_swordwrath', 'o_riprider'], aiRate: 3.0, isStoryRaid: true, surviveSec: 180 },
+  '6': { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_swordwrath', 'o_riprider', 'xiphos', 'magikill'], aiRate: 3.8, bossHp: 2350 },
+  '7': { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_swordwrath', 'xiphos', 'magikill', 'giant'], aiRate: 3.7, bossHp: 2600 },
+  'raid3': { enemyPool: ['o_archidon', 'spearton', 'o_swordwrath', 'xiphos', 'magikill', 'giant'], aiRate: 2.9, isStoryRaid: true, surviveSec: 210 },
+  '8': { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'magikill', 'giant', 'juggernaut', 'wrathnar'], aiRate: 4.5, bossHp: 2700, delayHeavySec: 35 },
+  '9': { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 3.2, bossHp: 3200 },
+  'raid4': { enemyPool: ['spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 2.7, isStoryRaid: true, surviveSec: 240 },
+  '10': { enemyPool: ['o_miner', 'o_archidon', 'spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 2.8, bossHp: 5000, timed5Min: true },
+  '11': { enemyPool: ['spearton', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'], aiRate: 0.95, bossHp: 99999, hopeless: true }
 };
 
-function getPlayerRoster(lvl) {
-  if (gameMode === 'raid') {
+function getPlayerRoster(stageId) {
+  if (gameMode === 'endless_raid') {
     let roster = ['miner', 'swordwrath', 'archidon'];
     if (raidNight >= 2) roster.push('sword_leader', 'zombie');
     if (raidNight >= 3) roster.push('ranger', 'swordmaster');
     if (raidNight >= 4) roster.push('riprider_player', 'kai_rider');
     return roster;
   }
+  const idx = CAMPAIGN_STAGES.indexOf(stageId);
+  if (stageId === '11') return ['miner', 'swordwrath', 'archidon', 'ranger', 'swordmaster', 'riprider_player'];
+
   let roster = ['miner', 'swordwrath', 'archidon'];
-  if (lvl >= 4 && lvl <= 10) roster.push('sword_leader');
-  if (lvl >= 6 && lvl <= 10) roster.push('zombie');
-  if (lvl >= 7) roster.push('ranger');
-  if (lvl >= 8) roster.push('swordmaster');
-  if (lvl >= 9) roster.push('riprider_player');
-  if (lvl === 10) roster.push('kai_rider');
+  if (idx >= CAMPAIGN_STAGES.indexOf('raid1')) roster.push('sword_leader');
+  if (idx >= CAMPAIGN_STAGES.indexOf('raid2')) roster.push('zombie');
+  if (idx >= CAMPAIGN_STAGES.indexOf('raid3')) roster.push('ranger');
+  if (idx >= CAMPAIGN_STAGES.indexOf('8')) roster.push('swordmaster');
+  if (idx >= CAMPAIGN_STAGES.indexOf('9')) roster.push('riprider_player');
+  if (idx >= CAMPAIGN_STAGES.indexOf('raid4')) roster.push('kai_rider');
   return roster;
 }
 
-function hasVampireCurse(lvl) {
-  if (gameMode === 'raid') return true;
-  return lvl >= 6 && lvl <= 10;
+function hasVampireCurse(stageId) {
+  if (gameMode === 'endless_raid') return true;
+  if (stageId === '11') return false;
+  const idx = CAMPAIGN_STAGES.indexOf(stageId);
+  return idx >= CAMPAIGN_STAGES.indexOf('raid2');
 }
 
 function getUnitCost(key) {
   const base = UNIT_TYPES[key].cost;
-  return gameMode === 'raid' ? base * 2 : base;
+  return gameMode === 'endless_raid' ? base * 2 : base;
 }
 
 function getUpgradeStats(key) {
-  if (gameMode === 'campaign' && currentLevel === 11) return { atkLvl: 0, hpLvl: 0 };
+  if (gameMode === 'campaign' && currentStageId === '11') return { atkLvl: 0, hpLvl: 0 };
   if (!unitUpgrades[key]) unitUpgrades[key] = { atk: 0, hp: 0 };
   return { atkLvl: unitUpgrades[key].atk, hpLvl: unitUpgrades[key].hp };
 }
@@ -289,7 +321,7 @@ function renderUpgradeGrid() {
   const grid = document.getElementById('upgrade-grid');
   grid.innerHTML = '';
   document.getElementById('upg-points-title').textContent = `Очки прокачки: ${upgradePoints}`;
-  const roster = getPlayerRoster(currentLevel);
+  const roster = getPlayerRoster(currentStageId);
 
   roster.forEach(key => {
     if (!unitUpgrades[key]) unitUpgrades[key] = { atk: 0, hp: 0 };
@@ -320,9 +352,8 @@ function buyUpgrade(key, stat) {
   upgradePoints--;
   renderUpgradeGrid();
 }
-
 function castSpell(type) {
-  if (gameMode === 'campaign' && currentLevel === 11) return;
+  if (gameMode === 'campaign' && currentStageId === '11') return;
   if (spellCharges[type] <= 0) return;
   spellCharges[type]--;
   updateSpellButtons();
@@ -350,7 +381,7 @@ function castSpell(type) {
 }
 
 function updateSpellButtons() {
-  const locked = (gameMode === 'campaign' && currentLevel === 11);
+  const locked = (gameMode === 'campaign' && currentStageId === '11');
   ['mine', 'rage', 'fire'].forEach(t => {
     const btn = document.getElementById('spell-' + t);
     if (!btn) return;
@@ -363,7 +394,7 @@ function updateSpellButtons() {
 function renderSpawnBar() {
   const bar = document.getElementById('spawn-bar');
   bar.innerHTML = '';
-  const roster = getPlayerRoster(currentLevel);
+  const roster = getPlayerRoster(currentStageId);
   roster.forEach(key => {
     const u = UNIT_TYPES[key];
     const cost = getUnitCost(key);
@@ -371,29 +402,32 @@ function renderSpawnBar() {
     btn.className = 'unit-btn';
     btn.id = 'btn-spawn-' + key;
     let label = u.name;
-    if (u.canVampire && hasVampireCurse(currentLevel)) label += ' (Вампир)';
+    if (u.canVampire && hasVampireCurse(currentStageId)) label += ' (Вампир)';
     if (u.isHero) label = '★ ' + label;
     btn.innerHTML = `${label}<span class="unit-cost">${cost} з.</span>`;
-    btn.onclick = () => spawnUnit(key, 'player');
+    btn.onclick = () => queueUnit(key, 'player');
     bar.appendChild(btn);
   });
 }
 
 function updateSpawnButtons() {
-  const roster = getPlayerRoster(currentLevel);
-  const playerMiners = units.filter(u => u.team === 'player' && u.isMiner).length;
+  const roster = getPlayerRoster(currentStageId);
+  const playerMiners = units.filter(u => u.team === 'player' && u.isMiner).length +
+    playerTrainQueue.filter(q => q.typeKey === 'miner').length;
   roster.forEach(key => {
     const btn = document.getElementById('btn-spawn-' + key);
     if (!btn) return;
     const cost = getUnitCost(key);
+    const queueFull = playerTrainQueue.length >= 5;
     if (key === 'miner') {
-      btn.disabled = gold < cost || playerMiners >= 8;
+      btn.disabled = gold < cost || playerMiners >= 8 || queueFull;
       btn.querySelector('.unit-cost').textContent = playerMiners >= 8 ? 'Макс (8/8)' : `${cost} з. (${playerMiners}/8)`;
     } else {
-      btn.disabled = gold < cost;
+      btn.disabled = gold < cost || queueFull;
     }
   });
 }
+
 function setStance(stance) {
   playerStance = stance;
   document.getElementById('btn-garrison').classList.toggle('garrison-active', stance === 'garrison');
@@ -401,7 +435,6 @@ function setStance(stance) {
   document.getElementById('btn-attack').classList.toggle('active', stance === 'attack');
   if (stance === 'garrison' && controlledUnit) releaseControl();
 }
-
 function assignMineIndex(team) {
   const teamMiners = units.filter(u => u.team === team && u.isMiner);
   for (let m = 0; m < 4; m++) {
@@ -411,29 +444,79 @@ function assignMineIndex(team) {
   return 0;
 }
 
-function spawnUnit(typeKey, team) {
+function getTrainDuration(typeKey) {
+  const cost = UNIT_TYPES[typeKey].cost;
+  return Math.max(1.2, Math.min(7.5, cost / 85));
+}
+
+function queueUnit(typeKey, team) {
   const proto = UNIT_TYPES[typeKey];
   if (!proto) return;
 
-  if (proto.isMiner) {
-    const currentMiners = units.filter(u => u.team === team && u.isMiner).length;
-    if (currentMiners >= 8) return;
-  }
-
-  const cost = team === 'player' ? getUnitCost(typeKey) : proto.cost;
   if (team === 'player') {
+    if (playerTrainQueue.length >= 5) return;
+    if (proto.isMiner) {
+      const totalMiners = units.filter(u => u.team === 'player' && u.isMiner).length +
+        playerTrainQueue.filter(q => q.typeKey === 'miner').length;
+      if (totalMiners >= 8) return;
+    }
+    const cost = getUnitCost(typeKey);
     if (gold < cost) return;
     gold -= cost;
+    const dur = getTrainDuration(typeKey);
+    playerTrainQueue.push({ typeKey, remaining: dur, total: dur });
     updateSpawnButtons();
   } else {
-    if (aiGold < cost) return;
-    aiGold -= cost;
+    if (enemyTrainQueue.length >= 5) return;
+    if (proto.isMiner) {
+      const totalMiners = units.filter(u => u.team === 'enemy' && u.isMiner).length +
+        enemyTrainQueue.filter(q => q.typeKey === 'o_miner').length;
+      if (totalMiners >= 4) return;
+    }
+    if (aiGold < proto.cost) return;
+    aiGold -= proto.cost;
+    const dur = getTrainDuration(typeKey);
+    enemyTrainQueue.push({ typeKey, remaining: dur, total: dur });
   }
+}
+
+function updateTrainingQueues(dt) {
+  const bar = document.getElementById('train-queue-bar');
+  if (playerTrainQueue.length > 0) {
+    const current = playerTrainQueue[0];
+    current.remaining -= dt;
+    bar.style.display = 'block';
+    const pct = Math.min(100, Math.max(0, Math.round((1 - current.remaining / current.total) * 100)));
+    document.getElementById('train-queue-text').textContent =
+      `Тренировка: ${UNIT_TYPES[current.typeKey].name} (${pct}%) | В очереди: ${playerTrainQueue.length}/5`;
+    document.getElementById('train-progress-fill').style.width = pct + '%';
+
+    if (current.remaining <= 0) {
+      spawnUnitImmediate(current.typeKey, 'player');
+      playerTrainQueue.shift();
+    }
+  } else {
+    bar.style.display = 'none';
+  }
+
+  if (enemyTrainQueue.length > 0) {
+    const currentE = enemyTrainQueue[0];
+    currentE.remaining -= dt;
+    if (currentE.remaining <= 0) {
+      spawnUnitImmediate(currentE.typeKey, 'enemy');
+      enemyTrainQueue.shift();
+    }
+  }
+}
+
+function spawnUnitImmediate(typeKey, team) {
+  const proto = UNIT_TYPES[typeKey];
+  if (!proto) return;
 
   const upg = team === 'player' ? getUpgradeStats(typeKey) : { atkLvl: 0, hpLvl: 0 };
   const finalHp = Math.round(proto.hp * (1 + upg.hpLvl * 0.18));
   const finalDmg = Math.round(proto.dmg * (1 + upg.atkLvl * 0.20));
-  const isVamp = (team === 'player' && proto.canVampire && hasVampireCurse(currentLevel));
+  const isVamp = (team === 'player' && proto.canVampire && hasVampireCurse(currentStageId));
   const laneY = ARENA_TOP + 22 + Math.random() * (ARENA_BOTTOM - ARENA_TOP - 44);
   const mineIdx = proto.isMiner ? assignMineIndex(team) : 0;
 
@@ -472,30 +555,35 @@ function spawnUnit(typeKey, team) {
   });
 }
 
-function initLevel(lvl) {
-  currentLevel = lvl;
+function initStage(stageId) {
+  currentStageId = stageId;
   units = [];
   projectiles = [];
   particles = [];
+  playerTrainQueue = [];
+  enemyTrainQueue = [];
   levelTimer = 0;
   raidNight = 1;
   activeBuffs = { mineTimer: 0, rageTimer: 0 };
   releaseControl();
 
-  if (gameMode === 'raid') {
+  if (gameMode === 'endless_raid') {
     gold = 450;
-    aiGold = 350;
-    playerStatue = { x: 130, y: 540, hp: 99999, maxHp: 99999 };
-    enemyStatue = { x: 1150, y: 540, hp: 3800, maxHp: 3800 };
+    aiGold = 320;
+    playerStatue = { x: 130, y: 540, hp: 99999, maxHp: 99999, exists: true };
+    enemyStatue = { x: 1150, y: 540, hp: 3800, maxHp: 3800, exists: true };
   } else {
-    gold = lvl === 11 ? 350 : 300;
-    aiGold = lvl === 11 ? 99999 : (lvl === 3 ? 260 : 280 + lvl * 55);
-    playerStatue = { x: 130, y: 540, hp: lvl === 11 ? 1200 : 1600, maxHp: lvl === 11 ? 1200 : 1600 };
-    const cfg = LEVEL_CONFIG[lvl];
-    enemyStatue = { x: 1150, y: 540, hp: cfg.bossHp, maxHp: cfg.bossHp };
+    const cfg = STAGE_CONFIG[stageId];
+    gold = stageId === '11' ? 350 : 300;
+    aiGold = stageId === '11' ? 99999 : (stageId === '8' ? 240 : (stageId === '3' ? 250 : 280 + stageIndex * 35));
+    playerStatue = { x: 130, y: 540, hp: stageId === '11' ? 1200 : 1600, maxHp: stageId === '11' ? 1200 : 1600, exists: true };
+    if (cfg.isStoryRaid) {
+      enemyStatue = { x: 1180, y: 540, hp: 999999, maxHp: 999999, exists: false };
+    } else {
+      enemyStatue = { x: 1150, y: 540, hp: cfg.bossHp, maxHp: cfg.bossHp, exists: true };
+    }
   }
 
-  // 4 золотые руды у игрока (индексы 0..3) и 4 у Ордена (индексы 4..7)
   goldNodes = [
     { x: 225, y: 472 },
     { x: 275, y: 515 },
@@ -507,12 +595,11 @@ function initLevel(lvl) {
     { x: 1005, y: 610 }
   ];
 
-  // По твоим правилам: в начале боя дается ТОЛЬКО 1 стартовый шахтер
-  gold += getUnitCost('miner');
-  spawnUnit('miner', 'player');
-
-  aiGold += 100;
-  spawnUnit('o_miner', 'enemy');
+  // В начале боя дается ТОЛЬКО 1 стартовый шахтер
+  spawnUnitImmediate('miner', 'player');
+  if (enemyStatue.exists) {
+    spawnUnitImmediate('o_miner', 'enemy');
+  }
 
   renderSpawnBar();
   updateSpawnButtons();
@@ -524,15 +611,18 @@ let aiSpawnTimer = 0;
 
 function updateAI(dt) {
   let pool, rate, income;
-  if (gameMode === 'raid') {
+  if (gameMode === 'endless_raid') {
     pool = ['o_miner', 'sicklewrath', 'o_archidon', 'bomber', 'spearton', 'o_swordwrath', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar'];
     rate = Math.max(1.1, 4.2 - raidNight * 0.55);
     income = 22 + raidNight * 9;
   } else {
-    const cfg = LEVEL_CONFIG[currentLevel];
-    pool = cfg.enemyPool;
+    const cfg = STAGE_CONFIG[currentStageId];
+    pool = [...cfg.enemyPool];
+    if (cfg.delayHeavySec && levelTimer < cfg.delayHeavySec) {
+      pool = pool.filter(k => !['giant', 'juggernaut', 'wrathnar'].includes(k));
+    }
     rate = cfg.aiRate;
-    income = currentLevel === 11 ? 800 : 15 + currentLevel * 2.2;
+    income = currentStageId === '11' ? 800 : 16 + stageIndex * 2.0;
   }
 
   aiGold += income * dt;
@@ -540,14 +630,14 @@ function updateAI(dt) {
   if (aiSpawnTimer <= 0) {
     aiSpawnTimer = rate * (0.75 + Math.random() * 0.5);
     const enemyMiners = units.filter(u => u.team === 'enemy' && u.isMiner).length;
-    if (enemyMiners < 4 && pool.includes('o_miner') && aiGold >= 100) {
-      spawnUnit('o_miner', 'enemy');
+    if (enemyStatue.exists && enemyMiners < 4 && pool.includes('o_miner') && aiGold >= 100) {
+      queueUnit('o_miner', 'enemy');
       return;
     }
     const affordable = pool.filter(k => k !== 'o_miner' && UNIT_TYPES[k].cost <= aiGold);
     if (affordable.length > 0) {
       const pick = affordable[Math.floor(Math.random() * affordable.length)];
-      spawnUnit(pick, 'enemy');
+      queueUnit(pick, 'enemy');
     }
   }
 }
@@ -557,6 +647,7 @@ function getArmyPower(team) {
     .filter(u => u.team === team && !u.isMiner && u.hp > 0)
     .reduce((sum, u) => sum + u.hp + u.dmg * 5, 0);
 }
+
 const keysPressed = {};
 window.addEventListener('keydown', e => {
   keysPressed[e.code] = true;
@@ -674,8 +765,7 @@ function updateUnits(dt) {
 
   const playerPower = getArmyPower('player');
   const enemyPower = getArmyPower('enemy');
-  // Орден отходит защищать свою базу, если армия игрока заметно сильнее (кроме 11 уровня)
-  const enemyShouldDefend = !(gameMode === 'campaign' && currentLevel === 11) && (playerPower > enemyPower * 1.25 && playerPower > 350);
+  const enemyShouldDefend = enemyStatue.exists && !(gameMode === 'campaign' && currentStageId === '11') && (playerPower > enemyPower * 1.25 && playerPower > 350);
 
   for (let i = units.length - 1; i >= 0; i--) {
     const u = units[i];
@@ -736,7 +826,6 @@ function updateUnits(dt) {
 
     const distToBase = Math.abs(enemyBase.x - u.x);
 
-    // Оборона базы игроком
     if (isPlayer && playerStance === 'defend') {
       const guardX = playerStatue.x + 185;
       if (!closest || minDist > u.range + 65) {
@@ -749,7 +838,6 @@ function updateUnits(dt) {
       }
     }
 
-    // Оборона базы Орденом, когда игрок сильнее
     if (!isPlayer && enemyShouldDefend) {
       const enemyGuardX = enemyStatue.x - 190;
       if (!closest || minDist > u.range + 75) {
@@ -782,7 +870,7 @@ function updateUnits(dt) {
         u.attackAnim = 1;
         performAttack(u, closest, useMelee);
       }
-    } else if (distToBase <= effectiveRange && !(gameMode === 'raid' && !isPlayer)) {
+    } else if (enemyBase.exists && distToBase <= effectiveRange && !(gameMode === 'endless_raid' && !isPlayer)) {
       if (u.cdTimer <= 0) {
         u.cdTimer = u.atkCd;
         u.attackAnim = 1;
@@ -791,8 +879,7 @@ function updateUnits(dt) {
     } else {
       const moveSpd = u.speed * (rageActive ? 1.45 : 1);
       let nextX = u.x + dir * moveSpd * dt;
-      // Невидимая стенка в режиме Налёт: враги не проходят ближе RAID_BARRIER_X
-      if (gameMode === 'raid' && !isPlayer && nextX < RAID_BARRIER_X) {
+      if (gameMode === 'endless_raid' && !isPlayer && nextX < RAID_BARRIER_X) {
         nextX = RAID_BARRIER_X;
       }
       u.x = nextX;
@@ -804,6 +891,7 @@ function updateUnits(dt) {
     }
   }
 }
+
 function launchThrownSword(u, tx, ty, dmg) {
   const dx = tx - u.x;
   const dy = ty - (u.y - 28);
@@ -853,7 +941,7 @@ function triggerManualAttack(u, targetX, targetY) {
   } else {
     if (nearest && minDist <= Math.max(u.range, 55)) {
       dealDamage(u, nearest, bonusDmg);
-    } else if (Math.abs(enemyStatue.x - u.x) <= 65) {
+    } else if (enemyStatue.exists && Math.abs(enemyStatue.x - u.x) <= 65) {
       enemyStatue.hp -= bonusDmg;
       addParticles(enemyStatue.x, enemyStatue.y - 40, '#f5cd56', 6);
     } else {
@@ -934,7 +1022,7 @@ function performAttack(u, target, useMelee) {
 }
 
 function performBaseAttack(u, base) {
-  if (gameMode === 'raid' && u.team === 'enemy') return;
+  if (!base.exists || (gameMode === 'endless_raid' && u.team === 'enemy')) return;
   if (u.isBomber) {
     addParticles(u.x, u.y - 20, '#ff6b00', 30);
     base.hp -= u.dmg;
@@ -953,6 +1041,13 @@ function updateProjectiles(dt) {
     if (p.type === 'arrow') p.vy += 45 * dt;
     p.life -= dt;
 
+    // Невидимая стенка в режиме Бесконечного Налёта полностью блокирует вражеские снаряды
+    if (gameMode === 'endless_raid' && p.team === 'enemy' && p.x <= RAID_BARRIER_X) {
+      addParticles(RAID_BARRIER_X, p.y, '#b197fc', 6);
+      projectiles.splice(i, 1);
+      continue;
+    }
+
     let hit = false;
     for (const e of units) {
       if (e.team !== p.team && e.hp > 0 && !e.inGarrison && Math.abs(e.x - p.x) < 24 && Math.abs((e.y - 25) - p.y) < 36) {
@@ -964,7 +1059,7 @@ function updateProjectiles(dt) {
     }
 
     const enemyBase = p.team === 'player' ? enemyStatue : playerStatue;
-    if (!hit && !(gameMode === 'raid' && p.team === 'enemy') && Math.abs(enemyBase.x - p.x) < 35 && Math.abs(enemyBase.y - p.y) < 120) {
+    if (!hit && enemyBase.exists && !(gameMode === 'endless_raid' && p.team === 'enemy') && Math.abs(enemyBase.x - p.x) < 35 && Math.abs(enemyBase.y - p.y) < 120) {
       enemyBase.hp -= p.dmg;
       addParticles(p.x, p.y, '#f5cd56', 6);
       hit = true;
@@ -985,16 +1080,17 @@ function updateParticles(dt) {
   }
 }
 function drawBackground() {
+  const isRaidVisual = gameMode === 'endless_raid' || (STAGE_CONFIG[currentStageId] && STAGE_CONFIG[currentStageId].isStoryRaid);
   const sky = ctx.createLinearGradient(0, 0, 0, ARENA_TOP);
-  if (gameMode === 'raid') {
-    sky.addColorStop(0, '#090514');
-    sky.addColorStop(0.65, '#241142');
-    sky.addColorStop(1, '#150c26');
-  } else if (currentLevel === 11) {
+  if (isRaidVisual) {
+    sky.addColorStop(0, '#070412');
+    sky.addColorStop(0.65, '#1d1038');
+    sky.addColorStop(1, '#110b21');
+  } else if (currentStageId === '11') {
     sky.addColorStop(0, '#140404');
     sky.addColorStop(0.65, '#420d0d');
     sky.addColorStop(1, '#220b0b');
-  } else if (currentLevel >= 5 && currentLevel <= 10) {
+  } else if (hasVampireCurse(currentStageId)) {
     sky.addColorStop(0, '#0d0a17');
     sky.addColorStop(0.65, '#2b1a3d');
     sky.addColorStop(1, '#1a1424');
@@ -1006,7 +1102,14 @@ function drawBackground() {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, canvas.width, ARENA_TOP);
 
-  // Многослойные горы на горизонте
+  // Луна на уровнях-налётах
+  if (isRaidVisual) {
+    ctx.fillStyle = 'rgba(230, 235, 255, 0.85)';
+    ctx.beginPath();
+    ctx.arc(1040, 110, 32, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   ctx.fillStyle = 'rgba(12, 10, 15, 0.55)';
   ctx.beginPath();
   ctx.moveTo(0, ARENA_TOP);
@@ -1025,7 +1128,6 @@ function drawBackground() {
   ctx.closePath();
   ctx.fill();
 
-  // 2.5D Земля с глубиной
   const ground = ctx.createLinearGradient(0, ARENA_TOP, 0, canvas.height);
   ground.addColorStop(0, '#2e251e');
   ground.addColorStop(0.45, '#3b2f26');
@@ -1049,9 +1151,8 @@ function drawBackground() {
   ctx.lineTo(canvas.width, ARENA_TOP);
   ctx.stroke();
 
-  // Невидимая стенка (едва заметная руническая линия) в режиме Налёт
-  if (gameMode === 'raid') {
-    ctx.strokeStyle = 'rgba(177, 151, 252, 0.22)';
+  if (gameMode === 'endless_raid') {
+    ctx.strokeStyle = 'rgba(177, 151, 252, 0.25)';
     ctx.setLineDash([8, 8]);
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1068,7 +1169,9 @@ function drawBackground() {
 }
 
 function drawGoldNodes() {
-  goldNodes.forEach(node => {
+  const count = enemyStatue.exists ? 8 : 4;
+  for (let i = 0; i < count; i++) {
+    const node = goldNodes[i];
     ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
     ctx.beginPath();
     ctx.ellipse(node.x, node.y + 4, 24, 8, 0, 0, Math.PI * 2);
@@ -1092,10 +1195,11 @@ function drawGoldNodes() {
     ctx.lineTo(node.x + 9, node.y - 15);
     ctx.lineTo(node.x + 14, node.y);
     ctx.fill();
-  });
+  }
 }
 
 function drawFortressAndStatue(statue, isPlayer) {
+  if (!statue.exists) return;
   const x = statue.x;
   const y = statue.y;
   const wallX = isPlayer ? x - 75 : x - 25;
@@ -1156,7 +1260,6 @@ function drawFortressAndStatue(statue, isPlayer) {
     ctx.fillRect(x - 43, y - 147, 86 * ratio, 7);
   }
 }
-
 function drawUnit(u) {
   if (u.inGarrison) return;
 
@@ -1171,13 +1274,11 @@ function drawUnit(u) {
   ctx.save();
   ctx.translate(u.x, u.y);
 
-  // Объемная тень на земле
   ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
   ctx.beginPath();
   ctx.ellipse(0, 2, 16 * s, 5.5 * s, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Аура заклинания Ярости или маркер ручного контроля
   if (isControlled) {
     ctx.strokeStyle = '#51cf66';
     ctx.lineWidth = 2.5;
@@ -1192,14 +1293,12 @@ function drawUnit(u) {
     ctx.stroke();
   }
 
-  // Полоса здоровья
   const hpRatio = Math.max(0, u.hp / u.maxHp);
   ctx.fillStyle = 'rgba(0,0,0,0.75)';
   ctx.fillRect(-16 * s, -65 * s, 32 * s, 5);
   ctx.fillStyle = isControlled ? '#51cf66' : (u.team === 'player' ? '#e03c2d' : '#f5cd56');
   ctx.fillRect(-15 * s, -64 * s, 30 * s * hpRatio, 3);
 
-  // Ездовой ящер-Риптор
   if (u.weapon === 'mount_sword' || u.weapon === 'mount_spear' || u.weapon === 'kai_mount') {
     const beastColor = u.weapon === 'kai_mount' ? '#3c096c' : '#582f0e';
     ctx.fillStyle = beastColor;
@@ -1228,7 +1327,6 @@ function drawUnit(u) {
     ctx.translate(0, -17);
   }
 
-  // Развевающийся плащ у героев и вампиров
   if (u.isVamp || UNIT_TYPES[u.typeKey].isHero) {
     ctx.fillStyle = u.isVamp ? '#590d22' : (u.team === 'player' ? '#780000' : '#9c6644');
     ctx.beginPath();
@@ -1239,7 +1337,6 @@ function drawUnit(u) {
     ctx.fill();
   }
 
-  // Колчан со стрелами
   if (u.weapon === 'bow' || u.weapon === 'hero_bow' || u.weapon === 'hybrid') {
     ctx.fillStyle = '#5c4033';
     ctx.save();
@@ -1251,7 +1348,6 @@ function drawUnit(u) {
     ctx.restore();
   }
 
-  // Тело стикмена
   const bodyColor = u.isVamp ? '#24070b' : (u.typeKey === 'zombie' ? '#2d6a4f' : '#111115');
   ctx.strokeStyle = bodyColor;
   ctx.lineWidth = 4.2 * s;
@@ -1320,7 +1416,6 @@ function drawHeadgear(u, dir, s) {
     ctx.moveTo(hx + 5 * s, hy - 5 * s); ctx.lineTo(hx + 10 * s, hy - 13 * s);
     ctx.stroke();
   } else {
-    // Если прокачан шлем/броня в Оружейной — рисуем металлический шлем поверх повязки
     if (upg.hpLvl > 0) {
       ctx.fillStyle = upg.hpLvl >= 3 ? '#f5cd56' : '#adb5bd';
       ctx.beginPath();
@@ -1357,7 +1452,6 @@ function drawWeaponAndArms(u, dir, s, atk, bodyColor) {
   ctx.stroke();
 
   if (u.weapon.includes('sword') || u.weapon === 'xiphos_blade' || u.weapon === 'hybrid') {
-    // Цвет клинка меняется от прокачки оружия (сталь -> золото -> огненно-рубиновый)
     ctx.strokeStyle = upg.atkLvl >= 3 ? '#ff4d4d' : (upg.atkLvl >= 1 ? '#ffe066' : '#f8f9fa');
     ctx.lineWidth = 3 * s;
     ctx.beginPath();
@@ -1472,6 +1566,7 @@ function drawProjectilesAndParticles() {
   });
   ctx.globalAlpha = 1;
 }
+
 const PROLOGUE_FRAMES = [
   { id: 'p1', text: 'Кадр 1: Крепость Яромечников в огне. Войска Ордена окружают последние пятьдесят клинков.' },
   { id: 'p2', text: 'Кадр 2: В неравной сече падают почти все воины. Из пятидесяти выживают лишь единицы.' },
@@ -1643,15 +1738,16 @@ function hideAllScreens() {
 function updateMenuRecord() {
   const banner = document.getElementById('raid-record-banner');
   if (bestRaidRecord) {
-    banner.textContent = `🏆 Лучший рекорд в режиме «Налёт»: Победа на ${bestRaidRecord}-й ночи!`;
+    banner.textContent = `🏆 Лучший рекорд в Бесконечном Налёте: Победа на ${bestRaidRecord}-й ночи!`;
   } else {
-    banner.textContent = 'Режим «Налёт»: сломай статую Ордена за минимальное число ночей!';
+    banner.textContent = 'Бесконечный Налёт: сломай статую Ордена за минимальное число ночей!';
   }
 }
 
 function startCampaign() {
   gameMode = 'campaign';
-  currentLevel = 1;
+  stageIndex = 0;
+  currentStageId = CAMPAIGN_STAGES[0];
   upgradePoints = 2;
   unitUpgrades = {};
   spellCharges = { mine: 5, rage: 5, fire: 5 };
@@ -1665,8 +1761,8 @@ function startCampaign() {
 }
 
 function startRaidMode() {
-  gameMode = 'raid';
-  currentLevel = 1;
+  gameMode = 'endless_raid';
+  currentStageId = 'endless';
   raidNight = 1;
   upgradePoints = 3;
   unitUpgrades = {};
@@ -1700,18 +1796,19 @@ function nextCutsceneFrame() {
     updateCutsceneUI();
   } else {
     if (cutsceneType === 'prologue') {
-      showLevelNote(1);
+      showStageNote(0);
     } else {
-      showLevelNote(11);
+      showStageNote(CAMPAIGN_STAGES.indexOf('11'));
     }
   }
 }
 
-function showLevelNote(lvl) {
-  currentLevel = lvl;
+function showStageNote(idx) {
+  stageIndex = idx;
+  currentStageId = CAMPAIGN_STAGES[idx];
   gameState = 'note';
   hideAllScreens();
-  const note = LEVEL_NOTES[lvl];
+  const note = STAGE_NOTES[currentStageId];
   document.getElementById('note-title').textContent = note.title;
   document.getElementById('note-text').textContent = note.text;
   document.getElementById('note-screen').classList.remove('hidden');
@@ -1724,27 +1821,31 @@ function openUpgradeScreen() {
   document.getElementById('upgrade-screen').classList.remove('hidden');
 }
 
-function launchCurrentLevel() {
+function launchCurrentStage() {
   hideAllScreens();
-  initLevel(currentLevel);
+  initStage(currentStageId);
   gameState = 'playing';
   document.getElementById('hud').classList.remove('hidden');
   document.getElementById('spawn-bar').classList.remove('hidden');
-  document.getElementById('level-title').textContent = gameMode === 'raid'
-    ? `Режим: Налёт — Ночь ${raidNight}`
-    : LEVEL_NOTES[currentLevel].title;
+  document.getElementById('level-title').textContent = gameMode === 'endless_raid'
+    ? `Бесконечный Налёт — Ночь ${raidNight}`
+    : STAGE_NOTES[currentStageId].title;
 }
 
 const REWARD_TEXTS = {
-  1: 'Разведка завершена (+2 очка прокачки). Впереди пороховые отряды Ордена.',
-  2: 'Вы выстояли против взрывов (+2 очка прокачки)! Награда: герой Лидер Яромечников (400 HP, 40 урона).',
-  3: 'Стена щитов прорвана (+2 очка прокачки)! Лидер Яромечников теперь доступен для найма!',
-  4: 'Контракт с Нежитью заключен (+2 очка прокачки)! Награда: постоянный скин Вампира для Яромечника и Лучнострела + Зомби.',
-  5: 'Рипрайдеры повержены (+2 очка прокачки)! Награда: Сумеречный Рейнджер.',
-  6: 'Ксифос и Убимаг отступили (+2 очка прокачки)! Награда: Свордмастер (бросок клинка с огромным уроном).',
-  7: 'Гиганты повержены (+2 очка прокачки)! Награда: Мечник на Рипторе.',
-  8: 'Джаггернауты и Яротень пали (+2 очка прокачки)! Награда: герой Кай Рейдер.',
-  9: 'Все генералы Ордена разбиты (+2 очка прокачки)! Впереди решающая битва...'
+  '1': 'Разведка завершена (+2 очка прокачки). Впереди пороховые отряды Ордена.',
+  '2': 'Вы выстояли против взрывов (+2 очка прокачки)!',
+  '3': 'Стена щитов прорвана (+2 очка прокачки)! Награда: герой Лидер Яромечников (400 HP, 40 урона). Ночью Орден готовит засаду!',
+  'raid1': 'Вы пережили ночной Налёт I (+2 очка прокачки)! Впереди битва с перебежчиками.',
+  '4': 'Перебежчики разбиты (+2 очка прокачки)!',
+  '5': 'Контракт с Нежитью заключен (+2 очка прокачки)! Награда: скин Вампира (вампиризм) для Яромечника и Лучнострела + Зомби.',
+  'raid2': 'Вы удержали рубеж в Налёте II (+2 очка прокачки)!',
+  '6': 'Ксифос и Убимаг отступили (+2 очка прокачки)!',
+  '7': 'Гиганты повержены (+2 очка прокачки)! Награда: Сумеречный Рейнджер.',
+  'raid3': 'Вы пережили Налёт III (+2 очка прокачки)! Награда: Свордмастер (бросок клинка с огромным уроном).',
+  '8': 'Джаггернауты и Яротень пали (+2 очка прокачки)!',
+  '9': 'Все генералы Ордена разбиты (+2 очка прокачки)! Награда: Мечник на Рипторе и герой Кай Рейдер. Впереди финальный ночной штурм!',
+  'raid4': 'Вы выстояли в последнем Налёте IV (+2 очка прокачки)! Наступает роковой рассвет...'
 };
 
 function endBattle(victory) {
@@ -1757,7 +1858,7 @@ function endBattle(victory) {
   const btn = document.getElementById('end-btn');
   screen.classList.remove('hidden');
 
-  if (gameMode === 'raid' && victory) {
+  if (gameMode === 'endless_raid' && victory) {
     const isNewBest = !bestRaidRecord || raidNight < Number(bestRaidRecord);
     if (isNewBest) {
       bestRaidRecord = raidNight;
@@ -1772,7 +1873,7 @@ function endBattle(victory) {
     return;
   }
 
-  if (currentLevel === 11 && !victory) {
+  if (currentStageId === '11' && !victory) {
     title.textContent = 'КОНЕЦ ИГРЫ — ПОСЛЕДНИЙ РУБЕЖ ПАЛ';
     text.textContent = 'Вы сражались до последнего вздоха без Лидера, без темного дара, без заклинаний и без союзников. Орден сокрушил остатки сопротивления, но легенда о мести Яромечников навсегда останется в памяти Инаморта. (Неофициальная фан-версия)';
     btn.textContent = 'В главное меню';
@@ -1782,14 +1883,14 @@ function endBattle(victory) {
 
   if (victory) {
     upgradePoints += 2;
-    title.textContent = `Уровень ${currentLevel} пройден!`;
-    text.textContent = REWARD_TEXTS[currentLevel] || 'Победа! (+2 очка прокачки)';
-    btn.textContent = 'Следующий уровень ▶';
-    btn.onclick = () => showLevelNote(currentLevel + 1);
+    title.textContent = `${STAGE_NOTES[currentStageId].title} — Пройдено!`;
+    text.textContent = REWARD_TEXTS[currentStageId] || 'Победа! (+2 очка прокачки)';
+    btn.textContent = 'Следующий этап ▶';
+    btn.onclick = () => showStageNote(stageIndex + 1);
   } else {
     title.textContent = 'Поражение';
     text.textContent = 'Ваша статуя разрушена Орденом. Соберите силы и попробуйте снова.';
-    btn.textContent = 'Переиграть уровень';
+    btn.textContent = 'Переиграть этап';
     btn.onclick = () => openUpgradeScreen();
   }
 }
@@ -1801,6 +1902,7 @@ function gameLoop(timestamp) {
   if (gameState === 'playing') {
     levelTimer += dt;
     updateAI(dt);
+    updateTrainingQueues(dt);
     updateUnits(dt);
     updateProjectiles(dt);
     updateParticles(dt);
@@ -1808,29 +1910,30 @@ function gameLoop(timestamp) {
     document.getElementById('gold-display').textContent = `Золото: ${Math.floor(gold)}`;
     updateSpawnButtons();
 
-    if (gameMode === 'raid') {
+    const cfg = STAGE_CONFIG[currentStageId];
+    if (gameMode === 'endless_raid') {
       const newNight = Math.floor(levelTimer / 300) + 1;
       if (newNight > raidNight) {
         raidNight = newNight;
         renderSpawnBar();
-        document.getElementById('level-title').textContent = `Режим: Налёт — Ночь ${raidNight} (Новые бойцы открыты!)`;
+        document.getElementById('level-title').textContent = `Бесконечный Налёт — Ночь ${raidNight} (Новые бойцы!)`;
       }
       const rem = 300 - Math.floor(levelTimer % 300);
-      const min = Math.floor(rem / 60);
-      const sec = String(rem % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `Ночь ${raidNight} | До следующей ночи: ${min}:${sec}`;
-    } else if (currentLevel === 10) {
+      document.getElementById('timer-display').textContent = `Ночь ${raidNight} | До следующей: ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+    } else if (cfg && cfg.isStoryRaid) {
+      const rem = Math.max(0, Math.ceil(cfg.surviveSec - levelTimer));
+      document.getElementById('timer-display').textContent = `Выжить до рассвета: ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+      if (levelTimer >= cfg.surviveSec) endBattle(true);
+    } else if (currentStageId === '10') {
       const rem = Math.max(0, Math.ceil(300 - levelTimer));
-      const min = Math.floor(rem / 60);
-      const sec = String(rem % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `До развязки: ${min}:${sec}`;
+      document.getElementById('timer-display').textContent = `До развязки: ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
       if (levelTimer >= 300) startLevel10Cutscene();
     } else {
       document.getElementById('timer-display').textContent = '';
     }
 
-    const playerHpTxt = gameMode === 'raid' ? 'Защищена барьером' : Math.max(0, Math.ceil(playerStatue.hp));
-    const enemyHpTxt = (gameMode === 'campaign' && currentLevel === 11) ? '???' : Math.max(0, Math.ceil(enemyStatue.hp));
+    const playerHpTxt = gameMode === 'endless_raid' ? 'Защищена барьером' : Math.max(0, Math.ceil(playerStatue.hp));
+    const enemyHpTxt = !enemyStatue.exists ? 'Нет базы (Налёт)' : ((gameMode === 'campaign' && currentStageId === '11') ? '???' : Math.max(0, Math.ceil(enemyStatue.hp)));
     document.getElementById('statue-hp-display').textContent = `Ваша статуя: ${playerHpTxt} | Орден: ${enemyHpTxt}`;
 
     drawBackground();
@@ -1842,8 +1945,10 @@ function gameLoop(timestamp) {
     sortedUnits.forEach(drawUnit);
     drawProjectilesAndParticles();
 
-    if (gameMode === 'campaign' && playerStatue.hp <= 0) endBattle(false);
-    else if (enemyStatue.hp <= 0 && !(gameMode === 'campaign' && (currentLevel === 10 || currentLevel === 11))) endBattle(true);
+    if (gameState === 'playing') {
+      if (gameMode === 'campaign' && playerStatue.hp <= 0) endBattle(false);
+      else if (enemyStatue.exists && enemyStatue.hp <= 0 && !(gameMode === 'campaign' && (currentStageId === '10' || currentStageId === '11'))) endBattle(true);
+    }
   } else if (gameState === 'cutscene') {
     drawCutscene(dt);
   }
