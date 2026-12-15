@@ -20,15 +20,15 @@
     position: absolute; inset: 0;
     background: radial-gradient(circle at center, rgba(24,18,20,0.95), rgba(8,7,10,0.99));
     display: flex; flex-direction: column; justify-content: center; align-items: center;
-    padding: 20px; text-align: center; z-index: 20; overflow-y: auto;
+    padding: 18px; text-align: center; z-index: 20; overflow-y: auto;
   }
   .hidden { display: none !important; }
   h1 { font-size: 38px; letter-spacing: 3px; color: #e03c2d; text-shadow: 0 4px 18px rgba(224,60,45,0.6); margin-bottom: 6px; text-transform: uppercase; }
-  h2 { font-size: 22px; color: #e5be53; margin-bottom: 10px; letter-spacing: 1px; }
-  .fan-tag { font-size: 11px; color: #9e9589; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  h2 { font-size: 21px; color: #e5be53; margin-bottom: 8px; letter-spacing: 1px; }
+  .fan-tag { font-size: 11px; color: #9e9589; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 5px; }
   .note-box {
     background: linear-gradient(145deg, #261f19, #171310); border: 1px solid #755b3c;
-    border-left: 5px solid #c9382b; padding: 15px 20px; max-width: 740px; margin: 10px 0 16px;
+    border-left: 5px solid #c9382b; padding: 14px 20px; max-width: 760px; margin: 8px 0 14px;
     font-style: italic; font-size: 15px; line-height: 1.5; color: #e6dac8;
   }
   .newspaper {
@@ -50,18 +50,19 @@
   }
   .btn {
     background: linear-gradient(180deg, #96261b, #5c130c); color: #f7eedc; border: 1px solid #d4513f;
-    padding: 10px 26px; font-size: 15px; font-weight: bold; letter-spacing: 1px; cursor: pointer;
+    padding: 9px 24px; font-size: 15px; font-weight: bold; letter-spacing: 1px; cursor: pointer;
     border-radius: 4px; transition: 0.2s; text-transform: uppercase; margin: 5px;
   }
   .btn:hover { background: linear-gradient(180deg, #bd3122, #7a1910); transform: scale(1.03); }
   #upgrade-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 8px; width: 100%; max-width: 980px; margin: 8px 0 14px;
+    gap: 8px; width: 100%; max-width: 1020px; margin: 8px 0 12px;
   }
-  .upg-card { background: #1e1a22; border: 1px solid #594a3c; border-radius: 5px; padding: 9px; text-align: left; }
-  .upg-card h4 { color: #f5cd56; font-size: 13px; margin-bottom: 5px; }
-  .upg-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 11.5px; }
-  .upg-btn { background: #2f2936; border: 1px solid #8c6d46; color: #fff; padding: 3px 7px; font-size: 11px; cursor: pointer; border-radius: 3px; }
+  .upg-card { background: #1e1a22; border: 1px solid #594a3c; border-radius: 5px; padding: 8px; text-align: left; }
+  .upg-card.base-card { border-color: #d4af37; background: #262018; }
+  .upg-card h4 { color: #f5cd56; font-size: 13px; margin-bottom: 4px; }
+  .upg-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 11px; }
+  .upg-btn { background: #2f2936; border: 1px solid #8c6d46; color: #fff; padding: 3px 7px; font-size: 10.5px; cursor: pointer; border-radius: 3px; }
   .upg-btn:hover:not(:disabled) { background: #6b1d17; border-color: #e03c2d; }
   .upg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
   #hud {
@@ -72,7 +73,8 @@
     background: rgba(16,14,18,0.88); border: 1px solid #52453a; padding: 7px 11px;
     border-radius: 5px; pointer-events: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   }
-  #gold-display { font-size: 18px; font-weight: bold; color: #f5cd56; }
+  #gold-display { font-size: 17px; font-weight: bold; color: #f5cd56; }
+  #pop-display { font-size: 13px; font-weight: bold; color: #74c0fc; margin-left: 10px; }
   #level-title { font-size: 14px; color: #e03c2d; font-weight: bold; }
   #timer-display { font-size: 13px; color: #bbb; margin-top: 2px; }
   #control-hint { font-size: 11px; color: #8ce99a; margin-top: 4px; }
@@ -96,7 +98,7 @@
   .unit-btn {
     background: linear-gradient(180deg, rgba(34,30,38,0.95), rgba(18,16,22,0.95));
     border: 1px solid #735f49; color: #f2e8d8; padding: 4px 7px; border-radius: 4px;
-    cursor: pointer; min-width: 80px; text-align: center; font-size: 10.5px; transition: 0.15s;
+    cursor: pointer; min-width: 82px; text-align: center; font-size: 10.5px; transition: 0.15s;
   }
   .unit-btn:hover:not(:disabled) { border-color: #e03c2d; background: #3b2020; transform: translateY(-2px); }
   .unit-btn:disabled { opacity: 0.38; cursor: not-allowed; }
@@ -116,7 +118,10 @@
 
   <div id="hud" class="hidden">
     <div class="hud-panel">
-      <div id="gold-display">Золото: 300</div>
+      <div>
+        <span id="gold-display">Золото: 500</span>
+        <span id="pop-display">Армия: 1 / 75</span>
+      </div>
       <div class="stance-bar">
         <button class="stance-btn" id="btn-garrison" onclick="setStance('garrison')">🏰 Гарнизон</button>
         <button class="stance-btn" id="btn-defend" onclick="setStance('defend')">🛡️ Оборона</button>
@@ -144,7 +149,7 @@
   <div id="spawn-bar" class="hidden"></div>
 
   <div id="menu-screen" class="overlay">
-    <div class="fan-tag">Неофициальная фан-версия (Fan Game)</div>
+    <div class="fan-tag">Неофициальная фан-версия (Rework 2.0)</div>
     <h1>Stick War: Saga</h1>
     <h2>Альянс Клинка: Месть Яромечников</h2>
     <div class="note-box">
@@ -188,7 +193,7 @@
       </div>
       <div class="news-headline">ВОССТАНИЕ АЛЬЯНСА КЛИНКА И ЯРОМЕЧНИКОВ ПОЛНОСТЬЮ ПОДАВЛЕНО</div>
       <div class="news-body">
-        Сегодня на рассвете доблестные легионы Ордена сокрушили последний рубеж мятежного Альянса Клинка. Остатки отрядов яромечников и лучнострелов были рассеяны под стенами их последней твердыни. Над землями Инаморта вновь развеваются золотые знамена Империи.
+        Сегодня на рассвете доблестные легионы Ордена сокрушили последний рубеж мятежного Альянса Клинка. Остатки отрядов яромечников и архидонов были рассеяны под стенами их последней твердыни. Над землями Инаморта вновь развеваются золотые знамена Империи.
       </div>
       <div class="news-footnote">
         * Примечание военных летописцев: ключевой причиной сокрушительной победы Ордена стало внезапное нападение имперских войск в тыл — на главную базу альянса нежити и повстанцев в тот самый момент, когда восставшие перебросили все свои основные силы на штурм позиций Короля Зарека.
@@ -198,7 +203,7 @@
   </div>
 
   <div id="end-screen" class="overlay hidden">
-    <div class="fan-tag">Неофициальная фан-версия (Fan Game)</div>
+    <div class="fan-tag">Неофициальная фан-версия (Rework 2.0)</div>
     <h1 id="end-title">Победа</h1>
     <div class="note-box" id="end-text"></div>
     <button class="btn" id="end-btn">Продолжить</button>
@@ -209,7 +214,6 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
-// Звуковой движок (Web Audio API)
 let audioCtx = null;
 function playSound(type) {
   try {
@@ -260,69 +264,68 @@ function playSound(type) {
   } catch (e) {}
 }
 
-// 20 этапов Кампании: 11 уровней + 5 Атак Ордена + 4 Налёта
 const CAMPAIGN_STAGES = [
-  '1', 'ord1',
-  '2', 'ord2',
-  '3', 'raid1',
-  '4', 'ord3',
-  '5', 'raid2',
-  '6', 'ord4',
-  '7', 'raid3',
-  '8', 'ord5',
-  '9', 'raid4',
-  '10', '11'
+  '1', 'ord1', '2', 'ord2', '3', 'raid1',
+  '4', 'ord3', '5', 'raid2', '6', 'ord4',
+  '7', 'raid3', '8', 'ord5', '9', 'raid4', '10', '11'
 ];
 let gameState = 'menu';
-let gameMode = 'campaign'; // 'campaign' или 'endless_raid'
+let gameMode = 'campaign';
 let stageIndex = 0;
 let currentStageId = '1';
 let raidNight = 1;
 let bestRaidRecord = localStorage.getItem('sw_raid_best') || null;
-let gold = 300;
-let aiGold = 300;
+let gold = 500;
+let aiGold = 500;
+let statueGoldTimer = 0;
+let enemyGarrisonMode = false;
+let enemyReinforced = false;
 let playerStance = 'attack';
 let controlledUnit = null;
 let levelTimer = 0;
 let lastTime = 0;
 let garrisonShootTimer = 0;
+let enemyGarrisonShootTimer = 0;
 
 let upgradePoints = 2;
 let unitUpgrades = {};
+let baseUpgrades = { crown: 0, statueHp: 0, garrisonBow: 0 };
 let spellCharges = { mine: 5, rage: 5, fire: 5 };
 let activeBuffs = { mineTimer: 0, rageTimer: 0 };
 
 let units = [];
 let corpses = [];
 let debris = [];
+let hookChains = [];
 let projectiles = [];
 let particles = [];
 let goldNodes = [];
 let playerTrainQueue = [];
 let enemyTrainQueue = [];
-let playerStatue = { x: 130, y: 540, hp: 1600, maxHp: 1600, exists: true };
-let enemyStatue = { x: 1150, y: 540, hp: 1600, maxHp: 1600, exists: true };
+let playerStatue = { x: 130, y: 540, hp: 1600, maxHp: 1600, exists: true, scale: 1 };
+let enemyStatue = { x: 1150, y: 540, hp: 1600, maxHp: 1600, exists: true, scale: 1 };
 
+const MAX_POPULATION = 75;
 const ARENA_TOP = 445;
 const ARENA_BOTTOM = 635;
 const RAID_BARRIER_X = 350;
 
 const STAGE_NOTES = {
-  '1': { title: "Уровень 1: Пепел Старой Крепости", text: "«Из пятидесяти яромечников выжили единицы. Рядом с нами остались верные стрелки — так родился Альянс Клинка. Впереди авангард Ордена под командованием Атрейоса. Докажем, что мы не сломлены!»." },
-  'ord1': { title: "Атака Ордена I: Оборона Лагеря Восстания", text: "«Орден выследил место, где впервые поднялся мятеж Яромечников и Яролучников! Их карательный отряд идет на штурм. Удержите нашу позицию!»." },
-  '2': { title: "Уровень 2: Грохот Пороха", text: "«Орден бросил в бой фанатиков-подрывников с бочками черного пороха. Держите стрелков на дистанции и не давайте бомберам подойти к статуе»." },
+  '1': { title: "Уровень 1: Пепел Старой Крепости", text: "«Из пятидесяти яромечников выжили единицы. Рядом с нами остались верные архидоны — так родился Альянс Клинка. Впереди авангард Ордена под командованием Атрейоса. Докажем, что мы не сломлены!»." },
+  'ord1': { title: "Атака Ордена I: Оборона Лагеря Восстания", text: "«Орден выследил место, где впервые поднялся мятеж Яромечников и Архидонов! Их карательный отряд идет на штурм. Удержите нашу позицию!»." },
+  '2': { title: "Уровень 2: Грохот Пороха", text: "«Орден бросил в бой фанатиков-подрывников с бочками черного пороха. Держите архидонов на дистанции и не давайте бомберам подойти к статуе»." },
   'ord2': { title: "Атака Ордена II: Второй Штурм Лагеря", text: "«Империя не намерена отдавать колыбель восстания. Новые волны Ордена с подрывниками снова атакуют наш старый лагерь!»." },
   '3': { title: "Уровень 3: Стена Щитов и Стрел", text: "«На горизонте сверкают копья Спиртонов, а с холмов бьет сама Кайтчу. Одолейте их отряд, чтобы наш уцелевший Лидер Яромечников смог присоединиться к Альянсу Клинка!»." },
   'raid1': { title: "Налёт I: Ночная Засада Ордена", text: "«Лидер Яромечников с нами! Ночью Орден пошел в засаду без лагеря — волны идут прямо из темноты, нарастая с каждой минутой. Продержитесь 2 минуты 30 секунд до рассвета!»." },
   '4': { title: "Уровень 4: Зеркало Войны", text: "«Орден выставил против нас перебежчиков-яромечников, предавших клятву. Пусть наш Лидер покажет, кто истинный мастер клинка»." },
   'ord3': { title: "Атака Ордена III: Тень на Границе", text: "«Орден атаковал нашу базу на бывшей локации 3-го уровня! В их рядах замечены неуловимые Теневые Метатели — быстрые бойцы с метательными клинками. Победите их, чтобы переманить этих мастеров на нашу сторону!»." },
-  '5': { title: "Уровень 5: Контракт с Тьмой", text: "«В катакомбах под полем боя мы сорвали печати с древних склепов и заключили договор с Нежитью. Орден вывел зверей Рипрайдеров, но теперь на нашей стороне сама смерть»." },
-  'raid2': { title: "Налёт II: Охота в Сумерках", text: "«Проклятие вампиров кипит в жилах, а мертвецы жаждут плоти. Удержите статую 3 минуты против нарастающего ночного натиска Ордена!»." }
+  '5': { title: "Уровень 5: Контракт с Тьмой", text: "«В катакомбах под полем боя мы сорвали печати с древних склепов и обратились к повелителю Нежити. Орден вывел зверей Рипрайдеров, но на нашей стороне скоро встанет сама смерть»." },
+  'raid2': { title: "Налёт II: Охота в Сумерках", text: "«Договор с Каем заключен! Проклятие вампиров кипит в жилах, а мертвецы жаждут плоти. Удержите статую 3 минуты до рассвета против нарастающего ночного натиска Ордена!»." }
 };
 
 Object.assign(STAGE_NOTES, {
   '6': { title: "Уровень 6: Тень Ксифоса", text: "«Орден послал против нас Убимагов и безжалостного Ксифоса. Нам нужно быть быстрее их заклинаний и клинков»." },
-  'ord4': { title: "Атака Ордена IV: Осада Форта Нежити", text: "«Легионы Ордена обрушились на наш темный Форт Нежити! Зомби и вампиры Альянса Клинка должны отбить эту осаду любой ценой»." },
+  'ord4': { title: "Атака Ордена IV: Осада Форта Нежити", text: "«Орден напал на Форт Нежити! По условиям нашего договора с Каем мы обязаны защитить эту крепость, чтобы сохранить силу вампиров и призыв зомби!»." },
   '7': { title: "Уровень 7: Титаны Инаморта", text: "«Земля дрожит под шагами Гигантов Ордена. К нам примкнули Сумеречные Рейнджеры, владеющие и луком, и мечом»." },
   'raid3': { title: "Налёт III: Грохот Великанов во Тьме", text: "«Карательный рейд Гигантов и магов во тьме! У Ордена нет базы — продержитесь 3 минуты 30 секунд до рассвета, пока натиск врага становится всё яростнее!»." },
   '8': { title: "Уровень 8: Сталь и Ярость", text: "«Бронированные Джаггернауты и звероподобный Яротень преградили дорогу к сердцу Ордена. Выдержите их натиск»." },
@@ -330,40 +333,40 @@ Object.assign(STAGE_NOTES, {
   '9': { title: "Уровень 9: Последний Бастион Империи", text: "«Мы у ворот столицы. Орден бросил против нас всех своих генералов, кроме самого Короля. Наши всадники на Рипторах готовы растоптать их строй»." },
   'raid4': { title: "Налёт IV: Последний Шквал Империи", text: "«Перед решающим рассветом все выжившие генералы Ордена бросились в отчаянный ночной штурм! Продержитесь 4 минуты с Каем Рейдером во главе!»." },
   '10': { title: "Уровень 10: Роковой Рассвет", text: "«Пять минут отделяют нас от триумфа... Но воздух стал слишком тяжелым. Кай Рейдер рядом, армия готова к решающему штурму. Почему у меня такое чувство, что это ловушка?..»" },
-  '11': { title: "Уровень 11: Последний Рубеж", text: "«Лидер пал. Клятва нежити разорвана, проклятие вампиров развеялось, а союзники предали нас, вонзив копье в спину. У Альянса Клинка осталась последняя статуя. Умрем стоя!»." }
+  '11': { title: "Уровень 11: Последний Рубеж", text: "«Лидер пал. Форт Нежити пал в тылу — договор разорван, проклятие вампиров развеялось, а союзники предали нас. У Альянса Клинка осталась последняя статуя. Умрем стоя!»." }
 });
 
 const UNIT_TYPES = {
-  // Игрок (Альянс Клинка)
-  miner: { name: 'Шахтер', cost: 100, hp: 95, maxHp: 95, dmg: 9, range: 32, speed: 70, atkCd: 1.0, isMiner: true, color: '#d4a373', weapon: 'pickaxe', size: 1 },
-  swordwrath: { name: 'Яромечник', cost: 125, hp: 145, maxHp: 145, dmg: 23, range: 38, speed: 98, atkCd: 0.75, color: '#e03c2d', weapon: 'sword', size: 1, canVampire: true, isMelee: true, isSharp: true },
-  archidon: { name: 'Лучнострел', cost: 180, hp: 100, maxHp: 100, dmg: 21, range: 350, speed: 78, atkCd: 1.3, color: '#4ea8de', weapon: 'bow', size: 1, canVampire: true, isArcher: true },
-  blade_thrower: { name: 'Теневой Метатель', cost: 210, hp: 115, maxHp: 115, dmg: 34, range: 175, speed: 122, atkCd: 0.9, color: '#ff758f', weapon: 'throw_dagger', size: 1, isSharp: true },
-  sword_leader: { name: 'Лидер Мечников', cost: 450, hp: 400, maxHp: 400, dmg: 40, range: 48, speed: 108, atkCd: 0.65, color: '#ff4d4d', weapon: 'greatsword', size: 1.24, isHero: true, canVampire: true, isMelee: true, isSharp: true },
-  zombie: { name: 'Зомби', cost: 90, hp: 165, maxHp: 165, dmg: 17, range: 34, speed: 58, atkCd: 1.0, color: '#52b788', weapon: 'claws', size: 1, isUndead: true, isMelee: true },
-  ranger: { name: 'Сум. Рейнджер', cost: 260, hp: 125, maxHp: 125, dmg: 25, range: 320, meleeRange: 44, speed: 94, atkCd: 0.95, color: '#9d4edd', weapon: 'hybrid', size: 1.06, isArcher: true, isSharp: true },
-  swordmaster: { name: 'Свордмастер', cost: 340, hp: 235, maxHp: 235, dmg: 35, range: 44, speed: 108, atkCd: 0.6, color: '#ff9f1c', weapon: 'dualsword', size: 1.14, hasThrow: true, isMelee: true, isSharp: true },
-  hook_swordsman: { name: 'Ловец Клинков', cost: 290, hp: 220, maxHp: 220, dmg: 30, range: 42, speed: 102, atkCd: 0.75, color: '#00b4d8', weapon: 'hook_sword', size: 1.1, hasHook: true, isMelee: true, isSharp: true },
-  riprider_player: { name: 'Мечник на Рипторе', cost: 420, hp: 365, maxHp: 365, dmg: 43, range: 54, speed: 132, atkCd: 0.85, color: '#e63946', weapon: 'mount_sword', size: 1.32, isMelee: true, isSharp: true },
-  kai_rider: { name: 'Кай Рейдер', cost: 550, hp: 520, maxHp: 520, dmg: 55, range: 58, speed: 122, atkCd: 0.8, color: '#7209b7', weapon: 'kai_mount', size: 1.42, isHero: true, isUndead: true, isMelee: true, isSharp: true },
+  // Игрок (Альянс Клинка) — цены от базы: Шахтер 150, Яромечник 125, Архидон 300
+  miner: { name: 'Шахтер', cost: 150, pop: 1, hp: 100, maxHp: 100, dmg: 10, range: 32, speed: 70, atkCd: 1.15, isMiner: true, color: '#d4a373', weapon: 'pickaxe', size: 1 },
+  swordwrath: { name: 'Яромечник', cost: 125, pop: 2, hp: 155, maxHp: 155, dmg: 25, range: 38, speed: 102, atkCd: 0.72, color: '#e03c2d', weapon: 'sword', size: 1, canVampire: true, isMelee: true, isSharp: true },
+  archidon: { name: 'Архидон', cost: 300, pop: 2, hp: 95, maxHp: 95, dmg: 15, range: 340, speed: 78, atkCd: 1.55, color: '#4ea8de', weapon: 'bow', size: 1, canVampire: true, isArcher: true },
+  blade_thrower: { name: 'Теневой Метатель', cost: 320, pop: 2, hp: 110, maxHp: 110, dmg: 22, range: 170, speed: 120, atkCd: 1.15, color: '#ff758f', weapon: 'throw_dagger', size: 1, isSharp: true },
+  sword_leader: { name: 'Лидер Мечников', cost: 650, pop: 6, hp: 430, maxHp: 430, dmg: 44, range: 48, speed: 110, atkCd: 0.65, color: '#ff4d4d', weapon: 'greatsword', size: 1.24, isHero: true, canVampire: true, isMelee: true, isSharp: true },
+  zombie: { name: 'Зомби', cost: 110, pop: 1, hp: 170, maxHp: 170, dmg: 18, range: 34, speed: 60, atkCd: 1.0, color: '#52b788', weapon: 'claws', size: 1, isUndead: true, isMelee: true },
+  ranger: { name: 'Сум. Рейнджер', cost: 400, pop: 3, hp: 130, maxHp: 130, dmg: 18, range: 310, meleeRange: 44, speed: 94, atkCd: 1.2, color: '#9d4edd', weapon: 'hybrid', size: 1.06, isArcher: true, isSharp: true },
+  swordmaster: { name: 'Свордмастер', cost: 480, pop: 4, hp: 250, maxHp: 250, dmg: 38, range: 44, speed: 110, atkCd: 0.6, color: '#ff9f1c', weapon: 'dualsword', size: 1.14, hasThrow: true, isMelee: true, isSharp: true },
+  hook_swordsman: { name: 'Ловец Клинков', cost: 420, pop: 4, hp: 235, maxHp: 235, dmg: 32, range: 42, speed: 102, atkCd: 0.75, color: '#00b4d8', weapon: 'hook_sword', size: 1.1, hasHook: true, isMelee: true, isSharp: true },
+  riprider_player: { name: 'Мечник на Рипторе', cost: 600, pop: 5, hp: 385, maxHp: 385, dmg: 45, range: 54, speed: 132, atkCd: 0.85, color: '#e63946', weapon: 'mount_sword', size: 1.32, isMelee: true, isSharp: true },
+  kai_rider: { name: 'Кай Рейдер', cost: 850, pop: 6, hp: 550, maxHp: 550, dmg: 58, range: 58, speed: 122, atkCd: 0.8, color: '#7209b7', weapon: 'kai_mount', size: 1.42, isHero: true, isUndead: true, isMelee: true, isSharp: true },
 
-  // Орден
-  o_miner: { name: 'Шахтер Ордена', cost: 100, hp: 95, maxHp: 95, dmg: 9, range: 32, speed: 70, atkCd: 1.0, isMiner: true, color: '#e5be53', weapon: 'pickaxe', size: 1 },
-  sicklewrath: { name: 'Яросерп', cost: 110, hp: 125, maxHp: 125, dmg: 19, range: 36, speed: 102, atkCd: 0.7, color: '#e0a96d', weapon: 'sickle', size: 1, isSharp: true },
-  o_archidon: { name: 'Лучник Ордена', cost: 180, hp: 100, maxHp: 100, dmg: 21, range: 350, speed: 78, atkCd: 1.3, color: '#f4d35e', weapon: 'bow', size: 1 },
-  o_blade_thrower: { name: 'Метатель Ордена', cost: 210, hp: 115, maxHp: 115, dmg: 34, range: 175, speed: 122, atkCd: 0.9, color: '#ff8fa3', weapon: 'throw_dagger', size: 1, isSharp: true },
-  atreyos: { name: 'Атрейос', cost: 420, hp: 380, maxHp: 380, dmg: 35, range: 50, speed: 88, atkCd: 0.9, color: '#ffd166', weapon: 'spear_shield', size: 1.25, isHero: true },
-  bomber: { name: 'Бомбер', cost: 130, hp: 75, maxHp: 75, dmg: 115, range: 36, speed: 128, atkCd: 0.5, color: '#f77f00', weapon: 'bomb', size: 0.96, isBomber: true },
-  spearton: { name: 'Копьетон', cost: 250, hp: 265, maxHp: 265, dmg: 27, range: 48, speed: 74, atkCd: 1.0, color: '#fcbf49', weapon: 'spear_shield', size: 1.14 },
-  kytchu: { name: 'Кайтчу', cost: 450, hp: 315, maxHp: 315, dmg: 45, range: 420, speed: 90, atkCd: 1.1, color: '#06d6a0', weapon: 'hero_bow', size: 1.2, isHero: true },
-  o_swordwrath: { name: 'Мечник Ордена', cost: 130, hp: 150, maxHp: 150, dmg: 24, range: 38, speed: 98, atkCd: 0.75, color: '#ef476f', weapon: 'sword', size: 1, isSharp: true },
-  o_riprider: { name: 'Рипрайдер', cost: 400, hp: 355, maxHp: 355, dmg: 41, range: 54, speed: 130, atkCd: 0.85, color: '#c77dff', weapon: 'mount_spear', size: 1.32 },
-  xiphos: { name: 'Ксифос', cost: 480, hp: 415, maxHp: 415, dmg: 48, range: 48, speed: 118, atkCd: 0.6, color: '#ff5400', weapon: 'xiphos_blade', size: 1.24, isHero: true, isSharp: true },
-  archis: { name: 'Арчис', cost: 500, hp: 430, maxHp: 430, dmg: 50, range: 360, speed: 96, atkCd: 0.95, color: '#3a86ff', weapon: 'hero_bow', size: 1.26, isHero: true },
-  magikill: { name: 'Убимаг', cost: 440, hp: 185, maxHp: 185, dmg: 52, range: 340, speed: 58, atkCd: 2.0, color: '#7b2cbf', weapon: 'staff', size: 1.16, isMage: true },
-  giant: { name: 'Гигант', cost: 650, hp: 860, maxHp: 860, dmg: 76, range: 64, speed: 48, atkCd: 1.7, color: '#adb5bd', weapon: 'club', size: 1.72 },
-  juggernaut: { name: 'Джаггернаут', cost: 520, hp: 590, maxHp: 590, dmg: 52, range: 50, speed: 70, atkCd: 1.1, color: '#6c757d', weapon: 'heavy_axe', size: 1.38, isSharp: true },
-  wrathnar: { name: 'Яротень', cost: 540, hp: 495, maxHp: 495, dmg: 58, range: 48, speed: 112, atkCd: 0.7, color: '#d00000', weapon: 'beast_claws', size: 1.28, isHero: true, isSharp: true }
+  // Орден (сбалансированный урон дальнего боя)
+  o_miner: { name: 'Шахтер Ордена', cost: 150, pop: 1, hp: 100, maxHp: 100, dmg: 10, range: 32, speed: 70, atkCd: 1.15, isMiner: true, color: '#e5be53', weapon: 'pickaxe', size: 1 },
+  sicklewrath: { name: 'Яросерп', cost: 120, pop: 2, hp: 135, maxHp: 135, dmg: 21, range: 36, speed: 104, atkCd: 0.7, color: '#e0a96d', weapon: 'sickle', size: 1, isSharp: true },
+  o_archidon: { name: 'Архидон Ордена', cost: 300, pop: 2, hp: 95, maxHp: 95, dmg: 15, range: 340, speed: 78, atkCd: 1.55, color: '#f4d35e', weapon: 'bow', size: 1 },
+  o_blade_thrower: { name: 'Метатель Ордена', cost: 320, pop: 2, hp: 110, maxHp: 110, dmg: 22, range: 170, speed: 120, atkCd: 1.15, color: '#ff8fa3', weapon: 'throw_dagger', size: 1, isSharp: true },
+  atreyos: { name: 'Атрейос', cost: 620, pop: 6, hp: 400, maxHp: 400, dmg: 38, range: 50, speed: 90, atkCd: 0.9, color: '#ffd166', weapon: 'spear_shield', size: 1.25, isHero: true },
+  bomber: { name: 'Бомбер', cost: 160, pop: 2, hp: 80, maxHp: 80, dmg: 115, range: 36, speed: 128, atkCd: 0.5, color: '#f77f00', weapon: 'bomb', size: 0.96, isBomber: true },
+  spearton: { name: 'Копьетон', cost: 340, pop: 3, hp: 280, maxHp: 280, dmg: 29, range: 48, speed: 76, atkCd: 1.0, color: '#fcbf49', weapon: 'spear_shield', size: 1.14 },
+  kytchu: { name: 'Кайтчу', cost: 650, pop: 6, hp: 310, maxHp: 310, dmg: 30, range: 400, speed: 90, atkCd: 1.35, color: '#06d6a0', weapon: 'hero_bow', size: 1.2, isHero: true },
+  o_swordwrath: { name: 'Мечник Ордена', cost: 140, pop: 2, hp: 160, maxHp: 160, dmg: 25, range: 38, speed: 100, atkCd: 0.75, color: '#ef476f', weapon: 'sword', size: 1, isSharp: true },
+  o_riprider: { name: 'Рипрайдер', cost: 580, pop: 5, hp: 375, maxHp: 375, dmg: 43, range: 54, speed: 130, atkCd: 0.85, color: '#c77dff', weapon: 'mount_spear', size: 1.32 },
+  xiphos: { name: 'Ксифос', cost: 680, pop: 6, hp: 430, maxHp: 430, dmg: 50, range: 48, speed: 118, atkCd: 0.6, color: '#ff5400', weapon: 'xiphos_blade', size: 1.24, isHero: true, isSharp: true },
+  archis: { name: 'Арчис', cost: 700, pop: 6, hp: 390, maxHp: 390, dmg: 32, range: 350, speed: 96, atkCd: 1.25, color: '#3a86ff', weapon: 'hero_bow', size: 1.26, isHero: true },
+  magikill: { name: 'Убимаг', cost: 620, pop: 5, hp: 185, maxHp: 185, dmg: 36, range: 330, speed: 58, atkCd: 2.35, color: '#7b2cbf', weapon: 'staff', size: 1.16, isMage: true },
+  giant: { name: 'Гигант', cost: 900, pop: 8, hp: 920, maxHp: 920, dmg: 78, range: 64, speed: 48, atkCd: 1.7, color: '#adb5bd', weapon: 'club', size: 1.72 },
+  juggernaut: { name: 'Джаггернаут', cost: 720, pop: 5, hp: 620, maxHp: 620, dmg: 54, range: 50, speed: 72, atkCd: 1.1, color: '#6c757d', weapon: 'heavy_axe', size: 1.38, isSharp: true },
+  wrathnar: { name: 'Яротень', cost: 750, pop: 6, hp: 510, maxHp: 510, dmg: 60, range: 48, speed: 114, atkCd: 0.7, color: '#d00000', weapon: 'beast_claws', size: 1.28, isHero: true, isSharp: true }
 };
 
 const STAGE_CONFIG = {
@@ -431,31 +434,73 @@ function getUpgradeStats(key) {
   return { atkLvl: unitUpgrades[key].atk, hpLvl: unitUpgrades[key].hp };
 }
 
+function getBaseUpgrades() {
+  if (gameMode === 'campaign' && currentStageId === '11') return { crown: 0, statueHp: 0, garrisonBow: 0 };
+  return baseUpgrades;
+}
+
+function getTeamPopulation(team) {
+  const alivePop = units.filter(u => u.team === team).reduce((sum, u) => sum + (u.pop || 1), 0);
+  const queue = team === 'player' ? playerTrainQueue : enemyTrainQueue;
+  const queuePop = queue.reduce((sum, q) => sum + (UNIT_TYPES[q.typeKey].pop || 1), 0);
+  return alivePop + queuePop;
+}
+
 function renderUpgradeGrid() {
   const grid = document.getElementById('upgrade-grid');
   grid.innerHTML = '';
   document.getElementById('upg-points-title').textContent = `Очки прокачки: ${upgradePoints}`;
-  const roster = getPlayerRoster(currentStageId);
 
+  // Карточка прокачки Базы / Статуи
+  const baseCard = document.createElement('div');
+  baseCard.className = 'upg-card base-card';
+  baseCard.innerHTML = `
+    <h4>🏰 База и Статуя</h4>
+    <div class="upg-row">
+      <span>👑 Корона (+5 з./5с): ${baseUpgrades.crown}/3</span>
+      <button class="upg-btn" ${upgradePoints <= 0 || baseUpgrades.crown >= 3 ? 'disabled' : ''} onclick="buyBaseUpgrade('crown')">+1</button>
+    </div>
+    <div class="upg-row">
+      <span>🗿 Статуя (+100% HP): ${baseUpgrades.statueHp}/3</span>
+      <button class="upg-btn" ${upgradePoints <= 0 || baseUpgrades.statueHp >= 3 ? 'disabled' : ''} onclick="buyBaseUpgrade('statueHp')">+1</button>
+    </div>
+    <div class="upg-row">
+      <span>🏹 Гарнизон. Архидоны: ${baseUpgrades.garrisonBow}/3</span>
+      <button class="upg-btn" ${upgradePoints <= 0 || baseUpgrades.garrisonBow >= 3 ? 'disabled' : ''} onclick="buyBaseUpgrade('garrisonBow')">+1</button>
+    </div>
+  `;
+  grid.appendChild(baseCard);
+
+  const roster = getPlayerRoster(currentStageId);
   roster.forEach(key => {
     if (!unitUpgrades[key]) unitUpgrades[key] = { atk: 0, hp: 0 };
     const u = UNIT_TYPES[key];
     const up = unitUpgrades[key];
+    const isMiner = key === 'miner';
+    const stat1Label = isMiner ? `⛏️ Кирка (скорость): ${up.atk}/3` : `⚔️ Оружие: ${up.atk}/3`;
+    const stat2Label = isMiner ? `💰 Мешок (золото): ${up.hp}/3` : `🪖 Шлем/Броня: ${up.hp}/3`;
     const card = document.createElement('div');
     card.className = 'upg-card';
     card.innerHTML = `
-      <h4>${u.name}</h4>
+      <h4>${u.name} (${u.pop} мест)</h4>
       <div class="upg-row">
-        <span>⚔️ Оружие: ${up.atk}/3</span>
-        <button class="upg-btn" ${upgradePoints <= 0 || up.atk >= 3 ? 'disabled' : ''} onclick="buyUpgrade('${key}','atk')">+1 (1 очко)</button>
+        <span>${stat1Label}</span>
+        <button class="upg-btn" ${upgradePoints <= 0 || up.atk >= 3 ? 'disabled' : ''} onclick="buyUpgrade('${key}','atk')">+1</button>
       </div>
       <div class="upg-row">
-        <span>🪖 Шлем/Броня: ${up.hp}/3</span>
-        <button class="upg-btn" ${upgradePoints <= 0 || up.hp >= 3 ? 'disabled' : ''} onclick="buyUpgrade('${key}','hp')">+1 (1 очко)</button>
+        <span>${stat2Label}</span>
+        <button class="upg-btn" ${upgradePoints <= 0 || up.hp >= 3 ? 'disabled' : ''} onclick="buyUpgrade('${key}','hp')">+1</button>
       </div>
     `;
     grid.appendChild(card);
   });
+}
+
+function buyBaseUpgrade(stat) {
+  if (upgradePoints <= 0 || baseUpgrades[stat] >= 3) return;
+  baseUpgrades[stat]++;
+  upgradePoints--;
+  renderUpgradeGrid();
 }
 
 function buyUpgrade(key, stat) {
@@ -473,7 +518,7 @@ function castSpell(type) {
   updateSpellButtons();
 
   if (type === 'mine') {
-    gold += 220;
+    gold += 250;
     activeBuffs.mineTimer = 15;
     playSound('hook');
     addParticles(playerStatue.x + 60, playerStatue.y - 30, '#f5cd56', 25);
@@ -521,7 +566,7 @@ function renderSpawnBar() {
     let label = u.name;
     if (u.canVampire && hasVampireCurse(currentStageId)) label += ' (Вампир)';
     if (u.isHero) label = '★ ' + label;
-    btn.innerHTML = `${label}<span class="unit-cost">${cost} з.</span>`;
+    btn.innerHTML = `${label}<span class="unit-cost">${cost} з. • ${u.pop}м</span>`;
     btn.onclick = () => queueUnit(key, 'player');
     bar.appendChild(btn);
   });
@@ -529,6 +574,9 @@ function renderSpawnBar() {
 
 function updateSpawnButtons() {
   const roster = getPlayerRoster(currentStageId);
+  const currentPop = getTeamPopulation('player');
+  document.getElementById('pop-display').textContent = `Армия: ${currentPop} / ${MAX_POPULATION}`;
+
   const playerMiners = units.filter(u => u.team === 'player' && u.isMiner).length +
     playerTrainQueue.filter(q => q.typeKey === 'miner').length;
 
@@ -538,18 +586,18 @@ function updateSpawnButtons() {
     const proto = UNIT_TYPES[key];
     const cost = getUnitCost(key);
     const queueFull = playerTrainQueue.length >= 5;
+    const noPop = (currentPop + proto.pop) > MAX_POPULATION;
 
     if (key === 'miner') {
-      btn.disabled = gold < cost || playerMiners >= 8 || queueFull;
+      btn.disabled = gold < cost || playerMiners >= 8 || queueFull || noPop;
       btn.querySelector('.unit-cost').textContent = playerMiners >= 8 ? 'Макс (8/8)' : `${cost} з. (${playerMiners}/8)`;
     } else if (proto.isHero) {
-      // Максимум 1 герой каждого вида (в бою, ранен или в очереди)
       const heroExists = units.some(u => u.team === 'player' && u.typeKey === key) ||
         playerTrainQueue.some(q => q.typeKey === key);
-      btn.disabled = gold < cost || heroExists || queueFull;
-      btn.querySelector('.unit-cost').textContent = heroExists ? 'Призван (1/1)' : `${cost} з.`;
+      btn.disabled = gold < cost || heroExists || queueFull || noPop;
+      btn.querySelector('.unit-cost').textContent = heroExists ? 'Призван (1/1)' : `${cost} з. • ${proto.pop}м`;
     } else {
-      btn.disabled = gold < cost || queueFull;
+      btn.disabled = gold < cost || queueFull || noPop;
     }
   });
 }
@@ -573,12 +621,15 @@ function assignMineIndex(team) {
 
 function getTrainDuration(typeKey) {
   const cost = UNIT_TYPES[typeKey].cost;
-  return Math.max(1.2, Math.min(7.5, cost / 85));
+  return Math.max(1.2, Math.min(7.5, cost / 110));
 }
 
 function queueUnit(typeKey, team) {
   const proto = UNIT_TYPES[typeKey];
   if (!proto) return;
+
+  const teamPop = getTeamPopulation(team);
+  if (teamPop + proto.pop > MAX_POPULATION) return;
 
   if (team === 'player') {
     if (playerTrainQueue.length >= 5) return;
@@ -605,12 +656,19 @@ function queueUnit(typeKey, team) {
         enemyTrainQueue.filter(q => q.typeKey === 'o_miner').length;
       if (totalMiners >= 4) return;
     }
+    // Строгий лимит: Орден тоже не может иметь больше 1 героя каждого вида!
+    if (proto.isHero) {
+      const enemyHeroExists = units.some(u => u.team === 'enemy' && u.typeKey === typeKey) ||
+        enemyTrainQueue.some(q => q.typeKey === typeKey);
+      if (enemyHeroExists) return;
+    }
     if (aiGold < proto.cost) return;
     aiGold -= proto.cost;
     const dur = getTrainDuration(typeKey);
     enemyTrainQueue.push({ typeKey, remaining: dur, total: dur });
   }
 }
+
 function updateTrainingQueues(dt) {
   const bar = document.getElementById('train-queue-bar');
   if (playerTrainQueue.length > 0) {
@@ -645,17 +703,19 @@ function spawnUnitImmediate(typeKey, team) {
   if (!proto) return;
 
   const upg = team === 'player' ? getUpgradeStats(typeKey) : { atkLvl: 0, hpLvl: 0 };
-  const finalHp = Math.round(proto.hp * (1 + upg.hpLvl * 0.18));
-  const finalDmg = Math.round(proto.dmg * (1 + upg.atkLvl * 0.20));
+  const isMiner = !!proto.isMiner;
+  const finalHp = isMiner ? proto.hp : Math.round(proto.hp * (1 + upg.hpLvl * 0.18));
+  const finalDmg = isMiner ? proto.dmg : Math.round(proto.dmg * (1 + upg.atkLvl * 0.20));
   const isVamp = (team === 'player' && proto.canVampire && hasVampireCurse(currentStageId));
   const laneY = ARENA_TOP + 22 + Math.random() * (ARENA_BOTTOM - ARENA_TOP - 44);
-  const mineIdx = proto.isMiner ? assignMineIndex(team) : 0;
+  const mineIdx = isMiner ? assignMineIndex(team) : 0;
 
   units.push({
     id: Math.random(),
     typeKey,
     team,
     name: proto.name,
+    pop: proto.pop || 1,
     hp: finalHp,
     maxHp: finalHp,
     dmg: finalDmg,
@@ -674,8 +734,10 @@ function spawnUnitImmediate(typeKey, team) {
     size: proto.size,
     isHero: !!proto.isHero,
     isWounded: false,
-    isMiner: !!proto.isMiner,
+    isMiner,
     mineIndex: mineIdx,
+    pickaxeLvl: isMiner ? upg.atkLvl : 0,
+    bagLvl: isMiner ? upg.hpLvl : 0,
     isBomber: !!proto.isBomber,
     isMage: !!proto.isMage,
     isArcher: !!proto.isArcher,
@@ -688,7 +750,11 @@ function spawnUnitImmediate(typeKey, team) {
     carriedGold: 0,
     animPhase: Math.random() * 6,
     attackAnim: 0,
-    lastHitSharp: false
+    swingIndex: 0,
+    underFireTimer: 0,
+    lastHitSharp: false,
+    lastHitRanged: false,
+    lastHitVx: 0
   });
 }
 
@@ -697,21 +763,28 @@ function initStage(stageId) {
   units = [];
   corpses = [];
   debris = [];
+  hookChains = [];
   projectiles = [];
   particles = [];
   playerTrainQueue = [];
   enemyTrainQueue = [];
   levelTimer = 0;
+  statueGoldTimer = 0;
+  enemyGarrisonMode = false;
+  enemyReinforced = false;
   raidNight = 1;
   activeBuffs = { mineTimer: 0, rageTimer: 0 };
   releaseControl();
 
+  const bUpg = getBaseUpgrades();
+  const statueHpMult = 1 + bUpg.statueHp * 1.0; // +100% HP за каждый уровень прокачки статуи
+  const statueScale = 1 + bUpg.statueHp * 0.14;
+
   if (gameMode === 'endless_raid') {
-    gold = 450;
-    aiGold = 900;
-    playerStatue = { x: 130, y: 540, hp: 99999, maxHp: 99999, exists: true };
-    // Усиленная статуя Ордена (12 000 HP) и стартовый гарнизон охраны
-    enemyStatue = { x: 1150, y: 540, hp: 12000, maxHp: 12000, exists: true };
+    gold = 500;
+    aiGold = 950;
+    playerStatue = { x: 130, y: 540, hp: 99999, maxHp: 99999, exists: true, scale: statueScale };
+    enemyStatue = { x: 1150, y: 540, hp: 12000, maxHp: 12000, exists: true, scale: 1 };
     spawnUnitImmediate('spearton', 'enemy');
     spawnUnitImmediate('spearton', 'enemy');
     spawnUnitImmediate('o_archidon', 'enemy');
@@ -719,33 +792,26 @@ function initStage(stageId) {
     spawnUnitImmediate('atreyos', 'enemy');
   } else {
     const cfg = STAGE_CONFIG[stageId];
-    gold = stageId === '11' ? 350 : 300;
-    // В сюжетных Налётах в начале у Ордена мало золота (120), но потом резко растет
+    gold = 500;
     if (cfg.isStoryRaid) {
-      aiGold = 120;
+      aiGold = 150;
     } else {
-      aiGold = stageId === '11' ? 99999 : (stageId === '8' ? 240 : (stageId === '3' ? 250 : 280 + stageIndex * 25));
+      aiGold = stageId === '11' ? 99999 : (stageId === '8' ? 320 : (stageId === '3' ? 340 : 380 + stageIndex * 30));
     }
-    playerStatue = { x: 130, y: 540, hp: stageId === '11' ? 1200 : 1600, maxHp: stageId === '11' ? 1200 : 1600, exists: true };
+    const basePlayerHp = stageId === '11' ? 1200 : Math.round(1600 * statueHpMult);
+    playerStatue = { x: 130, y: 540, hp: basePlayerHp, maxHp: basePlayerHp, exists: true, scale: statueScale };
     if (cfg.isStoryRaid) {
-      enemyStatue = { x: 1180, y: 540, hp: 999999, maxHp: 999999, exists: false };
+      enemyStatue = { x: 1180, y: 540, hp: 999999, maxHp: 999999, exists: false, scale: 1 };
     } else {
-      enemyStatue = { x: 1150, y: 540, hp: cfg.bossHp, maxHp: cfg.bossHp, exists: true };
+      enemyStatue = { x: 1150, y: 540, hp: cfg.bossHp, maxHp: cfg.bossHp, exists: true, scale: 1 };
     }
   }
 
   goldNodes = [
-    { x: 225, y: 472 },
-    { x: 275, y: 515 },
-    { x: 225, y: 565 },
-    { x: 275, y: 610 },
-    { x: 1055, y: 472 },
-    { x: 1005, y: 515 },
-    { x: 1055, y: 565 },
-    { x: 1005, y: 610 }
+    { x: 225, y: 472 }, { x: 275, y: 515 }, { x: 225, y: 565 }, { x: 275, y: 610 },
+    { x: 1055, y: 472 }, { x: 1005, y: 515 }, { x: 1055, y: 565 }, { x: 1005, y: 610 }
   ];
 
-  // В начале боя дается ТОЛЬКО 1 стартовый шахтер
   spawnUnitImmediate('miner', 'player');
   if (enemyStatue.exists) {
     spawnUnitImmediate('o_miner', 'enemy');
@@ -758,12 +824,37 @@ function initStage(stageId) {
 }
 let aiSpawnTimer = 0;
 
+function checkEnemyReinforcements() {
+  if (enemyReinforced || !enemyStatue.exists) return;
+  if (gameMode === 'campaign' && currentStageId === '11') return;
+  if (enemyStatue.hp > 0 && enemyStatue.hp <= enemyStatue.maxHp * 0.5) {
+    enemyReinforced = true;
+    addParticles(enemyStatue.x - 30, enemyStatue.y - 60, '#f5cd56', 35);
+    const pool = gameMode === 'endless_raid'
+      ? ['spearton', 'spearton', 'o_archidon', 'magikill', 'xiphos']
+      : (STAGE_CONFIG[currentStageId]?.enemyPool || ['spearton', 'o_archidon']);
+    const reinforcements = ['spearton', 'spearton', 'o_archidon'];
+    const heroInPool = pool.find(k => UNIT_TYPES[k]?.isHero);
+    if (heroInPool) reinforcements.push(heroInPool);
+    else reinforcements.push('spearton');
+
+    reinforcements.forEach(k => {
+      const proto = UNIT_TYPES[k];
+      if (!proto) return;
+      if (proto.isHero && units.some(u => u.team === 'enemy' && u.typeKey === k)) return;
+      spawnUnitImmediate(k, 'enemy');
+    });
+  }
+}
+
 function updateAI(dt) {
+  checkEnemyReinforcements();
+
   let pool, rate, income;
   if (gameMode === 'endless_raid') {
     pool = ['o_miner', 'sicklewrath', 'o_archidon', 'bomber', 'spearton', 'o_swordwrath', 'o_riprider', 'magikill', 'giant', 'juggernaut', 'atreyos', 'kytchu', 'xiphos', 'wrathnar', 'archis'];
     rate = Math.max(0.85, 2.7 - raidNight * 0.45);
-    income = 55 + raidNight * 25 + levelTimer * 0.45;
+    income = 65 + raidNight * 28 + levelTimer * 0.5;
   } else {
     const cfg = STAGE_CONFIG[currentStageId];
     pool = [...cfg.enemyPool];
@@ -771,13 +862,12 @@ function updateAI(dt) {
       pool = pool.filter(k => !['giant', 'juggernaut', 'wrathnar'].includes(k));
     }
     if (cfg.isStoryRaid) {
-      // В начале Налёта у врага мало денег, но с каждой секундой приток резко растет!
       const ramp = Math.pow(levelTimer / 35, 1.55);
-      income = 10 + ramp * 48;
+      income = 14 + ramp * 58;
       rate = Math.max(1.2, cfg.aiRate - (levelTimer / 75));
     } else {
       rate = cfg.aiRate;
-      income = currentStageId === '11' ? 800 : 16 + stageIndex * 1.6;
+      income = currentStageId === '11' ? 950 : 22 + stageIndex * 2.0;
     }
   }
 
@@ -786,11 +876,17 @@ function updateAI(dt) {
   if (aiSpawnTimer <= 0) {
     aiSpawnTimer = rate * (0.75 + Math.random() * 0.5);
     const enemyMiners = units.filter(u => u.team === 'enemy' && u.isMiner).length;
-    if (enemyStatue.exists && enemyMiners < 4 && pool.includes('o_miner') && aiGold >= 100) {
+    if (enemyStatue.exists && enemyMiners < 4 && pool.includes('o_miner') && aiGold >= 150) {
       queueUnit('o_miner', 'enemy');
       return;
     }
-    const affordable = pool.filter(k => k !== 'o_miner' && UNIT_TYPES[k].cost <= aiGold);
+    const affordable = pool.filter(k => {
+      if (k === 'o_miner') return false;
+      const p = UNIT_TYPES[k];
+      if (p.cost > aiGold) return false;
+      if (p.isHero && (units.some(u => u.team === 'enemy' && u.typeKey === k) || enemyTrainQueue.some(q => q.typeKey === k))) return false;
+      return true;
+    });
     if (affordable.length > 0) {
       const pick = affordable[Math.floor(Math.random() * affordable.length)];
       queueUnit(pick, 'enemy');
@@ -818,17 +914,27 @@ function addParticles(x, y, color, count) {
 
 function spawnDeathEffects(u) {
   playSound('death');
-  const decapitated = u.lastHitSharp && Math.random() < 0.45;
-  // Труп остается лежать на земле 10 секунд
+  const decapitated = u.lastHitSharp && !u.lastHitRanged && Math.random() < 0.42;
+
+  // 3 типа анимации смерти:
+  // 1) 'knockback' — если убит дальним боем (стрелой, кинжалом, магией) — отлетает по дуге назад
+  // 2) 'stagger' — если убит в ближнем бою — 1 секунду шатается на ногах и плавно падает
+  const deathType = u.lastHitRanged ? 'knockback' : 'stagger';
+  const knockDir = u.lastHitVx !== 0 ? Math.sign(u.lastHitVx) : -(u.facing || 1);
+
   corpses.push({
-    x: u.x, y: u.y,
+    x: u.x, y: u.y, groundY: u.y,
     dir: u.facing || 1,
     color: u.color,
     size: u.size,
     isVamp: u.isVamp,
     decapitated,
-    life: 10.0,
-    maxLife: 10.0
+    deathType,
+    staggerTimer: deathType === 'stagger' ? 1.0 : 0,
+    fallAngle: 0,
+    vx: deathType === 'knockback' ? knockDir * (190 + Math.random() * 70) : 0,
+    vy: deathType === 'knockback' ? (-165 - Math.random() * 55) : 0,
+    life: 11.0
   });
 
   // Разлет оружия, шлема/брони и отрубленной головы
@@ -836,13 +942,13 @@ function spawnDeathEffects(u) {
     x: u.x, y: u.y - 30, groundY: u.y + 2,
     vx: (Math.random() - 0.5) * 190, vy: -160 - Math.random() * 80,
     rot: 0, vrot: (Math.random() - 0.5) * 14,
-    kind: 'weapon', color: u.color, life: 8.0
+    kind: 'weapon', color: u.color, life: 8.5
   });
   debris.push({
     x: u.x, y: u.y - 42, groundY: u.y + 4,
     vx: (Math.random() - 0.5) * 150, vy: -190 - Math.random() * 70,
     rot: 0, vrot: (Math.random() - 0.5) * 12,
-    kind: 'armor', color: '#adb5bd', life: 8.0
+    kind: 'armor', color: '#adb5bd', life: 8.5
   });
   if (decapitated) {
     addParticles(u.x, u.y - 44, '#b81d13', 16);
@@ -857,9 +963,33 @@ function spawnDeathEffects(u) {
 
 function updateCorpsesAndDebris(dt) {
   for (let i = corpses.length - 1; i >= 0; i--) {
-    corpses[i].life -= dt;
-    if (corpses[i].life <= 0) corpses.splice(i, 1);
+    const c = corpses[i];
+    c.life -= dt;
+    if (c.deathType === 'stagger') {
+      if (c.staggerTimer > 0) {
+        c.staggerTimer -= dt;
+        c.fallAngle = Math.sin((1 - c.staggerTimer) * Math.PI * 2) * 0.22;
+      } else {
+        const targetAngle = c.dir * (Math.PI / 2);
+        c.fallAngle += (targetAngle - c.fallAngle) * Math.min(1, dt * 6.5);
+      }
+    } else if (c.deathType === 'knockback') {
+      if (c.y < c.groundY || c.vy < 0) {
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.vy += 450 * dt;
+        c.fallAngle += Math.sign(c.vx || 1) * 4.5 * dt;
+        if (c.y >= c.groundY && c.vy > 0) {
+          c.y = c.groundY;
+          c.vx = 0;
+          c.vy = 0;
+          c.fallAngle = (c.vx >= 0 ? 1 : -1) * (Math.PI / 2);
+        }
+      }
+    }
+    if (c.life <= 0) corpses.splice(i, 1);
   }
+
   for (let i = debris.length - 1; i >= 0; i--) {
     const d = debris[i];
     d.life -= dt;
@@ -870,7 +1000,7 @@ function updateCorpsesAndDebris(dt) {
       d.rot += d.vrot * dt;
       if (d.y >= d.groundY) {
         d.y = d.groundY;
-        d.vx *= 0.3;
+        d.vx = 0;
         d.vy = 0;
         d.vrot = 0;
       }
@@ -879,17 +1009,19 @@ function updateCorpsesAndDebris(dt) {
   }
 }
 
-function dealDamage(attacker, target, amount) {
+function dealDamage(attacker, target, amount, isRanged = false, hitVx = 0) {
   if (!target || target.hp <= 0 || target.isWounded) return;
   target.hp -= amount;
   target.lastHitSharp = !!(attacker && attacker.isSharp);
+  target.lastHitRanged = isRanged;
+  target.lastHitVx = hitVx;
+  if (isRanged) target.underFireTimer = 3.0;
   addParticles(target.x, target.y - 28, '#b81d13', 5);
   if (attacker && attacker.isVamp && attacker.hp > 0) {
     attacker.hp = Math.min(attacker.maxHp, attacker.hp + amount * 0.28);
     addParticles(attacker.x, attacker.y - 34, '#ff1e56', 3);
   }
 }
-
 const keysPressed = {};
 window.addEventListener('keydown', e => {
   keysPressed[e.code] = true;
@@ -936,25 +1068,86 @@ function releaseControl() {
 }
 
 function updateGarrisonFire(dt) {
-  if (playerStance !== 'garrison') return;
-  const archersInGarrison = units.filter(u => u.team === 'player' && u.inGarrison && u.isArcher && !u.isWounded).length;
-  if (archersInGarrison <= 0) return;
+  if (playerStance === 'garrison') {
+    const archersInGarrison = units.filter(u => u.team === 'player' && u.inGarrison && u.isArcher && !u.isWounded).length;
+    if (archersInGarrison > 0) {
+      const bUpg = getBaseUpgrades();
+      const bowDmg = 34 + bUpg.garrisonBow * 14;
+      const fireRateMult = 1 + bUpg.garrisonBow * 0.25;
+      garrisonShootTimer -= dt;
+      if (garrisonShootTimer <= 0) {
+        garrisonShootTimer = Math.max(0.24, 1.05 / (Math.sqrt(archersInGarrison) * fireRateMult));
+        const enemies = units.filter(e => e.team === 'enemy' && e.hp > 0 && !e.inGarrison && !e.isWounded && e.x < 680);
+        if (enemies.length > 0) {
+          playSound('bow');
+          const target = enemies[Math.floor(Math.random() * enemies.length)];
+          const dx = target.x - (playerStatue.x + 25);
+          const dy = (target.y - 25) - 385;
+          const dist = Math.hypot(dx, dy) || 1;
+          projectiles.push({
+            x: playerStatue.x + 25, y: 385,
+            vx: (dx / dist) * 600, vy: (dy / dist) * 600 - 25,
+            dmg: bowDmg, team: 'player', type: 'arrow', isRanged: true, life: 1.5
+          });
+        }
+      }
+    }
+  }
 
-  garrisonShootTimer -= dt;
-  if (garrisonShootTimer <= 0) {
-    garrisonShootTimer = Math.max(0.35, 1.35 / Math.sqrt(archersInGarrison));
-    const enemies = units.filter(e => e.team === 'enemy' && e.hp > 0 && e.x < 580);
-    if (enemies.length > 0) {
-      playSound('bow');
-      const target = enemies[Math.floor(Math.random() * enemies.length)];
-      const dx = target.x - (playerStatue.x + 25);
-      const dy = (target.y - 25) - 385;
-      const dist = Math.hypot(dx, dy) || 1;
-      projectiles.push({
-        x: playerStatue.x + 25, y: 385,
-        vx: (dx / dist) * 560, vy: (dy / dist) * 560 - 30,
-        dmg: 24, team: 'player', type: 'arrow', life: 1.4
-      });
+  if (enemyGarrisonMode && enemyStatue.exists) {
+    const enemyArchers = units.filter(u => u.team === 'enemy' && u.inGarrison && (u.weapon === 'bow' || u.weapon === 'hero_bow') && !u.isWounded).length;
+    if (enemyArchers > 0) {
+      enemyGarrisonShootTimer -= dt;
+      if (enemyGarrisonShootTimer <= 0) {
+        enemyGarrisonShootTimer = Math.max(0.32, 1.2 / Math.sqrt(enemyArchers));
+        const targets = units.filter(p => p.team === 'player' && p.hp > 0 && !p.inGarrison && !p.isWounded && p.x > 620);
+        if (targets.length > 0) {
+          playSound('bow');
+          const target = targets[Math.floor(Math.random() * targets.length)];
+          const dx = target.x - (enemyStatue.x - 25);
+          const dy = (target.y - 25) - 385;
+          const dist = Math.hypot(dx, dy) || 1;
+          projectiles.push({
+            x: enemyStatue.x - 25, y: 385,
+            vx: (dx / dist) * 580, vy: (dy / dist) * 580 - 25,
+            dmg: 26, team: 'enemy', type: 'arrow', isRanged: true, life: 1.5
+          });
+        }
+      }
+    }
+  }
+}
+
+function updateHookChains(dt) {
+  for (let i = hookChains.length - 1; i >= 0; i--) {
+    const h = hookChains[i];
+    if (!h.attacker || h.attacker.hp <= 0 || h.attacker.isWounded || !h.target || h.target.hp <= 0 || h.target.isWounded) {
+      hookChains.splice(i, 1);
+      continue;
+    }
+
+    if (h.state === 'extending') {
+      h.progress += dt * 4.5;
+      if (h.progress >= 1) {
+        h.progress = 1;
+        h.state = 'pulling';
+        dealDamage(h.attacker, h.target, Math.round(h.attacker.dmg * 0.75), false, 0);
+        addParticles(h.target.x, h.target.y - 25, '#00b4d8', 10);
+      }
+    } else if (h.state === 'pulling') {
+      const destX = h.attacker.x + h.attacker.facing * 42;
+      const destY = h.attacker.y;
+      const dx = destX - h.target.x;
+      const dy = destY - h.target.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 14) {
+        h.target.x += (dx / dist) * 460 * dt;
+        h.target.y += (dy / dist) * 460 * dt;
+      } else {
+        h.target.x = destX;
+        h.target.y = destY;
+        hookChains.splice(i, 1);
+      }
     }
   }
 }
@@ -976,23 +1169,42 @@ function updateControlledUnit(u, dt) {
     u.animPhase += dt * 11;
   }
 }
-
 function updateUnits(dt) {
-  gold += 6 * dt;
+  statueGoldTimer += dt;
+  if (statueGoldTimer >= 5.0) {
+    statueGoldTimer -= 5.0;
+    const bUpg = getBaseUpgrades();
+    gold += 5 + bUpg.crown * 5;
+    addParticles(playerStatue.x, playerStatue.y - 125, '#f5cd56', 5);
+  }
+
   if (activeBuffs.mineTimer > 0) activeBuffs.mineTimer = Math.max(0, activeBuffs.mineTimer - dt);
   if (activeBuffs.rageTimer > 0) activeBuffs.rageTimer = Math.max(0, activeBuffs.rageTimer - dt);
 
   updateGarrisonFire(dt);
+  updateHookChains(dt);
 
   const playerPower = getArmyPower('player');
   const enemyPower = getArmyPower('enemy');
-  const enemyShouldDefend = enemyStatue.exists && !(gameMode === 'campaign' && currentStageId === '11') && (playerPower > enemyPower * 1.25 && playerPower > 350);
+  const enemyUnderFire = units.some(u => u.team === 'enemy' && !u.isMiner && u.underFireTimer > 0);
+
+  if (enemyStatue.exists && !(gameMode === 'campaign' && currentStageId === '11')) {
+    if (enemyUnderFire && playerPower > enemyPower * 1.15 && playerPower > 350) {
+      enemyGarrisonMode = true;
+    } else if (!enemyUnderFire || enemyPower >= playerPower * 1.05) {
+      enemyGarrisonMode = false;
+    }
+  } else {
+    enemyGarrisonMode = false;
+  }
+
+  const enemyShouldDefend = enemyStatue.exists && !enemyGarrisonMode && !(gameMode === 'campaign' && currentStageId === '11') && (playerPower > enemyPower * 1.2 && playerPower > 350 && !enemyUnderFire);
 
   for (let i = units.length - 1; i >= 0; i--) {
     const u = units[i];
     const isPlayer = u.team === 'player';
+    if (u.underFireTimer > 0) u.underFireTimer = Math.max(0, u.underFireTimer - dt);
 
-    // Если HP <= 0: герои не умирают, а переходят в раненое состояние и бредут в Гарнизон
     if (u.hp <= 0 && !u.isWounded) {
       if (u.isHero) {
         u.isWounded = true;
@@ -1007,7 +1219,6 @@ function updateUnits(dt) {
       }
     }
 
-    // Логика раненого героя: медленно идет с опущенным оружием в Гарнизон и лечится до фулла
     if (u.isWounded) {
       const homeBase = isPlayer ? playerStatue : enemyStatue;
       const fortX = homeBase.x + (isPlayer ? 10 : -10);
@@ -1030,14 +1241,13 @@ function updateUnits(dt) {
       continue;
     }
 
-    // Лечение +10 HP/сек для любых юнитов, сидящих в Гарнизоне
     if (u.inGarrison) {
       u.hp = Math.min(u.maxHp, u.hp + 10 * dt);
     }
 
     const rageActive = (isPlayer && activeBuffs.rageTimer > 0 && u.isMelee);
     u.cdTimer = Math.max(0, u.cdTimer - dt * (rageActive ? 1.65 : 1));
-    u.attackAnim = Math.max(0, u.attackAnim - dt * 3.2);
+    u.attackAnim = Math.max(0, u.attackAnim - dt * 3.0);
     if (u.hasThrow) u.throwTimer = Math.max(0, u.throwTimer - dt);
     if (u.hasHook) u.hookTimer = Math.max(0, u.hookTimer - dt);
 
@@ -1047,13 +1257,15 @@ function updateUnits(dt) {
       continue;
     }
 
-    if (isPlayer && playerStance === 'garrison') {
-      const fortX = playerStatue.x + 10;
-      const fortY = playerStatue.y;
+    const shouldGarrison = isPlayer ? (playerStance === 'garrison') : (enemyGarrisonMode && !u.isMiner);
+    if (shouldGarrison) {
+      const homeBase = isPlayer ? playerStatue : enemyStatue;
+      const fortX = homeBase.x + (isPlayer ? 10 : -10);
+      const fortY = homeBase.y;
       const dFort = Math.hypot(u.x - fortX, u.y - fortY);
       if (dFort > 26) {
         u.inGarrison = false;
-        u.facing = -1;
+        u.facing = isPlayer ? -1 : 1;
         u.x += ((fortX - u.x) / dFort) * u.speed * 1.15 * dt;
         u.y += ((fortY - u.y) / dFort) * u.speed * 1.15 * dt;
         u.animPhase += dt * 10;
@@ -1082,24 +1294,21 @@ function updateUnits(dt) {
       if (d < minDist) { minDist = d; closest = e; }
     }
 
-    // Ловец Клинков притягивает крюком в первую очередь вражеских лучников!
-    if (u.hasHook && u.hookTimer <= 0) {
+    if (u.hasHook && u.hookTimer <= 0 && !hookChains.some(h => h.attacker.id === u.id)) {
       const archers = enemies.filter(e => e.weapon === 'bow' || e.weapon === 'hero_bow' || e.weapon === 'throw_dagger');
       const hookPool = archers.length > 0 ? archers : enemies;
       let hookTarget = null;
-      let hookDist = 330;
+      let hookDist = 320;
       for (const h of hookPool) {
         const d = Math.hypot(h.x - u.x, h.y - u.y);
-        if (d > 65 && d < hookDist) { hookDist = d; hookTarget = h; }
+        if (d > 75 && d < hookDist) { hookDist = d; hookTarget = h; }
       }
       if (hookTarget) {
-        u.hookTimer = 4.5;
+        u.hookTimer = 5.0;
         u.attackAnim = 1;
+        u.facing = hookTarget.x >= u.x ? 1 : -1;
         playSound('hook');
-        hookTarget.x = u.x + u.facing * 42;
-        hookTarget.y = u.y;
-        dealDamage(u, hookTarget, Math.round(u.dmg * 0.8));
-        addParticles(hookTarget.x, hookTarget.y - 25, '#00b4d8', 12);
+        hookChains.push({ attacker: u, target: hookTarget, progress: 0, state: 'extending' });
       }
     }
 
@@ -1133,7 +1342,7 @@ function updateUnits(dt) {
       u.throwTimer = 5.5;
       u.attackAnim = 1;
       playSound('sword');
-      launchThrownSword(u, closest.x, closest.y - 25, Math.round(u.dmg * 3.8));
+      launchThrownSword(u, closest.x, closest.y - 25, Math.round(u.dmg * 3.4));
     }
 
     let effectiveRange = u.range;
@@ -1148,12 +1357,14 @@ function updateUnits(dt) {
       if (u.cdTimer <= 0) {
         u.cdTimer = u.atkCd;
         u.attackAnim = 1;
+        u.swingIndex = (u.swingIndex + 1) % 2;
         performAttack(u, closest, useMelee);
       }
     } else if (enemyBase.exists && distToBase <= effectiveRange && !(gameMode === 'endless_raid' && !isPlayer)) {
       if (u.cdTimer <= 0) {
         u.cdTimer = u.atkCd;
         u.attackAnim = 1;
+        u.swingIndex = (u.swingIndex + 1) % 2;
         performBaseAttack(u, enemyBase);
       }
     } else {
@@ -1178,7 +1389,7 @@ function launchThrownSword(u, tx, ty, dmg) {
   projectiles.push({
     x: u.x, y: u.y - 28,
     vx: (dx / dist) * 510, vy: (dy / dist) * 510,
-    dmg, team: u.team, type: 'thrown_sword', isSharp: true, life: 1.2
+    dmg, team: u.team, type: 'thrown_sword', isSharp: true, isRanged: true, life: 1.2
   });
 }
 
@@ -1186,6 +1397,7 @@ function triggerManualAttack(u, targetX, targetY) {
   if (!u || u.cdTimer > 0) return;
   u.cdTimer = u.atkCd * 0.85;
   u.attackAnim = 1;
+  u.swingIndex = (u.swingIndex + 1) % 2;
   const bonusDmg = Math.round(u.dmg * 1.25);
 
   if (targetX !== undefined) {
@@ -1195,7 +1407,7 @@ function triggerManualAttack(u, targetX, targetY) {
   if (u.hasThrow && u.throwTimer <= 0 && targetX !== undefined && Math.abs(targetX - u.x) > 70) {
     u.throwTimer = 5.0;
     playSound('sword');
-    launchThrownSword(u, targetX, targetY, Math.round(u.dmg * 4.2));
+    launchThrownSword(u, targetX, targetY, Math.round(u.dmg * 3.8));
     return;
   }
 
@@ -1219,12 +1431,12 @@ function triggerManualAttack(u, targetX, targetY) {
       vx: (dx / dist) * 560, vy: (dy / dist) * 560 - 15,
       dmg: bonusDmg, team: 'player',
       type: u.weapon === 'throw_dagger' ? 'dagger' : 'arrow',
-      isSharp: u.weapon === 'throw_dagger', life: 1.4
+      isSharp: u.weapon === 'throw_dagger', isRanged: true, life: 1.4
     });
   } else {
     playSound('sword');
     if (nearest && minDist <= Math.max(u.range, 55)) {
-      dealDamage(u, nearest, bonusDmg);
+      dealDamage(u, nearest, bonusDmg, false, 0);
     } else if (enemyStatue.exists && Math.abs(enemyStatue.x - u.x) <= 65) {
       enemyStatue.hp -= bonusDmg;
       addParticles(enemyStatue.x, enemyStatue.y - 40, '#f5cd56', 6);
@@ -1241,16 +1453,18 @@ function updateMiner(u, dt) {
   const nodeIndex = isPlayer ? (u.mineIndex % 4) : (4 + (u.mineIndex % 4));
   const node = goldNodes[nodeIndex] || goldNodes[0];
 
-  const mineBoost = (isPlayer && activeBuffs.mineTimer > 0) ? 1.85 : 1;
-  const spd = u.speed * mineBoost;
+  const spellBoost = (isPlayer && activeBuffs.mineTimer > 0) ? 1.55 : 1;
+  const pickaxeBoost = 1 + (u.pickaxeLvl || 0) * 0.25;
+  const bagCapacity = 100 + (u.bagLvl || 0) * 35; // База 100 золота +35 за уровень Мешка
+  const spd = u.speed * spellBoost;
 
-  if (u.carriedGold >= 35) {
+  if (u.carriedGold >= bagCapacity) {
     const d = Math.hypot(homeX - u.x, homeY - u.y);
     if (d > 14) {
       u.facing = homeX >= u.x ? 1 : -1;
       u.x += ((homeX - u.x) / d) * spd * dt;
       u.y += ((homeY - u.y) / d) * spd * dt;
-      u.animPhase += dt * 9 * mineBoost;
+      u.animPhase += dt * 9 * spellBoost;
     } else {
       if (isPlayer) gold += u.carriedGold;
       else aiGold += u.carriedGold;
@@ -1262,11 +1476,12 @@ function updateMiner(u, dt) {
       u.facing = node.x >= u.x ? 1 : -1;
       u.x += ((node.x - u.x) / d) * spd * dt;
       u.y += ((node.y - u.y) / d) * spd * dt;
-      u.animPhase += dt * 9 * mineBoost;
+      u.animPhase += dt * 9 * spellBoost;
     } else if (u.cdTimer <= 0) {
-      u.cdTimer = u.atkCd / mineBoost;
+      // Надо сделать 6-7 ударов киркой, чтобы набрать полные 100 золота
+      u.cdTimer = u.atkCd / (spellBoost * pickaxeBoost);
       u.attackAnim = 1;
-      u.carriedGold += (isPlayer && activeBuffs.mineTimer > 0) ? 20 : 12;
+      u.carriedGold = Math.min(bagCapacity, u.carriedGold + 16);
       addParticles(node.x, node.y - 15, '#ffd700', 4);
     }
   }
@@ -1278,7 +1493,8 @@ function performAttack(u, target, useMelee) {
     addParticles(u.x, u.y - 20, '#ff6b00', 30);
     units.forEach(e => {
       if (e.team !== u.team && !e.inGarrison && !e.isWounded && Math.hypot(e.x - u.x, e.y - u.y) <= 80) {
-        dealDamage(u, e, u.dmg);
+        if (gameMode === 'endless_raid' && u.team === 'enemy' && e.x < RAID_BARRIER_X) return;
+        dealDamage(u, e, u.dmg, true, (e.x - u.x) || -1);
       }
     });
     u.hp = 0;
@@ -1293,23 +1509,26 @@ function performAttack(u, target, useMelee) {
     const isDagger = u.weapon === 'throw_dagger';
     projectiles.push({
       x: u.x, y: u.y - 30,
-      vx: (dx / dist) * (isDagger ? 580 : 530),
-      vy: (dy / dist) * (isDagger ? 580 : 530) - (isDagger ? 10 : 25),
+      vx: (dx / dist) * (isDagger ? 560 : 510),
+      vy: (dy / dist) * (isDagger ? 560 : 510) - (isDagger ? 10 : 25),
       dmg: u.dmg, team: u.team,
       type: isDagger ? 'dagger' : 'arrow',
-      isSharp: isDagger, life: isDagger ? 0.65 : 1.4
+      isSharp: isDagger, isRanged: true, life: isDagger ? 0.65 : 1.4
     });
   } else if (u.isMage) {
     playSound('boom');
-    addParticles(target.x, target.y - 25, '#9d4edd', 20);
+    // В Бесконечном Налёте магия Убимага не может бить за невидимый барьер
+    const blastX = (gameMode === 'endless_raid' && u.team === 'enemy') ? Math.max(RAID_BARRIER_X + 10, target.x) : target.x;
+    addParticles(blastX, target.y - 25, '#9d4edd', 20);
     units.forEach(e => {
-      if (e.team !== u.team && !e.inGarrison && !e.isWounded && Math.hypot(e.x - target.x, e.y - target.y) <= 70) {
-        dealDamage(u, e, u.dmg);
+      if (e.team !== u.team && !e.inGarrison && !e.isWounded && Math.hypot(e.x - blastX, e.y - target.y) <= 68) {
+        if (gameMode === 'endless_raid' && u.team === 'enemy' && e.x < RAID_BARRIER_X) return;
+        dealDamage(u, e, u.dmg, true, (e.x - blastX) || -1);
       }
     });
   } else {
     playSound('sword');
-    dealDamage(u, target, u.dmg);
+    dealDamage(u, target, u.dmg, false, 0);
   }
 }
 
@@ -1344,7 +1563,7 @@ function updateProjectiles(dt) {
     let hit = false;
     for (const e of units) {
       if (e.team !== p.team && e.hp > 0 && !e.inGarrison && !e.isWounded && Math.abs(e.x - p.x) < 24 && Math.abs((e.y - 25) - p.y) < 36) {
-        e.hp -= p.dmg;
+        dealDamage(null, e, p.dmg, true, p.vx);
         e.lastHitSharp = !!p.isSharp;
         addParticles(p.x, p.y, p.type === 'fire_arrow' ? '#ff6b00' : (p.type === 'thrown_sword' ? '#ff9f1c' : '#b81d13'), 8);
         hit = true;
@@ -1375,9 +1594,25 @@ function updateParticles(dt) {
 }
 function drawBackground() {
   const cfg = STAGE_CONFIG[currentStageId] || {};
-  const isRaidVisual = gameMode === 'endless_raid' || cfg.isStoryRaid;
+  const isStoryRaid = !!cfg.isStoryRaid;
+  const isEndlessRaid = gameMode === 'endless_raid';
+
+  // Прогресс рассвета в сюжетных Налётах (от 0 ночью до 1 на рассвете)
+  const dawnProgress = isStoryRaid ? Math.min(1, levelTimer / cfg.surviveSec) : 0;
+
   const sky = ctx.createLinearGradient(0, 0, 0, ARENA_TOP);
-  if (isRaidVisual) {
+  if (isStoryRaid) {
+    if (dawnProgress < 0.65) {
+      sky.addColorStop(0, '#070412');
+      sky.addColorStop(0.65, '#1d1038');
+      sky.addColorStop(1, '#110b21');
+    } else {
+      // Рассветное небо в конце Налёта!
+      sky.addColorStop(0, '#1e1b4b');
+      sky.addColorStop(0.55, '#9a3412');
+      sky.addColorStop(1, '#f59e0b');
+    }
+  } else if (isEndlessRaid) {
     sky.addColorStop(0, '#070412');
     sky.addColorStop(0.65, '#1d1038');
     sky.addColorStop(1, '#110b21');
@@ -1397,7 +1632,24 @@ function drawBackground() {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, canvas.width, ARENA_TOP);
 
-  if (isRaidVisual) {
+  // Луна опускается за горизонт, а в конце выходит солнце!
+  if (isStoryRaid) {
+    const moonY = 95 + dawnProgress * 370;
+    if (moonY < ARENA_TOP + 20) {
+      ctx.fillStyle = 'rgba(230, 235, 255, 0.88)';
+      ctx.beginPath();
+      ctx.arc(1040, moonY, 30, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (dawnProgress > 0.6) {
+      const sunLift = (dawnProgress - 0.6) / 0.4;
+      const sunY = ARENA_TOP + 30 - sunLift * 150;
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(260, sunY, 38, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (isEndlessRaid) {
     ctx.fillStyle = 'rgba(230, 235, 255, 0.85)';
     ctx.beginPath();
     ctx.arc(1040, 110, 32, 0, Math.PI * 2);
@@ -1445,7 +1697,7 @@ function drawBackground() {
   ctx.lineTo(canvas.width, ARENA_TOP);
   ctx.stroke();
 
-  if (gameMode === 'endless_raid') {
+  if (isEndlessRaid) {
     ctx.strokeStyle = 'rgba(177, 151, 252, 0.28)';
     ctx.setLineDash([8, 8]);
     ctx.lineWidth = 2;
@@ -1459,7 +1711,7 @@ function drawBackground() {
   ctx.fillStyle = 'rgba(230, 223, 211, 0.5)';
   ctx.font = '12px Segoe UI, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('Неофициальная фан-версия (Fan Game) — Альянс Клинка (Stick War: Saga)', 14, 708);
+  ctx.fillText('Неофициальная фан-версия (Rework 2.0) — Альянс Клинка', 14, 708);
 }
 
 function drawGoldNodes() {
@@ -1496,6 +1748,7 @@ function drawFortressAndStatue(statue, isPlayer) {
   if (!statue.exists) return;
   const x = statue.x;
   const y = statue.y;
+  const sc = statue.scale || 1;
   const wallX = isPlayer ? x - 75 : x - 25;
 
   ctx.fillStyle = isPlayer ? '#2b2220' : '#332b20';
@@ -1509,49 +1762,55 @@ function drawFortressAndStatue(statue, isPlayer) {
     ctx.fillRect(bx, y - 170, 14, 15);
   }
 
-  if (isPlayer && playerStance === 'garrison') {
-    const archers = units.filter(u => u.team === 'player' && u.inGarrison && u.isArcher && !u.isWounded).length;
+  // Архидоны на стене Гарнизона (игрока или Ордена)
+  const showGarrison = isPlayer ? (playerStance === 'garrison') : enemyGarrisonMode;
+  if (showGarrison) {
+    const archers = units.filter(u => u.team === (isPlayer ? 'player' : 'enemy') && u.inGarrison && (u.isArcher || u.weapon === 'bow' || u.weapon === 'hero_bow') && !u.isWounded).length;
     for (let a = 0; a < Math.min(archers, 4); a++) {
       const ax = wallX + 20 + a * 20;
       const ay = y - 155;
       ctx.fillStyle = '#111';
       ctx.beginPath(); ctx.arc(ax, ay - 14, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#4ea8de';
+      ctx.fillStyle = isPlayer ? '#4ea8de' : '#f4d35e';
       ctx.fillRect(ax - 5, ay - 17, 10, 3);
-      ctx.strokeStyle = '#d4a373'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(ax + 6, ay - 8, 8, -Math.PI / 2, Math.PI / 2); ctx.stroke();
     }
   }
 
+  // Статуя увеличивается в размерах от прокачки!
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(sc, sc);
+
   ctx.fillStyle = 'rgba(0,0,0,0.5)';
   ctx.beginPath();
-  ctx.ellipse(x, y + 6, 46, 13, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 6, 46, 13, 0, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#3d3734';
-  ctx.fillRect(x - 36, y - 32, 72, 34);
+  ctx.fillRect(-36, -32, 72, 34);
   ctx.fillStyle = isPlayer ? '#96261b' : '#c49633';
   ctx.beginPath();
-  ctx.moveTo(x - 20, y - 32);
-  ctx.lineTo(x - 13, y - 125);
-  ctx.lineTo(x + 13, y - 125);
-  ctx.lineTo(x + 20, y - 32);
+  ctx.moveTo(-20, -32);
+  ctx.lineTo(-13, -125);
+  ctx.lineTo(13, -125);
+  ctx.lineTo(20, -32);
   ctx.closePath();
   ctx.fill();
 
   ctx.strokeStyle = isPlayer ? '#ff6b5b' : '#ffe680';
   ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(x, y - 115); ctx.lineTo(x, y - 45);
-  if (isPlayer) { ctx.moveTo(x - 13, y - 65); ctx.lineTo(x + 13, y - 65); }
+  ctx.moveTo(0, -115); ctx.lineTo(0, -45);
+  if (isPlayer) { ctx.moveTo(-13, -65); ctx.lineTo(13, -65); }
   ctx.stroke();
+  ctx.restore();
 
   if (statue.hp < 50000) {
     const ratio = Math.max(0, statue.hp / statue.maxHp);
     ctx.fillStyle = '#111';
-    ctx.fillRect(x - 44, y - 148, 88, 9);
+    ctx.fillRect(x - 44, y - 135 * sc - 14, 88, 9);
     ctx.fillStyle = isPlayer ? '#e03c2d' : '#f5cd56';
-    ctx.fillRect(x - 43, y - 147, 86 * ratio, 7);
+    ctx.fillRect(x - 43, y - 135 * sc - 13, 86 * ratio, 7);
   }
 }
 
@@ -1560,7 +1819,7 @@ function drawCorpsesAndDebris() {
     ctx.save();
     ctx.globalAlpha = Math.min(1, c.life / 2.5);
     ctx.translate(c.x, c.y);
-    ctx.rotate(c.dir * Math.PI / 2);
+    ctx.rotate(c.fallAngle);
     const s = c.size;
     ctx.strokeStyle = c.isVamp ? '#24070b' : '#111115';
     ctx.lineWidth = 4 * s;
@@ -1601,8 +1860,32 @@ function drawCorpsesAndDebris() {
     }
     ctx.restore();
   });
+
+  // Отрисовка летящей цепи с крюком у Ловца Клинков
+  hookChains.forEach(h => {
+    const startX = h.attacker.x + h.attacker.facing * 12;
+    const startY = h.attacker.y - 30;
+    const endX = h.state === 'extending' ? startX + (h.target.x - startX) * h.progress : h.target.x;
+    const endY = h.state === 'extending' ? startY + ((h.target.y - 25) - startY) * h.progress : (h.target.y - 25);
+
+    ctx.strokeStyle = '#00b4d8';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([5, 3]);
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#90e0ef';
+    ctx.beginPath();
+    ctx.arc(endX, endY, 5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
   ctx.globalAlpha = 1;
 }
+
 function drawUnit(u) {
   if (u.inGarrison) return;
 
@@ -1610,7 +1893,7 @@ function drawUnit(u) {
   const depthScale = 0.88 + ((u.y - ARENA_TOP) / (ARENA_BOTTOM - ARENA_TOP)) * 0.22;
   const s = u.size * depthScale;
   const swing = Math.sin(u.animPhase) * (u.isWounded ? 3 : 6);
-  const atk = u.isWounded ? 0 : u.attackAnim * 20;
+  const atk = u.isWounded ? 0 : u.attackAnim;
   const isControlled = controlledUnit && controlledUnit.id === u.id;
   const rageGlow = (u.team === 'player' && activeBuffs.rageTimer > 0 && u.isMelee && !u.isWounded);
 
@@ -1711,7 +1994,7 @@ function drawUnit(u) {
 function drawHeadgear(u, dir, s) {
   const hx = dir * (u.isWounded ? 6 : 2) * s;
   const hy = -46 * s;
-  const upg = u.team === 'player' ? getUpgradeStats(u.typeKey) : { atkLvl: 0, hpLvl: 0 };
+  const upg = (u.team === 'player' && !u.isMiner) ? getUpgradeStats(u.typeKey) : { atkLvl: 0, hpLvl: 0 };
 
   if (u.typeKey === 'spearton' || u.typeKey === 'atreyos') {
     ctx.fillStyle = '#d4af37';
@@ -1740,40 +2023,90 @@ function drawHeadgear(u, dir, s) {
     ctx.fillRect(hx + dir * 2.5 * s, hy - 1 * s, 3 * s, 2 * s);
   }
 }
-
 function drawWeaponAndArms(u, dir, s, atk, bodyColor) {
   const shoulderX = dir * (u.isWounded ? 5 : 2) * s;
   const shoulderY = -35 * s;
-  // Если герой ранен — рука и оружие опущены вниз к земле!
-  const handX = u.isWounded ? shoulderX + dir * 6 * s : dir * (13 + atk * 0.45) * s;
-  const handY = u.isWounded ? -16 * s : (-29 - atk * 0.35) * s;
-  const upg = u.team === 'player' ? getUpgradeStats(u.typeKey) : { atkLvl: 0, hpLvl: 0 };
+  const upg = (u.team === 'player' && !u.isMiner) ? getUpgradeStats(u.typeKey) : { atkLvl: 0, hpLvl: 0 };
+
+  if (u.isWounded) {
+    const handX = shoulderX + dir * 6 * s;
+    const handY = -16 * s;
+    ctx.strokeStyle = bodyColor; ctx.lineWidth = 3.2 * s;
+    ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(handX, handY); ctx.stroke();
+    ctx.strokeStyle = '#adb5bd'; ctx.lineWidth = 3 * s;
+    ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(handX + dir * 10 * s, -2 * s); ctx.stroke();
+    return;
+  }
+
+  if (u.weapon === 'bow' || u.weapon === 'hero_bow') {
+    const pull = atk > 0 ? Math.sin(atk * Math.PI) * 8 * s : 0;
+    const bowX = dir * 14 * s;
+    const bowY = -33 * s;
+    ctx.strokeStyle = bodyColor; ctx.lineWidth = 3 * s;
+    ctx.beginPath();
+    ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(bowX, bowY);
+    ctx.lineTo(bowX - dir * (4 + pull), bowY);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#d4a373'; ctx.lineWidth = 2.5 * s;
+    ctx.beginPath(); ctx.arc(bowX, bowY, 13 * s, -Math.PI / 2, Math.PI / 2, dir < 0); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(bowX, bowY - 13 * s);
+    ctx.lineTo(bowX - dir * (3 + pull), bowY);
+    ctx.lineTo(bowX, bowY + 13 * s);
+    ctx.stroke();
+    return;
+  }
+
+  if (u.weapon === 'throw_dagger') {
+    const throwAngle = atk > 0 ? (-1.2 + (1 - atk) * 2.2) : -0.5;
+    const handX = shoulderX + Math.cos(throwAngle) * dir * 14 * s;
+    const handY = shoulderY + Math.sin(throwAngle) * 14 * s;
+    ctx.strokeStyle = bodyColor; ctx.lineWidth = 3 * s;
+    ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(handX, handY); ctx.stroke();
+    ctx.strokeStyle = '#ff758f'; ctx.lineWidth = 2.8 * s;
+    ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(handX + dir * 15 * s, handY - 6 * s); ctx.stroke();
+    return;
+  }
+
+  let handX, handY, tipX, tipY;
+  if (u.swingIndex === 0) {
+    const slash = atk * 24;
+    handX = dir * (13 + slash * 0.4) * s;
+    handY = (-31 + slash * 0.35) * s;
+    tipX = handX + dir * 24 * s;
+    tipY = handY + (-18 + slash * 1.4) * s;
+  } else {
+    const thrust = Math.sin(atk * Math.PI) * 16;
+    handX = dir * (14 + thrust) * s;
+    handY = -28 * s;
+    tipX = handX + dir * (26 + thrust * 0.5) * s;
+    tipY = handY - 4 * s;
+  }
 
   ctx.strokeStyle = bodyColor;
   ctx.lineWidth = 3.2 * s;
   ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(handX, handY); ctx.stroke();
 
-  const tipX = u.isWounded ? handX + dir * 10 * s : handX + dir * 24 * s;
-  const tipY = u.isWounded ? -2 * s : handY - (16 - atk * 1.1) * s;
-
-  if (u.weapon.includes('sword') || u.weapon === 'xiphos_blade' || u.weapon === 'hybrid' || u.weapon === 'throw_dagger') {
+  if (u.weapon.includes('sword') || u.weapon === 'xiphos_blade' || u.weapon === 'hybrid' || u.weapon === 'pickaxe' || u.weapon === 'sickle') {
     ctx.strokeStyle = upg.atkLvl >= 3 ? '#ff4d4d' : (upg.atkLvl >= 1 ? '#ffe066' : '#f8f9fa');
     ctx.lineWidth = 3 * s;
     ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(tipX, tipY); ctx.stroke();
+    if (atk > 0.3) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(handX, handY, 22 * s, -0.7, 0.7, dir < 0); ctx.stroke();
+    }
     if (u.weapon === 'hook_sword') {
-      // Боевой крюк Ловца Клинков
       ctx.strokeStyle = '#00b4d8';
       ctx.beginPath(); ctx.arc(tipX, tipY, 5 * s, 0, Math.PI * 1.3); ctx.stroke();
     }
-  } else if (u.weapon === 'bow' || u.weapon === 'hero_bow') {
-    ctx.strokeStyle = '#d4a373';
-    ctx.lineWidth = 2.5 * s;
-    ctx.beginPath(); ctx.arc(handX, handY, 13 * s, -Math.PI / 2, Math.PI / 2, dir < 0); ctx.stroke();
   } else if (u.weapon === 'spear_shield' || u.weapon === 'mount_spear') {
     ctx.fillStyle = '#d4af37';
     ctx.beginPath(); ctx.ellipse(handX - dir * 3 * s, handY + 2 * s, 5 * s, 12 * s, 0, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#e9ecef'; ctx.lineWidth = 2.5 * s;
-    ctx.beginPath(); ctx.moveTo(handX - dir * 14 * s, handY + 4); ctx.lineTo(handX + dir * 34 * s, handY - 6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(handX - dir * 14 * s, handY + 4); ctx.lineTo(tipX + dir * 10 * s, tipY); ctx.stroke();
   } else if (u.weapon === 'bomb') {
     ctx.fillStyle = '#c1121f'; ctx.beginPath(); ctx.arc(handX, handY - 6, 8.5, 0, Math.PI * 2); ctx.fill();
   } else if (u.weapon === 'staff') {
@@ -1781,7 +2114,7 @@ function drawWeaponAndArms(u, dir, s, atk, bodyColor) {
     ctx.beginPath(); ctx.moveTo(handX, handY + 14); ctx.lineTo(handX, handY - 26); ctx.stroke();
   } else if (u.weapon === 'club' || u.weapon === 'heavy_axe') {
     ctx.strokeStyle = '#6c757d'; ctx.lineWidth = 5.5 * s;
-    ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(handX + dir * 20 * s, handY - (20 - atk) * s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(tipX, tipY); ctx.stroke();
   }
 }
 
@@ -1810,11 +2143,17 @@ function drawProjectilesAndParticles() {
   });
   ctx.globalAlpha = 1;
 }
-
 const PROLOGUE_FRAMES = [
   { id: 'p1', text: 'Кадр 1: Крепость Яромечников в огне. Войска Ордена окружают последние пятьдесят клинков.' },
   { id: 'p2', text: 'Кадр 2: В неравной сече падают почти все воины. Из пятидесяти выживают лишь единицы.' },
-  { id: 'p3', text: 'Кадр 3: Уцелевшие мечи и стрелы объединяются в Альянс Клинка. Один Шахтер, Яромечник и Лучнострел — искра будущей мести.' }
+  { id: 'p3', text: 'Кадр 3: Уцелевшие мечи и стрелы объединяются в Альянс Клинка. Один Шахтер, Яромечник и Архидон — искра будущей мести.' }
+];
+
+const PACT5_FRAMES = [
+  { id: 'u1', text: 'Лидер Мечников: «Кай, наши живые силы на исходе. Орден давит числом, нам нужна темная магия катакомб — кровь вампиров и воины-мертвецы».' },
+  { id: 'u2', text: 'Кай: «Я дарую Альянсу Клинка силу вампиризма и призыв зомби. Но у сделки есть главное условие: вы обязаны защищать нашу базу Нежити от любых набегов Ордена».' },
+  { id: 'u3', text: 'Лидер Мечников: «Договорились. Пока жив хоть один наш клинок, Форт Нежити не падет. А взамен мы вместе сокрушим Орден!»' },
+  { id: 'u4', text: 'Кай: «Скрепим договор. Но помни: если наша главная база падет — вся темная сила и нежить исчезнут в тот же миг».' }
 ];
 
 const LEVEL10_FRAMES = [
@@ -1829,16 +2168,16 @@ const LEVEL10_FRAMES = [
   { id: 'f9', text: 'Кадр 9: Последние клинки и стрелы рассекают воздух, а невидимый копейщик добивает выживших.' },
   { id: 'f10', text: 'Кадр 10: Тишина. В воздух больше не взлетает ни один меч, ни одна стрела.' },
   { id: 'f11', text: 'Кадр 11: Из последних сил ты поворачиваешь голову назад, к позициям своей армии.' },
-  { id: 'f12', text: 'Кадр 12: Все твои воины мертвы. Орден отвоевал всю карту. У Альянса Клинка остался лишь последний рубеж...' }
+  { id: 'f12', text: 'Кадр 12: Все твои воины мертвы, а Форт Нежити пал в тылу. У Альянса Клинка остался лишь последний рубеж...' }
 ];
 
 const ENDING11_FRAMES = [
   { id: 'e1', text: 'Кадр 1: Последние яромечники Альянса Клинка включают багровую Ярость и с яростным кличем бросаются на строй Ордена!' },
-  { id: 'e2', text: 'Кадр 2: Десятки лучников Ордена выпускают смертоносный град стрел, прошивая бегущих яромечников.' },
+  { id: 'e2', text: 'Кадр 2: Десятки архидонов Ордена выпускают смертоносный град стрел, прошивая бегущих яромечников.' },
   { id: 'e3', text: 'Кадр 3: Поле усыпано телами. Все яромечники Альянса Клинка лежат на холодной земле.' },
-  { id: 'e4', text: 'Кадр 4: Более двадцати лучнострелов Альянса Клинка хором кричат «ARCHIDONS FIRE!» и выпускают тучу стрел высоко в небо!' },
+  { id: 'e4', text: 'Кадр 4: Более двадцати архидонов Альянса Клинка хором кричат «ARCHIDONS FIRE!» и выпускают тучу стрел высоко в небо!' },
   { id: 'e5', text: 'Кадр 5: Копьетоны Ордена сомкнули стеной золотые щиты и полностью заблокировали весь град стрел!' },
-  { id: 'e6', text: 'Кадр 6: Сделав шаг вперед, копьетоны залпом метают копья и убивают всех лучнострелов до единого.' },
+  { id: 'e6', text: 'Кадр 6: Сделав шаг вперед, копьетоны залпом метают копья и убивают всех архидонов до единого.' },
   { id: 'e7', text: '' }
 ];
 
@@ -1875,6 +2214,12 @@ function drawStickFigureSimple(x, y, dir, color, weapon, pose) {
     ctx.moveTo(dir * 12, -45);
     ctx.lineTo(dir * 48, pose === 'jump' ? -78 : -58);
     ctx.stroke();
+  } else if (weapon === 'staff') {
+    ctx.strokeStyle = '#9d4edd';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(dir * 18, -10); ctx.lineTo(dir * 18, -75); ctx.stroke();
+    ctx.fillStyle = '#e0aaff';
+    ctx.beginPath(); ctx.arc(dir * 18, -79, 6, 0, Math.PI * 2); ctx.fill();
   } else if (weapon === 'bow' || weapon === 'bow_up') {
     ctx.strokeStyle = '#4ea8de';
     ctx.lineWidth = 3;
@@ -1897,7 +2242,7 @@ function drawCutscene(dt) {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   const grad = ctx.createRadialGradient(640, 320, 40, 640, 320, 620);
-  grad.addColorStop(0, cutsceneType === 'ending11' ? '#3d0909' : (cutsceneType === 'prologue' ? '#4a1510' : '#2c1118'));
+  grad.addColorStop(0, cutsceneType === 'pact5' ? '#240b36' : (cutsceneType === 'ending11' ? '#3d0909' : (cutsceneType === 'prologue' ? '#4a1510' : '#2c1118')));
   grad.addColorStop(1, '#09080a');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1918,6 +2263,26 @@ function drawCutscene(dt) {
       drawStickFigureSimple(440, 460, 1, '#d4a373', 'none', 'stand');
       drawStickFigureSimple(520, 460, 1, '#e03c2d', 'sword', 'stand');
       drawStickFigureSimple(600, 460, 1, '#4ea8de', 'bow', 'stand');
+    }
+    return;
+  }
+
+  if (cutsceneType === 'pact5') {
+    // Встреча Лидера Мечников и Кая в катакомбах
+    drawStickFigureSimple(430, 460, 1, '#ff4d4d', 'sword', 'stand');
+    drawStickFigureSimple(850, 460, -1, '#7209b7', 'staff', 'stand');
+    if (cutsceneIndex >= 1) {
+      // Темная магия между ними
+      ctx.strokeStyle = '#9d4edd';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(470, 415);
+      ctx.quadraticCurveTo(640, 370 + pulse * 3, 810, 415);
+      ctx.stroke();
+    }
+    if (cutsceneIndex >= 2) {
+      // Поднимаются зомби-союзники
+      drawStickFigureSimple(640, 460, 1, '#52b788', 'none', 'stand');
     }
     return;
   }
@@ -2033,34 +2398,30 @@ function drawCutscene(dt) {
     ctx.fillText('ПОСЛЕДНИЙ РУБЕЖ', 740, 332);
   }
 }
-
 function drawCredits(dt) {
   creditsScrollY -= 38 * dt;
   ctx.fillStyle = '#09080b';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Мрачный свет позади павшего воина
   const glow = ctx.createRadialGradient(280, 440, 20, 280, 440, 320);
   glow.addColorStop(0, 'rgba(180, 30, 20, 0.35)');
   glow.addColorStop(1, 'rgba(9, 8, 11, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Земля под ногами
   ctx.fillStyle = '#1c1714';
   ctx.fillRect(0, 560, canvas.width, 160);
 
   // Павший Яромечник слева, облокоченный на воткнутый в землю меч
   ctx.save();
   ctx.translate(270, 560);
-  // Воткнутый в землю меч
   ctx.strokeStyle = '#e0e1dd';
   ctx.lineWidth = 5;
   ctx.beginPath();
   ctx.moveTo(0, -105);
   ctx.lineTo(0, 0);
   ctx.stroke();
-  // Гарда и рукоять меча
+
   ctx.strokeStyle = '#d4af37';
   ctx.lineWidth = 4;
   ctx.beginPath();
@@ -2068,20 +2429,15 @@ function drawCredits(dt) {
   ctx.lineTo(14, -85);
   ctx.stroke();
 
-  // Тело яромечника, стоящего на коленях и облокотившегося на меч
   ctx.strokeStyle = '#111115';
   ctx.lineWidth = 7;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  // Колени на земле
   ctx.moveTo(-26, 0); ctx.lineTo(-14, -24); ctx.lineTo(-28, -32);
-  // Склоненный торс
   ctx.moveTo(-28, -32); ctx.lineTo(-10, -72);
-  // Руки на рукояти меча
   ctx.moveTo(-12, -66); ctx.lineTo(0, -95);
   ctx.stroke();
 
-  // Склоненная голова и алая повязка
   ctx.fillStyle = '#111115';
   ctx.beginPath();
   ctx.arc(-4, -82, 11, 0, Math.PI * 2);
@@ -2090,16 +2446,15 @@ function drawCredits(dt) {
   ctx.fillRect(-14, -86, 20, 4);
   ctx.restore();
 
-  // Бегущие титры справа
   const lines = [
-    'STICK WAR: SAGA — АЛЬЯНС КЛИНКА',
+    'STICK WAR: SAGA — АЛЬЯНС КЛИНКА (REWORK 2.0)',
     'Неофициальная фан-версия (Fan Game)',
     '',
     'Идея, сюжет и дизайн уровней:',
     'Автор кампании Мести Яромечников',
     '',
     'Фракция игрока:',
-    'Альянс Клинка (Яромечники и Лучнострелы)',
+    'Альянс Клинка (Яромечники и Архидоны)',
     '',
     'Герои Альянса:',
     'Лидер Мечников • Кай Рейдер',
@@ -2118,7 +2473,7 @@ function drawCredits(dt) {
     const y = creditsScrollY + i * 38;
     if (y > 40 && y < 640) {
       ctx.fillStyle = i === 0 ? '#e03c2d' : (i % 3 === 0 ? '#e5be53' : '#e6dfd3');
-      ctx.font = i === 0 ? 'bold 26px Segoe UI, sans-serif' : '18px Segoe UI, sans-serif';
+      ctx.font = i === 0 ? 'bold 24px Segoe UI, sans-serif' : '18px Segoe UI, sans-serif';
       ctx.fillText(line, 780, y);
     }
   });
@@ -2170,14 +2525,9 @@ function startCampaign() {
   currentStageId = CAMPAIGN_STAGES[0];
   upgradePoints = 2;
   unitUpgrades = {};
+  baseUpgrades = { crown: 0, statueHp: 0, garrisonBow: 0 };
   spellCharges = { mine: 5, rage: 5, fire: 5 };
-  cutsceneType = 'prologue';
-  cutsceneIndex = 0;
-  cutsceneAnimTime = 0;
-  gameState = 'cutscene';
-  hideAllScreens();
-  document.getElementById('cutscene-screen').classList.remove('hidden');
-  updateCutsceneUI();
+  startCutscene('prologue');
 }
 
 function startRaidMode() {
@@ -2186,6 +2536,7 @@ function startRaidMode() {
   raidNight = 1;
   upgradePoints = 3;
   unitUpgrades = {};
+  baseUpgrades = { crown: 0, statueHp: 0, garrisonBow: 0 };
   spellCharges = { mine: 5, rage: 5, fire: 5 };
   openUpgradeScreen();
 }
@@ -2201,10 +2552,15 @@ function startCutscene(type) {
   updateCutsceneUI();
 }
 
+function getCutsceneFrames(type) {
+  if (type === 'prologue') return PROLOGUE_FRAMES;
+  if (type === 'pact5') return PACT5_FRAMES;
+  if (type === 'ending11') return ENDING11_FRAMES;
+  return LEVEL10_FRAMES;
+}
+
 function updateCutsceneUI() {
-  const frames = cutsceneType === 'prologue'
-    ? PROLOGUE_FRAMES
-    : (cutsceneType === 'ending11' ? ENDING11_FRAMES : LEVEL10_FRAMES);
+  const frames = getCutsceneFrames(cutsceneType);
   const captionBox = document.getElementById('cutscene-caption');
   const txt = frames[cutsceneIndex].text;
   captionBox.textContent = txt;
@@ -2214,15 +2570,14 @@ function updateCutsceneUI() {
 }
 
 function nextCutsceneFrame() {
-  const frames = cutsceneType === 'prologue'
-    ? PROLOGUE_FRAMES
-    : (cutsceneType === 'ending11' ? ENDING11_FRAMES : LEVEL10_FRAMES);
+  const frames = getCutsceneFrames(cutsceneType);
   if (cutsceneIndex < frames.length - 1) {
     cutsceneIndex++;
     cutsceneAnimTime = 0;
     updateCutsceneUI();
   } else {
     if (cutsceneType === 'prologue') showStageNote(0);
+    else if (cutsceneType === 'pact5') showStageNote(CAMPAIGN_STAGES.indexOf('raid2'));
     else if (cutsceneType === 'level10') showStageNote(CAMPAIGN_STAGES.indexOf('11'));
     else if (cutsceneType === 'ending11') showCredits();
   }
@@ -2262,18 +2617,18 @@ const REWARD_TEXTS = {
   'ord1': 'Первая атака Ордена отбита (+2 очка прокачки)!',
   '2': 'Пороховой отряд разбит (+2 очка прокачки)! Орден готовит второй штурм нашего лагеря!',
   'ord2': 'Вторая атака Ордена отбита (+2 очка прокачки)!',
-  '3': 'Стена щитов прорвана (+2 очка прокачки)! Награда: герой Лидер Яромечников (400 HP, 40 урона). Ночью ожидается Налёт!',
+  '3': 'Стена щитов прорвана (+2 очка прокачки)! Награда: герой Лидер Яромечников (430 HP, 44 урона). Ночью ожидается Налёт!',
   'raid1': 'Вы пережили ночной Налёт I (+2 очка прокачки)!',
   '4': 'Перебежчики разбиты (+2 очка прокачки)! Орден атакует нашу пограничную базу!',
   'ord3': 'Атака Ордена III отбита (+2 очка прокачки)! Награда: Теневой Метатель (быстрый боец с метательными клинками)!',
-  '5': 'Контракт с Нежитью заключен (+2 очка прокачки)! Награда: скин Вампира для Яромечника и Лучнострела + Зомби.',
+  '5': 'Катакомбы расчищены (+2 очка прокачки)! Лидер Мечников спускается в склеп для переговоров с Каем...',
   'raid2': 'Вы удержали рубеж в Налёте II (+2 очка прокачки)!',
-  '6': 'Ксифос и Убимаг отступили (+2 очка прокачки)! Орден осаждает Форт Нежити!',
-  'ord4': 'Осада Форта Нежити отбита (+2 очка прокачки)!',
+  '6': 'Ксифос и Убимаг отступили (+2 очка прокачки)! Орден осаждает Форт Нежити — мы обязаны его защитить!',
+  'ord4': 'Осада Форта Нежити отбита (+2 очка прокачки)! Договор с Каем в силе!',
   '7': 'Гиганты повержены (+2 очка прокачки)! Награда: Сумеречный Рейнджер.',
   'raid3': 'Вы пережили Налёт III (+2 очка прокачки)! Награда: Свордмастер.',
   '8': 'Джаггернауты и Яротень пали (+2 очка прокачки)! Герой Арчис ведет войска Ордена в контрнаступление!',
-  'ord5': 'Арчис повержен (+2 очка прокачки)! Награда: Ловец Клинков (мечник с крюком, притягивающим лучников)!',
+  'ord5': 'Арчис повержен (+2 очка прокачки)! Награда: Ловец Клинков (мечник с боевым крюком на цепи)!',
   '9': 'Все генералы Ордена разбиты (+2 очка прокачки)! Награда: Мечник на Рипторе и герой Кай Рейдер.',
   'raid4': 'Вы выстояли в последнем Налёте IV (+2 очка прокачки)! Наступает роковой рассвет...'
 };
@@ -2283,7 +2638,6 @@ function endBattle(victory) {
   releaseControl();
   hideAllScreens();
 
-  // После поражения на 11 уровне запускается финальная 7-кадровая кат-сцена -> Титры -> Газета!
   if (gameMode === 'campaign' && currentStageId === '11' && !victory) {
     startCutscene('ending11');
     return;
@@ -2314,8 +2668,11 @@ function endBattle(victory) {
     upgradePoints += 2;
     title.textContent = `${STAGE_NOTES[currentStageId].title} — Пройдено!`;
     text.textContent = REWARD_TEXTS[currentStageId] || 'Победа! (+2 очка прокачки)';
-    btn.textContent = 'Следующий этап ▶';
-    btn.onclick = () => showStageNote(stageIndex + 1);
+    btn.textContent = currentStageId === '5' ? 'К переговорам с Каем ▶' : 'Следующий этап ▶';
+    btn.onclick = () => {
+      if (currentStageId === '5') startCutscene('pact5');
+      else showStageNote(stageIndex + 1);
+    };
   } else {
     title.textContent = 'Поражение';
     text.textContent = 'Статуя Альянса Клинка разрушена. Соберите силы и попробуйте снова.';
